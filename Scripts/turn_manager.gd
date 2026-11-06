@@ -1,5 +1,9 @@
 extends Node
 
+var money: int = 0
+var VP: int = 0
+var actions: int = 0
+var purchases: int = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -12,5 +16,5 @@ func _process(delta: float) -> void:
 
 
 func _on_play_area_area_entered(area: Area2D) -> void:
-	print("Money +1")
-	area.visible = false
+	if area.name.contains("Card"):
+		area.visible = false
