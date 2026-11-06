@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AddActions" format=3 uid="uid://ckyybds6smlvd"]
+
+[ext_resource type="Script" uid="uid://b8dqhi8mkeav0" path="res://Scripts/AddActions.gd" id="1_np20r"]
+
+[resource]
+script = ExtResource("1_np20r")
+amount = 1
+metadata/_custom_type_script = "uid://b8dqhi8mkeav0"

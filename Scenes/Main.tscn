@@ -5,6 +5,7 @@
 [ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="2_kln2b"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="4_rgh2o"]
+[ext_resource type="Resource" uid="uid://oii01nmgxj7g" path="res://Resources/Cards/Laboratory.tres" id="6_v1gob"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
@@ -32,6 +33,10 @@ card_data = ExtResource("2_kln2b")
 [node name="Card3" parent="Cards" unique_id=666148229 instance=ExtResource("1_idj7w")]
 position = Vector2(782.99994, 567.99994)
 card_data = ExtResource("4_rgh2o")
+
+[node name="Card4" parent="Cards" unique_id=285776415 instance=ExtResource("1_idj7w")]
+position = Vector2(1043.9999, 586.99994)
+card_data = ExtResource("6_v1gob")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
 layout_mode = 3
@@ -75,13 +80,21 @@ layout_mode = 0
 offset_right = 289.0
 offset_bottom = 78.0
 
-[node name="Label" type="Label" parent="UI/DataDisplay" unique_id=1272925548]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DataDisplay" unique_id=40279008]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 23.0
+offset_right = 113.0
+offset_bottom = 92.0
+
+[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1272925548]
+layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "Money:
-Actions:"
+text = "Money: 0"
+
+[node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=215620577]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Actions: 5"
 
 [connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="TurnManager" method="_on_play_area_area_entered"]

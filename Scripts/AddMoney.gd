@@ -1,6 +1,6 @@
 class_name AddMoney extends EffectResource
-@export var amount: int = 1
+@export var amount: int = 0
 
 func on_card_played(manager: Node):
-	manager.money += amount
+	manager.add_money(amount)
 	#print("Money added: " + str(amount))
