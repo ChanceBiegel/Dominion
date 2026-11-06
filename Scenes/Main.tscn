@@ -2,27 +2,86 @@
 
 [ext_resource type="PackedScene" uid="uid://cw73xjag3tb4u" path="res://Scenes/card.tscn" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/turn_manager.gd" id="2_idj7w"]
+[ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="2_kln2b"]
+[ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
+[ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="4_rgh2o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
-size = Vector2(1280, 400)
+size = Vector2(692.5199, 1159.1201)
 
 [node name="Main" type="Node2D" unique_id=1203181833]
-
-[node name="Card" parent="." unique_id=1576162366 instance=ExtResource("1_idj7w")]
-position = Vector2(191.99998, 603.99994)
-
-[node name="Card2" parent="." unique_id=129009867 instance=ExtResource("1_idj7w")]
-position = Vector2(549.99994, 580.99994)
-
-[node name="PlayArea" type="Area2D" parent="." unique_id=632412410]
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="PlayArea" unique_id=866899731]
-position = Vector2(640, 200)
-shape = SubResource("RectangleShape2D_r150o")
 
 [node name="TurnManager" type="Node" parent="." unique_id=1007367273]
 script = ExtResource("2_idj7w")
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285]
+script = ExtResource("2_pbw6q")
 
-[connection signal="area_entered" from="PlayArea" to="TurnManager" method="_on_play_area_area_entered"]
+[node name="Cards" type="Node" parent="." unique_id=1944656218]
+
+[node name="Card" parent="Cards" unique_id=1576162366 instance=ExtResource("1_idj7w")]
+position = Vector2(191.99998, 603.99994)
+scale = Vector2(1, 1)
+card_data = ExtResource("2_kln2b")
+
+[node name="Card2" parent="Cards" unique_id=129009867 instance=ExtResource("1_idj7w")]
+position = Vector2(549.99994, 580.99994)
+scale = Vector2(1, 1)
+card_data = ExtResource("2_kln2b")
+
+[node name="Card3" parent="Cards" unique_id=666148229 instance=ExtResource("1_idj7w")]
+position = Vector2(782.99994, 567.99994)
+card_data = ExtResource("4_rgh2o")
+
+[node name="UI" type="Control" parent="." unique_id=852522633]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="CardPlayZone" type="ColorRect" parent="UI" unique_id=770768945]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 31.889002
+anchor_right = 31.889002
+anchor_bottom = 1.0
+offset_left = -226.56006
+offset_top = 145.0
+offset_right = -26.560059
+offset_bottom = 405.0
+grow_horizontal = 0
+
+[node name="PlayArea" type="Area2D" parent="UI/CardPlayZone" unique_id=632412410]
+position = Vector2(2.9999695, 3)
+scale = Vector2(0.28735623, 0.25773194)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/CardPlayZone/PlayArea" unique_id=866899731]
+position = Vector2(341.04004, 570.36005)
+scale = Vector2(0.99999994, 1)
+shape = SubResource("RectangleShape2D_r150o")
+
+[node name="Label" type="Label" parent="UI/CardPlayZone" unique_id=1008699302]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 7.0
+offset_right = 159.0
+offset_bottom = 44.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Drag Cards here"
+
+[node name="DataDisplay" type="ColorRect" parent="UI" unique_id=457581110]
+layout_mode = 0
+offset_right = 289.0
+offset_bottom = 78.0
+
+[node name="Label" type="Label" parent="UI/DataDisplay" unique_id=1272925548]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Money:
+Actions:"
+
+[connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="TurnManager" method="_on_play_area_area_entered"]

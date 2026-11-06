@@ -35,3 +35,4 @@ Click={
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+textures/decals/filter=1

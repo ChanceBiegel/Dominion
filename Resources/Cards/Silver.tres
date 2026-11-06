@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://xeljh85ygyl7"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_mjrmt"]
+[ext_resource type="Resource" uid="uid://c50w7l6ehpd1a" path="res://Resources/Effects/AddMoney_2.tres" id="2_mjrmt"]
+[ext_resource type="Texture2D" uid="uid://cc7o2a1r2j7f2" path="res://Assets/dom_silver.jpg" id="3_387i1"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="4_ku2sb"]
+
+[resource]
+script = ExtResource("4_ku2sb")
+name = "Silver"
+cost = 2
+type = 4
+image = ExtResource("3_387i1")
+effects = Array[ExtResource("1_mjrmt")]([ExtResource("2_mjrmt")])
+metadata/_custom_type_script = "uid://khejq3e6v5dg"

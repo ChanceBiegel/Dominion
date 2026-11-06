@@ -16,5 +16,7 @@ func _process(delta: float) -> void:
 
 
 func _on_play_area_area_entered(area: Area2D) -> void:
-	if area.name.contains("Card"):
+	if area is Card:
 		area.visible = false
+		area.card_data.play(self)
+		print("Total money: " + str(money))
