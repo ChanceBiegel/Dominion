@@ -9,6 +9,7 @@ var card_name: String
 var card_cost: int
 var card_type
 @onready var card_image: Sprite2D = $CardImage
+@onready var hand_area: Area2D = $"../../UI/HandAreaDisplay/HandArea"
 
 
 func _ready() -> void:
