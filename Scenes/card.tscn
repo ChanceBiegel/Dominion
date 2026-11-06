@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cw73xjag3tb4u"]
+
+[ext_resource type="Texture2D" uid="uid://dupvbvkrdwghq" path="res://Assets/dom_copper.png" id="1_0qqmn"]
+[ext_resource type="Script" uid="uid://bnur7n2fllrdy" path="res://Scripts/card.gd" id="1_wf8id"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
+size = Vector2(179, 283)
+
+[node name="Card" type="Area2D" unique_id=1576162366]
+scale = Vector2(0.7, 0.7)
+script = ExtResource("1_wf8id")
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=472107651]
+texture = ExtResource("1_0qqmn")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=69030140]
+position = Vector2(-0.5, 0.5)
+shape = SubResource("RectangleShape2D_0xm2m")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
