@@ -7,12 +7,13 @@ var purchases: int = 1
 var card_outside_hand: bool = false
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
+signal card_played
 
 func _on_play_area_area_entered(area: Area2D) -> void:
 	if area is Card:
-		area.visible = false
 		area.card_data.play(self)
-		print("Total money: " + str(money))
+		card_played.emit()
+		area.queue_free()
 	
 func add_money(amount: int) -> void:
 	money += amount
