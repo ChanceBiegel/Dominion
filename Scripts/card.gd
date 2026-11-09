@@ -18,6 +18,8 @@ var card_type
 signal card_released(card: Card)
 signal card_left_hand_area(card: Card)
 signal card_entered_hand(card: Card)
+signal hovered(card: Card)
+signal unhovered(card: Card)
 
 
 func _ready() -> void:
@@ -52,10 +54,11 @@ func _process(_delta: float) -> void:
 		
 func _on_mouse_entered() -> void:
 	clickable = true
+	hovered.emit(self)
 
 func _on_mouse_exited() -> void:
 	clickable = false
-
+	unhovered.emit(self)
 
 func _on_hand_area_exited(area: Area2D) -> void:
 	if area != self:

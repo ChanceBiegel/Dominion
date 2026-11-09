@@ -53,6 +53,30 @@ card_data = ExtResource("6_v1gob")
 position = Vector2(948, 202.99998)
 card_data = ExtResource("6_v1gob")
 
+[node name="Card10" parent="HandManager" unique_id=1313421638 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card11" parent="HandManager" unique_id=1488844493 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card12" parent="HandManager" unique_id=1048939475 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card13" parent="HandManager" unique_id=1275845031 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card14" parent="HandManager" unique_id=1084566951 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card15" parent="HandManager" unique_id=2034264765 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
+card_data = ExtResource("6_v1gob")
+
 [node name="UI" type="Control" parent="." unique_id=852522633]
 layout_mode = 3
 anchors_preset = 0

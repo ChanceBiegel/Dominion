@@ -4,6 +4,7 @@ extends Node
 const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
 var cards_in_hand: Array[Card] = []
+var cards_hovering: Array[Card]= []
 var initial_positions: Dictionary = {}
 var hand_size: int
 const TWEEN_TIME: float = 0.1
@@ -18,6 +19,7 @@ func set_card_positions() -> void:
 		if card.is_dragging:
 			continue  # it follows the mouse; it snaps in when released
 		var target = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
+		card.z_index = i
 		if card.move_tween:
 			card.move_tween.kill()
 		card.move_tween = card.create_tween()
@@ -27,6 +29,8 @@ func register_card(card: Card) -> void:
 	card.card_entered_hand.connect(_on_card_entered_hand)
 	card.card_left_hand_area.connect(_on_card_left_hand_area)
 	card.card_released.connect(on_card_released)
+	card.hovered.connect(on_card_hovered)
+	card.unhovered.connect(on_card_unhovered)
 	print("Card signals connected")
 	
 func _on_card_entered_hand(card: Card) -> void:
@@ -43,3 +47,12 @@ func _on_card_left_hand_area(card: Card) -> void:
 func on_card_released(card: Card) -> void:
 	if card in cards_in_hand:
 		set_card_positions()
+	else:
+		cards_in_hand.append(card)
+		set_card_positions()
+		
+func on_card_hovered(card: Card):
+	cards_hovering.append(card)
+	
+func on_card_unhovered(card: Card):
+	cards_hovering.erase(card)
