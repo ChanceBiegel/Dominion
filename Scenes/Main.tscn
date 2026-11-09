@@ -2,17 +2,21 @@
 
 [ext_resource type="PackedScene" uid="uid://cw73xjag3tb4u" path="res://Scenes/card.tscn" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/turn_manager.gd" id="2_idj7w"]
-[ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="2_kln2b"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/hand_manager.gd" id="3_jw32o"]
-[ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="4_rgh2o"]
 [ext_resource type="Resource" uid="uid://oii01nmgxj7g" path="res://Resources/Cards/Laboratory.tres" id="6_v1gob"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
-size = Vector2(1280, 265)
+size = Vector2(800, 270)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jw32o"]
+size = Vector2(199, 271)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50glp"]
+size = Vector2(200, 269)
 
 [node name="Main" type="Node2D" unique_id=1203181833]
 
@@ -25,17 +29,28 @@ script = ExtResource("2_pbw6q")
 [node name="HandManager" type="Node" parent="." unique_id=1944656218]
 script = ExtResource("3_jw32o")
 
-[node name="Card2" parent="HandManager" unique_id=129009867 instance=ExtResource("1_idj7w")]
-position = Vector2(538, 190.99997)
-scale = Vector2(1, 1)
-card_data = ExtResource("2_kln2b")
-
-[node name="Card3" parent="HandManager" unique_id=666148229 instance=ExtResource("1_idj7w")]
-position = Vector2(699, 183)
-card_data = ExtResource("4_rgh2o")
-
 [node name="Card4" parent="HandManager" unique_id=285776415 instance=ExtResource("1_idj7w")]
-position = Vector2(839.0001, 182)
+position = Vector2(187.00006, 211.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card5" parent="HandManager" unique_id=1576162366 instance=ExtResource("1_idj7w")]
+position = Vector2(329.00003, 224.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card6" parent="HandManager" unique_id=382721107 instance=ExtResource("1_idj7w")]
+position = Vector2(487.00003, 220.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card7" parent="HandManager" unique_id=889262939 instance=ExtResource("1_idj7w")]
+position = Vector2(627, 226.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card8" parent="HandManager" unique_id=1429551866 instance=ExtResource("1_idj7w")]
+position = Vector2(798, 215.99998)
+card_data = ExtResource("6_v1gob")
+
+[node name="Card9" parent="HandManager" unique_id=622108596 instance=ExtResource("1_idj7w")]
+position = Vector2(948, 202.99998)
 card_data = ExtResource("6_v1gob")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
@@ -102,17 +117,60 @@ text = "Actions: 5"
 
 [node name="HandAreaDisplay" type="ColorRect" parent="UI" unique_id=986068076]
 layout_mode = 0
-offset_left = 6.0
-offset_top = 448.0
-offset_right = 1277.0
-offset_bottom = 715.0
+offset_left = 240.0
+offset_top = 450.0
+offset_right = 1040.0
+offset_bottom = 720.0
 mouse_filter = 2
 color = Color(0.33, 0.33, 0.33, 1)
 
 [node name="HandArea" type="Area2D" parent="UI/HandAreaDisplay" unique_id=755406765]
-position = Vector2(640, 140)
+position = Vector2(400, 135)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UI/HandAreaDisplay/HandArea" unique_id=1687497886]
 shape = SubResource("RectangleShape2D_v1gob")
+
+[node name="DeckAreaDisplay" type="ColorRect" parent="UI" unique_id=1072249227]
+layout_mode = 0
+offset_top = 450.0
+offset_right = 200.0
+offset_bottom = 720.0
+color = Color(0.18, 0.72, 0.26999992, 1)
+
+[node name="DeckArea" type="Area2D" parent="UI/DeckAreaDisplay" unique_id=352771310]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/DeckAreaDisplay/DeckArea" unique_id=162484196]
+position = Vector2(100.5, 135.5)
+shape = SubResource("RectangleShape2D_jw32o")
+
+[node name="Label" type="Label" parent="UI/DeckAreaDisplay" unique_id=1375286249]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 107.0
+offset_bottom = 25.0
+text = "DECK"
+
+[node name="DiscardAreaDisplay" type="ColorRect" parent="UI" unique_id=1018606625]
+layout_mode = 0
+offset_left = 1079.0
+offset_top = 449.0
+offset_right = 1279.0
+offset_bottom = 719.0
+color = Color(1, 0.06999999, 0.06999999, 1)
+
+[node name="Area2D" type="Area2D" parent="UI/DiscardAreaDisplay" unique_id=108218261]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/DiscardAreaDisplay/Area2D" unique_id=1899356874]
+position = Vector2(99, 134.5)
+shape = SubResource("RectangleShape2D_50glp")
+
+[node name="Label" type="Label" parent="UI/DiscardAreaDisplay" unique_id=1322975930]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = 107.0
+offset_bottom = 25.0
+text = "DISCARD PILE"
 
 [connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="TurnManager" method="_on_play_area_area_entered"]

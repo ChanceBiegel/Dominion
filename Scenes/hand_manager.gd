@@ -1,12 +1,12 @@
 extends Node
 
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
-const CARD_OFFSET: Vector2 = Vector2(200,0)
+const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
 var cards_in_hand: Array[Card] = []
 var initial_positions: Dictionary = {}
 var hand_size: int
-const TWEEN_TIME: float = 0.2
+const TWEEN_TIME: float = 0.1
 
 func _ready() -> void:
 	hand_center = hand_area.global_position
@@ -17,7 +17,7 @@ func set_card_positions() -> void:
 		var card := cards_in_hand[i]
 		if card.is_dragging:
 			continue  # it follows the mouse; it snaps in when released
-		var target = hand_center - (CARD_OFFSET / 2) * (hand_size - 1) + CARD_OFFSET * i
+		var target = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
 		if card.move_tween:
 			card.move_tween.kill()
 		card.move_tween = card.create_tween()

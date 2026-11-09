@@ -2,12 +2,14 @@ class_name Card extends Area2D
 
 @onready var hand_manager: Node = $".."
 var move_tween: Tween
+var initial_scale: Vector2
 var clickable: bool = false
 var is_dragging: bool = false
 var in_hand_area: bool = false
 var mouse_pos: Vector2
 var mouse_offset: Vector2
 @export var card_data: CardData
+const SCALING_FACTOR: float = 1.5
 var card_name: String
 var card_cost: int
 var card_type
@@ -19,6 +21,7 @@ signal card_entered_hand(card: Card)
 
 
 func _ready() -> void:
+	initial_scale = global_scale
 	hand_manager.register_card(self)
 	hand_area.area_entered.connect(_on_hand_area_entered)
 	hand_area.area_exited.connect(_on_hand_area_exited)
@@ -31,14 +34,15 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Click"):
 		if clickable:
 			is_dragging = true
-			mouse_pos= get_global_mouse_position()
+			mouse_pos = get_global_mouse_position()
 			mouse_offset = mouse_pos - global_position
+			global_scale = initial_scale * SCALING_FACTOR
 			
 	elif event.is_action_released("Click"):
 		if is_dragging:
 			is_dragging = false
+			global_scale = initial_scale
 			card_released.emit(self)
-			print("signal emitted to hand")
 			
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

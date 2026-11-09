@@ -4,7 +4,6 @@ var money: int = 0
 var VP: int = 0
 var actions: int = 1
 var purchases: int = 1
-var card_outside_hand: bool = false
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
 signal card_played
