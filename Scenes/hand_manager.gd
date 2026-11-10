@@ -32,7 +32,15 @@ func register_card(card: Card) -> void:
 	card.hovered.connect(on_card_hovered)
 	card.unhovered.connect(on_card_unhovered)
 	print("Card signals connected")
-	
+
+func get_top_card() -> void:
+	var top_card: Card = null
+	for c in cards_hovering:
+		if top_card == null or c.z_index > top_card.z_index or (c.get_index() > top_card.get_index() and c.z_index == top_card.z_index):
+			top_card = c
+	print(top_card)
+			
+
 func _on_card_entered_hand(card: Card) -> void:
 	if card in cards_in_hand:
 		return
@@ -53,6 +61,7 @@ func on_card_released(card: Card) -> void:
 		
 func on_card_hovered(card: Card):
 	cards_hovering.append(card)
+	get_top_card()
 	
 func on_card_unhovered(card: Card):
 	cards_hovering.erase(card)
