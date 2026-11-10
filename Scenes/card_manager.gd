@@ -11,6 +11,9 @@ const TWEEN_TIME: float = 0.1
 
 func _ready() -> void:
 	hand_center = hand_area.global_position
+	
+func _process(delta: float) -> void:
+	pass
 
 func set_card_positions() -> void:
 	hand_size = cards_in_hand.size()
@@ -33,12 +36,16 @@ func register_card(card: Card) -> void:
 	card.unhovered.connect(on_card_unhovered)
 	print("Card signals connected")
 
-func get_top_card() -> void:
+func get_top_card() -> Card:
 	var top_card: Card = null
 	for c in cards_hovering:
 		if top_card == null or c.z_index > top_card.z_index or (c.get_index() > top_card.get_index() and c.z_index == top_card.z_index):
 			top_card = c
-	print(top_card)
+			top_card.set_highlight()
+	for c in cards_in_hand:
+		if c != top_card:
+			c.stop_highlight()
+	return top_card
 			
 
 func _on_card_entered_hand(card: Card) -> void:
@@ -65,3 +72,4 @@ func on_card_hovered(card: Card):
 	
 func on_card_unhovered(card: Card):
 	cards_hovering.erase(card)
+	get_top_card()

@@ -1,11 +1,12 @@
 class_name Card extends Area2D
 
-@onready var hand_manager: Node = $".."
+@onready var card_manager: Node = $".."
 var move_tween: Tween
 var initial_scale: Vector2
 var clickable: bool = false
 var is_dragging: bool = false
 var in_hand_area: bool = false
+var can_highlight: bool = true
 var mouse_pos: Vector2
 var mouse_offset: Vector2
 @export var card_data: CardData
@@ -24,7 +25,7 @@ signal unhovered(card: Card)
 
 func _ready() -> void:
 	initial_scale = global_scale
-	hand_manager.register_card(self)
+	card_manager.register_card(self)
 	hand_area.area_entered.connect(_on_hand_area_entered)
 	hand_area.area_exited.connect(_on_hand_area_exited)
 	card_name = card_data.name
@@ -34,7 +35,10 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Click"):
-		if clickable:
+		if clickable and card_manager.get_top_card() == self:
+			can_highlight = false
+			stop_highlight()
+			z_index += 100
 			is_dragging = true
 			mouse_pos = get_global_mouse_position()
 			mouse_offset = mouse_pos - global_position
@@ -42,6 +46,8 @@ func _input(event: InputEvent) -> void:
 			
 	elif event.is_action_released("Click"):
 		if is_dragging:
+			can_highlight = true
+			z_index -= 100
 			is_dragging = false
 			global_scale = initial_scale
 			card_released.emit(self)
@@ -59,6 +65,7 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	clickable = false
 	unhovered.emit(self)
+	stop_highlight()
 
 func _on_hand_area_exited(area: Area2D) -> void:
 	if area != self:
@@ -78,3 +85,10 @@ func _on_hand_area_entered(area: Area2D) -> void:
 	print("Card entered hand area")
 	in_hand_area = true
 	card_entered_hand.emit(self)
+
+func set_highlight() -> void:
+	if can_highlight:
+		get_child(0).modulate = Color(0.8,1,0.9)
+
+func stop_highlight() -> void:
+	get_child(0).modulate = Color(1,1,1)

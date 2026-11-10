@@ -3,8 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://cw73xjag3tb4u" path="res://Scenes/card.tscn" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/turn_manager.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
-[ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/hand_manager.gd" id="3_jw32o"]
+[ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/card_manager.gd" id="3_jw32o"]
+[ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="6_jw32o"]
 [ext_resource type="Resource" uid="uid://oii01nmgxj7g" path="res://Resources/Cards/Laboratory.tres" id="6_v1gob"]
+[ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="7_50glp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
@@ -26,56 +28,36 @@ script = ExtResource("2_idj7w")
 [node name="UIManager" type="Node" parent="." unique_id=1232897285]
 script = ExtResource("2_pbw6q")
 
-[node name="HandManager" type="Node" parent="." unique_id=1944656218]
+[node name="CardManager" type="Node" parent="." unique_id=1944656218]
 script = ExtResource("3_jw32o")
 
-[node name="Card4" parent="HandManager" unique_id=285776415 instance=ExtResource("1_idj7w")]
+[node name="Card4" parent="CardManager" unique_id=285776415 instance=ExtResource("1_idj7w")]
 position = Vector2(187.00006, 211.99998)
 card_data = ExtResource("6_v1gob")
 
-[node name="Card5" parent="HandManager" unique_id=1576162366 instance=ExtResource("1_idj7w")]
+[node name="Card5" parent="CardManager" unique_id=1576162366 instance=ExtResource("1_idj7w")]
 position = Vector2(329.00003, 224.99998)
 card_data = ExtResource("6_v1gob")
 
-[node name="Card6" parent="HandManager" unique_id=382721107 instance=ExtResource("1_idj7w")]
-position = Vector2(487.00003, 220.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card" parent="CardManager" unique_id=2022596908 instance=ExtResource("1_idj7w")]
+position = Vector2(528.99994, 147.99998)
+card_data = ExtResource("6_jw32o")
 
-[node name="Card7" parent="HandManager" unique_id=889262939 instance=ExtResource("1_idj7w")]
-position = Vector2(627, 226.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card2" parent="CardManager" unique_id=2006711428 instance=ExtResource("1_idj7w")]
+position = Vector2(780.99994, 160.99998)
+card_data = ExtResource("7_50glp")
 
-[node name="Card8" parent="HandManager" unique_id=1429551866 instance=ExtResource("1_idj7w")]
-position = Vector2(798, 215.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card3" parent="CardManager" unique_id=1224235548 instance=ExtResource("1_idj7w")]
+position = Vector2(894.99994, 315)
+card_data = ExtResource("7_50glp")
 
-[node name="Card9" parent="HandManager" unique_id=622108596 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card6" parent="CardManager" unique_id=1393119428 instance=ExtResource("1_idj7w")]
+position = Vector2(661.99994, 302.99997)
+card_data = ExtResource("7_50glp")
 
-[node name="Card10" parent="HandManager" unique_id=1313421638 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
-
-[node name="Card11" parent="HandManager" unique_id=1488844493 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
-
-[node name="Card12" parent="HandManager" unique_id=1048939475 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
-
-[node name="Card13" parent="HandManager" unique_id=1275845031 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
-
-[node name="Card14" parent="HandManager" unique_id=1084566951 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
-
-[node name="Card15" parent="HandManager" unique_id=2034264765 instance=ExtResource("1_idj7w")]
-position = Vector2(948, 202.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card7" parent="CardManager" unique_id=206513216 instance=ExtResource("1_idj7w")]
+position = Vector2(497.99997, 344.99997)
+card_data = ExtResource("7_50glp")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
 layout_mode = 3

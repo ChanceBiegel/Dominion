@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cc7o2a1r2j7f2"
-path="res://.godot/imported/dom_silver.jpg-4f63113e1628aa4b2330b0a0f125bdf3.ctex"
+uid="uid://chkaf1oex1sg8"
+path="res://.godot/imported/200px-Workshop~English~2016.jpg-d894289ed1f69e5527830d69f2d8516f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/dom_silver.jpg"
-dest_files=["res://.godot/imported/dom_silver.jpg-4f63113e1628aa4b2330b0a0f125bdf3.ctex"]
+source_file="res://Assets/Base Game/200px-Workshop~English~2016.jpg"
+dest_files=["res://.godot/imported/200px-Workshop~English~2016.jpg-d894289ed1f69e5527830d69f2d8516f.ctex"]
 
 [params]
 

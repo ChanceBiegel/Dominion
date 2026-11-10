@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dupvbvkrdwghq"
-path="res://.godot/imported/dom_copper.png-bb1bf062b56e6054156d896e2df96ec8.ctex"
+uid="uid://bo2jq6gwv8g8d"
+path="res://.godot/imported/200px-Harbinger~English~2021.jpg-42c902040b33ae4d9412fb18b5b965b9.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/dom_copper.png"
-dest_files=["res://.godot/imported/dom_copper.png-bb1bf062b56e6054156d896e2df96ec8.ctex"]
+source_file="res://Assets/Base Game/200px-Harbinger~English~2021.jpg"
+dest_files=["res://.godot/imported/200px-Harbinger~English~2021.jpg-42c902040b33ae4d9412fb18b5b965b9.ctex"]
 
 [params]
 

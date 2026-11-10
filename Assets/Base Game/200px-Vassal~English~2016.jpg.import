@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c13njbwukc10i"
-path="res://.godot/imported/dom_laboratory.jpg-f04cd8be9976d058fa7f0380b303d597.ctex"
+uid="uid://b01pis6tam2gk"
+path="res://.godot/imported/200px-Vassal~English~2016.jpg-a8502fd11ba4304048c278b726ced791.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/dom_laboratory.jpg"
-dest_files=["res://.godot/imported/dom_laboratory.jpg-f04cd8be9976d058fa7f0380b303d597.ctex"]
+source_file="res://Assets/Base Game/200px-Vassal~English~2016.jpg"
+dest_files=["res://.godot/imported/200px-Vassal~English~2016.jpg-a8502fd11ba4304048c278b726ced791.ctex"]
 
 [params]
 
