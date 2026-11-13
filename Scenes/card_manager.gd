@@ -16,6 +16,7 @@ var initial_positions: Dictionary = {}
 var hand_size: int
 var card_in_play_area: bool = false
 const TWEEN_TIME: float = 0.1
+const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
 func _ready() -> void:
@@ -33,10 +34,7 @@ func set_card_positions() -> void:
 			continue  # it follows the mouse; it snaps in when released
 		var target = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
 		card.z_index = i
-		if card.move_tween:
-			card.move_tween.kill()
-		card.move_tween = card.create_tween()
-		card.move_tween.tween_property(card, "global_position",target, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+		move_card(card,target)
 
 func register_card(card: Card) -> void:
 	card.card_entered_hand.connect(_on_card_entered_hand)
@@ -118,10 +116,19 @@ func _on_card_exited_play_area(_card: Card):
 	card_in_play_area = false
 
 func move_card_to_discard(card: Card):
+	move_card(card,discard_center)
+
+func move_card_to_deck(card: Card):
+	cards_in_deck.append(card)
+	card.card_image.texture = CARDBACK
+	move_card(card,deck_center)
+	
+func move_card(card, position):
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
-	card.move_tween.tween_property(card, "global_position",discard_center, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	card.move_tween.tween_property(card, "global_position",position, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
 
 func draw_cards(amount: int) -> void:
 	if cards_in_deck.size() > amount:
@@ -130,6 +137,14 @@ func draw_cards(amount: int) -> void:
 	else:
 		cards_in_discard_pile.shuffle()
 		cards_in_deck.append_array(cards_in_discard_pile)
+		for c in cards_in_discard_pile:
+			move_card_to_deck(c)
 		for i in range(amount-1):
+			cards_in_hand.append(cards_in_deck[i])
+			set_card_positions()
 			cards_in_deck.erase(cards_in_deck[i])
-	print(cards_in_deck)
+	
+
+
+func _on_draw_cards_debug_pressed() -> void:
+	draw_cards(5)

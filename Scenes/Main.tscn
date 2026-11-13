@@ -182,5 +182,14 @@ offset_right = 107.0
 offset_bottom = 25.0
 text = "DISCARD PILE"
 
+[node name="DrawCardsDebug" type="Button" parent="UI" unique_id=1586708029]
+layout_mode = 0
+offset_left = 13.0
+offset_top = 316.0
+offset_right = 113.0
+offset_bottom = 416.0
+text = "Draw 5 cards"
+
 [connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_entered"]
 [connection signal="area_exited" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_exited"]
+[connection signal="pressed" from="UI/DrawCardsDebug" to="CardManager" method="_on_draw_cards_debug_pressed"]
