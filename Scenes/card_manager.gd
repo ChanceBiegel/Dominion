@@ -1,18 +1,28 @@
 extends Node
 
+@onready var discard_area: ColorRect = $"../UI/DiscardAreaDisplay"
+@onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
+@onready var game_manager: Node = $"../GameManager"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
 const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
+var discard_center: Vector2
+var deck_center: Vector2
 var cards_in_hand: Array[Card] = []
 var cards_hovering: Array[Card]= []
+var cards_in_discard_pile: Array[Card] = []
+var cards_in_deck: Array[Card] = []
 var initial_positions: Dictionary = {}
 var hand_size: int
+var card_in_play_area: bool = false
 const TWEEN_TIME: float = 0.1
+signal card_played(card: Card)
 
 func _ready() -> void:
 	hand_center = hand_area.global_position
-	
-func _process(delta: float) -> void:
+	discard_center = discard_area.global_position + discard_area.size / 2
+	deck_center  = deck_area.global_position + deck_area.size / 2
+func _process(_delta: float) -> void:
 	pass
 
 func set_card_positions() -> void:
@@ -34,17 +44,25 @@ func register_card(card: Card) -> void:
 	card.card_released.connect(on_card_released)
 	card.hovered.connect(on_card_hovered)
 	card.unhovered.connect(on_card_unhovered)
+	card.card_entered_play_area.connect(_on_card_entered_play_area)
+	card.card_exited_play_area.connect(_on_card_exited_play_area)
 	print("Card signals connected")
 
 func get_top_card() -> Card:
+	cards_hovering = cards_hovering.filter(is_instance_valid)
 	var top_card: Card = null
 	for c in cards_hovering:
 		if top_card == null or c.z_index > top_card.z_index or (c.get_index() > top_card.get_index() and c.z_index == top_card.z_index):
 			top_card = c
-			if top_card:
-				top_card.set_highlight()
 	return top_card
-			
+
+func update_highlights() -> void:
+	var top_card = get_top_card()
+	for c in cards_hovering:
+		if c == top_card:
+			c.set_highlight()
+		else:
+			c.stop_highlight()
 
 func _on_card_entered_hand(card: Card) -> void:
 	if card in cards_in_hand:
@@ -58,17 +76,60 @@ func _on_card_left_hand_area(card: Card) -> void:
 	set_card_positions.call_deferred() #close the gap in hand when dragged out
 	
 func on_card_released(card: Card) -> void:
-	if card in cards_in_hand:
+	if card_in_play_area:
+		var highest_zindex: int = -100
+		if cards_in_discard_pile.size() == 0:
+			highest_zindex = card.z_index
+		else:
+			for c in cards_in_discard_pile:
+				if c.z_index > highest_zindex:
+					highest_zindex = c.z_index
+		card.z_index = highest_zindex + 1
+		cards_in_discard_pile.append(card)
 		set_card_positions()
+		move_card_to_discard(card)
+		print(cards_in_discard_pile)
 	else:
-		cards_in_hand.append(card)
-		set_card_positions()
+		if card in cards_in_hand:
+			set_card_positions()
+		else:
+			cards_in_hand.append(card)
+			set_card_positions()
 		
 func on_card_hovered(card: Card):
 	cards_hovering.append(card)
-	get_top_card()
+	update_highlights()
 	
 func on_card_unhovered(card: Card):
 	cards_hovering.erase(card)
-	get_top_card()
+	update_highlights()
+
+#func _on_card_played(card: Card):
+	#cards_hovering.erase(card)
+	#cards_in_hand.erase(card)
+	#cards_in_discard_pile.append(card)
+	#set_card_positions()
+	#move_card(card,discard_area.global_position)
+
+func _on_card_entered_play_area(_card: Card):
+	card_in_play_area = true
 	
+func _on_card_exited_play_area(_card: Card):
+	card_in_play_area = false
+
+func move_card_to_discard(card: Card):
+	if card.move_tween:
+		card.move_tween.kill()
+	card.move_tween = card.create_tween()
+	card.move_tween.tween_property(card, "global_position",discard_center, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func draw_cards(amount: int) -> void:
+	if cards_in_deck.size() > amount:
+		for i in range(amount-1):
+			cards_in_deck.erase(cards_in_deck[i])
+	else:
+		cards_in_discard_pile.shuffle()
+		cards_in_deck.append_array(cards_in_discard_pile)
+		for i in range(amount-1):
+			cards_in_deck.erase(cards_in_deck[i])
+	print(cards_in_deck)

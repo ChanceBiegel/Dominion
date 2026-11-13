@@ -1,11 +1,10 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
 [ext_resource type="PackedScene" uid="uid://cw73xjag3tb4u" path="res://Scenes/card.tscn" id="1_idj7w"]
-[ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/turn_manager.gd" id="2_idj7w"]
+[ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/game_manager.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/card_manager.gd" id="3_jw32o"]
 [ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="6_jw32o"]
-[ext_resource type="Resource" uid="uid://oii01nmgxj7g" path="res://Resources/Cards/Laboratory.tres" id="6_v1gob"]
 [ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="7_50glp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
@@ -22,7 +21,7 @@ size = Vector2(200, 269)
 
 [node name="Main" type="Node2D" unique_id=1203181833]
 
-[node name="TurnManager" type="Node" parent="." unique_id=1007367273]
+[node name="GameManager" type="Node" parent="." unique_id=1007367273]
 script = ExtResource("2_idj7w")
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285]
@@ -31,32 +30,36 @@ script = ExtResource("2_pbw6q")
 [node name="CardManager" type="Node" parent="." unique_id=1944656218]
 script = ExtResource("3_jw32o")
 
-[node name="Card4" parent="CardManager" unique_id=285776415 instance=ExtResource("1_idj7w")]
-position = Vector2(187.00006, 211.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card" parent="CardManager" unique_id=1576162366 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
+card_data = ExtResource("7_50glp")
 
-[node name="Card5" parent="CardManager" unique_id=1576162366 instance=ExtResource("1_idj7w")]
-position = Vector2(329.00003, 224.99998)
-card_data = ExtResource("6_v1gob")
+[node name="Card2" parent="CardManager" unique_id=1195512507 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
+card_data = ExtResource("7_50glp")
 
-[node name="Card" parent="CardManager" unique_id=2022596908 instance=ExtResource("1_idj7w")]
-position = Vector2(528.99994, 147.99998)
+[node name="Card3" parent="CardManager" unique_id=90464906 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
+card_data = ExtResource("7_50glp")
+
+[node name="Card4" parent="CardManager" unique_id=708179698 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
+card_data = ExtResource("7_50glp")
+
+[node name="Card5" parent="CardManager" unique_id=27840022 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
 card_data = ExtResource("6_jw32o")
 
-[node name="Card2" parent="CardManager" unique_id=2006711428 instance=ExtResource("1_idj7w")]
-position = Vector2(780.99994, 160.99998)
+[node name="Card6" parent="CardManager" unique_id=249568523 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
 card_data = ExtResource("7_50glp")
 
-[node name="Card3" parent="CardManager" unique_id=1224235548 instance=ExtResource("1_idj7w")]
-position = Vector2(894.99994, 315)
+[node name="Card7" parent="CardManager" unique_id=194043178 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
 card_data = ExtResource("7_50glp")
 
-[node name="Card6" parent="CardManager" unique_id=1393119428 instance=ExtResource("1_idj7w")]
-position = Vector2(661.99994, 302.99997)
-card_data = ExtResource("7_50glp")
-
-[node name="Card7" parent="CardManager" unique_id=206513216 instance=ExtResource("1_idj7w")]
-position = Vector2(497.99997, 344.99997)
+[node name="Card8" parent="CardManager" unique_id=1234013324 instance=ExtResource("1_idj7w")]
+position = Vector2(565, 223)
 card_data = ExtResource("7_50glp")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
@@ -165,9 +168,9 @@ offset_right = 1279.0
 offset_bottom = 719.0
 color = Color(1, 0.06999999, 0.06999999, 1)
 
-[node name="Area2D" type="Area2D" parent="UI/DiscardAreaDisplay" unique_id=108218261]
+[node name="DiscardArea" type="Area2D" parent="UI/DiscardAreaDisplay" unique_id=108218261]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/DiscardAreaDisplay/Area2D" unique_id=1899356874]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/DiscardAreaDisplay/DiscardArea" unique_id=1899356874]
 position = Vector2(99, 134.5)
 shape = SubResource("RectangleShape2D_50glp")
 
@@ -179,4 +182,5 @@ offset_right = 107.0
 offset_bottom = 25.0
 text = "DISCARD PILE"
 
-[connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="TurnManager" method="_on_play_area_area_entered"]
+[connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_entered"]
+[connection signal="area_exited" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_exited"]

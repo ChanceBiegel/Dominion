@@ -3,10 +3,9 @@
 [ext_resource type="Script" uid="uid://bnur7n2fllrdy" path="res://Scripts/card.gd" id="1_wf8id"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
-size = Vector2(179, 283)
+size = Vector2(140, 250)
 
 [node name="Card" type="Area2D" unique_id=1576162366]
-scale = Vector2(0.7, 0.7)
 script = ExtResource("1_wf8id")
 
 [node name="CardImage" type="Sprite2D" parent="." unique_id=472107651]

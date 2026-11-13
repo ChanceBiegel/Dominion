@@ -6,14 +6,15 @@ var actions: int = 1
 var purchases: int = 1
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
-signal card_played
+@onready var card_manager: Node = $"../CardManager"
 
-func _on_play_area_area_entered(area: Area2D) -> void:
-	if area is Card:
-		area.card_data.play(self)
-		card_played.emit()
-		area.queue_free()
+
+func _ready() -> void:
+	card_manager.card_played.connect(_on_card_played)
 	
+func _on_card_played(card: Card):
+	card.card_data.play(self)
+
 func add_money(amount: int) -> void:
 	money += amount
 	money_changed.emit(money)

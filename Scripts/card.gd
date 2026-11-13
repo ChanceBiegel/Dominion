@@ -7,6 +7,7 @@ var clickable: bool = false
 var is_dragging: bool = false
 var in_hand_area: bool = false
 var can_highlight: bool = true
+var in_play_area: bool = false
 var mouse_pos: Vector2
 var mouse_offset: Vector2
 @export var card_data: CardData
@@ -21,6 +22,8 @@ signal card_left_hand_area(card: Card)
 signal card_entered_hand(card: Card)
 signal hovered(card: Card)
 signal unhovered(card: Card)
+signal card_entered_play_area(card: Card)
+signal card_exited_play_area(card: Card)
 
 
 func _ready() -> void:
@@ -51,7 +54,6 @@ func _input(event: InputEvent) -> void:
 			is_dragging = false
 			global_scale = initial_scale
 			card_released.emit(self)
-			
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
@@ -92,3 +94,13 @@ func set_highlight() -> void:
 
 func stop_highlight() -> void:
 	get_child(0).modulate = Color(1,1,1)
+
+func _on_play_area_area_entered(area: Area2D) -> void:
+	if area is Card:
+		card_entered_play_area.emit(self)
+		print("Card entered play area")
+
+func _on_play_area_area_exited(area: Area2D) -> void:
+	if area is Card:
+		card_exited_play_area.emit(self)
+		print("Card exited play area")
