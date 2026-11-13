@@ -1,6 +1,7 @@
 extends Node
 
 @onready var discard_area: ColorRect = $"../UI/DiscardAreaDisplay"
+@onready var play_stack_area: ColorRect = $"../UI/PlayStackArea"
 @onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
 @onready var game_manager: Node = $"../GameManager"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
@@ -8,10 +9,12 @@ const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
 var discard_center: Vector2
 var deck_center: Vector2
+var play_stack_center: Vector2
 var cards_in_hand: Array[Card] = []
 var cards_hovering: Array[Card]= []
 var cards_in_discard_pile: Array[Card] = []
 var cards_in_deck: Array[Card] = []
+var cards_in_play_stack: Array[Card] = []
 var initial_positions: Dictionary = {}
 var hand_size: int
 var card_in_play_area: bool = false
@@ -23,6 +26,7 @@ func _ready() -> void:
 	hand_center = hand_area.global_position
 	discard_center = discard_area.global_position + discard_area.size / 2
 	deck_center  = deck_area.global_position + deck_area.size / 2
+	play_stack_center = play_stack_area.global_position + play_stack_area.size / 2
 func _process(_delta: float) -> void:
 	pass
 
@@ -63,7 +67,7 @@ func update_highlights() -> void:
 			c.stop_highlight()
 
 func _on_card_entered_hand(card: Card) -> void:
-	if card in cards_in_hand:
+	if card in cards_in_hand or card in cards_in_deck or card in cards_in_discard_pile:
 		return
 	cards_in_hand.append(card)
 
@@ -75,6 +79,7 @@ func _on_card_left_hand_area(card: Card) -> void:
 	
 func on_card_released(card: Card) -> void:
 	if card_in_play_area:
+		cards_in_hand.erase(card)
 		var highest_zindex: int = -100
 		if cards_in_discard_pile.size() == 0:
 			highest_zindex = card.z_index
@@ -83,10 +88,10 @@ func on_card_released(card: Card) -> void:
 				if c.z_index > highest_zindex:
 					highest_zindex = c.z_index
 		card.z_index = highest_zindex + 1
-		cards_in_discard_pile.append(card)
 		set_card_positions()
-		move_card_to_discard(card)
-		print(cards_in_discard_pile)
+		move_card(card,play_stack_center)
+		cards_in_play_stack.append(card)
+		card_played.emit(card)
 	else:
 		if card in cards_in_hand:
 			set_card_positions()
@@ -109,42 +114,51 @@ func on_card_unhovered(card: Card):
 	#set_card_positions()
 	#move_card(card,discard_area.global_position)
 
-func _on_card_entered_play_area(_card: Card):
+func _on_card_entered_play_area(card: Card):
 	card_in_play_area = true
 	
-func _on_card_exited_play_area(_card: Card):
+func _on_card_exited_play_area(card: Card):
 	card_in_play_area = false
 
 func move_card_to_discard(card: Card):
 	move_card(card,discard_center)
 
 func move_card_to_deck(card: Card):
-	cards_in_deck.append(card)
 	card.card_image.texture = CARDBACK
 	move_card(card,deck_center)
 	
-func move_card(card, position):
+func move_card(card, target):
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
-	card.move_tween.tween_property(card, "global_position",position, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-
+	card.move_tween.tween_property(card, "global_position",target, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func draw_cards(amount: int) -> void:
-	if cards_in_deck.size() > amount:
-		for i in range(amount-1):
-			cards_in_deck.erase(cards_in_deck[i])
-	else:
-		cards_in_discard_pile.shuffle()
-		cards_in_deck.append_array(cards_in_discard_pile)
-		for c in cards_in_discard_pile:
-			move_card_to_deck(c)
-		for i in range(amount-1):
-			cards_in_hand.append(cards_in_deck[i])
-			set_card_positions()
-			cards_in_deck.erase(cards_in_deck[i])
-	
+	if cards_in_deck.size() < amount and cards_in_discard_pile.size() > 0:
+		reshuffle_discard_into_deck()
 
+	var to_draw: int = mini(amount, cards_in_deck.size())
+	for i in to_draw:
+		var c: Card = cards_in_deck.pop_front()
+		cards_in_hand.append(c)
+		c.card_image.texture = c.card_data.image
+	set_card_positions()
+
+func reshuffle_discard_into_deck() -> void:
+	cards_in_discard_pile.shuffle()
+	for c in cards_in_discard_pile:
+		move_card_to_deck(c)
+	cards_in_deck.append_array(cards_in_discard_pile)
+	cards_in_discard_pile.clear()
 
 func _on_draw_cards_debug_pressed() -> void:
-	draw_cards(5)
+	draw_cards(1)
+	print("Cards in deck: " + str(cards_in_deck.size()))
+	print("Cards in hand: " + str(cards_in_hand.size()))
+	print("Cards in discard pile: " + str(cards_in_discard_pile.size()))
+
+func _on_play_cards_debug_pressed() -> void:
+	for c in cards_in_play_stack:
+		cards_in_discard_pile.append(c)
+		move_card_to_discard(c)
+	cards_in_play_stack.clear()

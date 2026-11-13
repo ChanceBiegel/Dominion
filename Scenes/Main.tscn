@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/card_manager.gd" id="3_jw32o"]
 [ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="6_jw32o"]
 [ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="7_50glp"]
+[ext_resource type="Resource" uid="uid://oii01nmgxj7g" path="res://Resources/Cards/Laboratory.tres" id="7_jw32o"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
@@ -31,36 +32,48 @@ script = ExtResource("2_pbw6q")
 script = ExtResource("3_jw32o")
 
 [node name="Card" parent="CardManager" unique_id=1576162366 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
+position = Vector2(585, 130)
 card_data = ExtResource("7_50glp")
 
 [node name="Card2" parent="CardManager" unique_id=1195512507 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
+position = Vector2(729, 122)
 card_data = ExtResource("7_50glp")
 
 [node name="Card3" parent="CardManager" unique_id=90464906 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
+position = Vector2(863, 121)
 card_data = ExtResource("7_50glp")
 
 [node name="Card4" parent="CardManager" unique_id=708179698 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
+position = Vector2(827, 263)
+card_data = ExtResource("7_50glp")
+
+[node name="Card10" parent="CardManager" unique_id=1298943115 instance=ExtResource("1_idj7w")]
+position = Vector2(526, 291)
 card_data = ExtResource("7_50glp")
 
 [node name="Card5" parent="CardManager" unique_id=27840022 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
+position = Vector2(168, 237)
 card_data = ExtResource("6_jw32o")
 
 [node name="Card6" parent="CardManager" unique_id=249568523 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
-card_data = ExtResource("7_50glp")
+position = Vector2(155, 247)
+card_data = ExtResource("6_jw32o")
 
 [node name="Card7" parent="CardManager" unique_id=194043178 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
-card_data = ExtResource("7_50glp")
+position = Vector2(167, 250)
+card_data = ExtResource("6_jw32o")
 
 [node name="Card8" parent="CardManager" unique_id=1234013324 instance=ExtResource("1_idj7w")]
-position = Vector2(565, 223)
-card_data = ExtResource("7_50glp")
+position = Vector2(172, 213)
+card_data = ExtResource("6_jw32o")
+
+[node name="Card9" parent="CardManager" unique_id=1192203861 instance=ExtResource("1_idj7w")]
+position = Vector2(172, 252)
+card_data = ExtResource("6_jw32o")
+
+[node name="Card11" parent="CardManager" unique_id=394253259 instance=ExtResource("1_idj7w")]
+position = Vector2(376, 252)
+card_data = ExtResource("7_jw32o")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
 layout_mode = 3
@@ -182,14 +195,31 @@ offset_right = 107.0
 offset_bottom = 25.0
 text = "DISCARD PILE"
 
+[node name="PlayStackArea" type="ColorRect" parent="UI" unique_id=799414709]
+layout_mode = 0
+offset_left = 248.0
+offset_top = 85.0
+offset_right = 1027.0
+offset_bottom = 309.0
+mouse_filter = 2
+
 [node name="DrawCardsDebug" type="Button" parent="UI" unique_id=1586708029]
 layout_mode = 0
 offset_left = 13.0
 offset_top = 316.0
 offset_right = 113.0
 offset_bottom = 416.0
-text = "Draw 5 cards"
+text = "Draw card"
+
+[node name="PlayCardsDebug" type="Button" parent="UI" unique_id=829254587]
+layout_mode = 0
+offset_left = 19.0
+offset_top = 206.0
+offset_right = 96.0
+offset_bottom = 257.0
+text = "Play Cards"
 
 [connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_entered"]
 [connection signal="area_exited" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_exited"]
 [connection signal="pressed" from="UI/DrawCardsDebug" to="CardManager" method="_on_draw_cards_debug_pressed"]
+[connection signal="pressed" from="UI/PlayCardsDebug" to="CardManager" method="_on_play_cards_debug_pressed"]

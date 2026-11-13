@@ -74,7 +74,7 @@ func _on_hand_area_exited(area: Area2D) -> void:
 		return
 	if not in_hand_area:
 		return
-	print("Card left hand area")
+	#print("Card left hand area")
 	in_hand_area = false
 	card_left_hand_area.emit(self)
 
@@ -84,7 +84,7 @@ func _on_hand_area_entered(area: Area2D) -> void:
 		return
 	if in_hand_area:
 		return
-	print("Card entered hand area")
+	#print("Card entered hand area")
 	in_hand_area = true
 	card_entered_hand.emit(self)
 
@@ -98,9 +98,9 @@ func stop_highlight() -> void:
 func _on_play_area_area_entered(area: Area2D) -> void:
 	if area is Card:
 		card_entered_play_area.emit(self)
-		print("Card entered play area")
+		#print("Card entered play area")
 
 func _on_play_area_area_exited(area: Area2D) -> void:
 	if area is Card:
 		card_exited_play_area.emit(self)
-		print("Card exited play area")
+		#print("Card exited play area")

@@ -35,4 +35,4 @@ func decrease_actions(amount: int) -> void:
 	print("actions decreased with " + str(amount) + ", total actions: " + str(actions))
 	
 func draw_cards(amount: int) -> void:
-	print("Drawing cards: " + str(amount))
+	card_manager.draw_cards(amount)
