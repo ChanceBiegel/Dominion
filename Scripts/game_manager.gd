@@ -10,6 +10,7 @@ signal money_changed(amount: int)
 signal actions_changed(amount: int)
 @onready var card_manager: Node = $"../CardManager"
 var current_phase: Phase = Phase.ACTION
+signal phase_entered()
 
 func _ready() -> void:
 	card_manager.card_played.connect(_on_card_played)
@@ -45,6 +46,16 @@ func next_phase() -> void:
 			current_phase = Phase.BUY
 		Phase.BUY:
 			current_phase = Phase.CLEANUP
+			next_phase()
 		Phase.CLEANUP:
-			#end_turn()
+			card_manager.clean_up_cards()
+			money = 0
+			actions = 1
+			money_changed.emit(money)
+			actions_changed.emit(actions)
 			current_phase = Phase.ACTION
+
+
+func _on_btn_next_phase_pressed() -> void:
+	next_phase()
+	phase_entered.emit()

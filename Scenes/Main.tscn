@@ -104,6 +104,7 @@ offset_top = 6.0
 offset_right = -2.5600586
 offset_bottom = 266.0
 grow_horizontal = 0
+mouse_filter = 2
 
 [node name="PlayArea" type="Area2D" parent="UI/CardPlayZone" unique_id=632412410]
 position = Vector2(2.9999695, 3)
@@ -239,6 +240,7 @@ offset_bottom = 257.0
 text = "Play Cards"
 
 [node name="RulesLayer" type="CanvasLayer" parent="UI" unique_id=838986262]
+visible = false
 script = ExtResource("8_sxkr1")
 
 [node name="Background" type="ColorRect" parent="UI/RulesLayer" unique_id=1388438233]
@@ -279,6 +281,29 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
 text = "X"
 
+[node name="ColorRect" type="ColorRect" parent="UI" unique_id=58943509]
+layout_mode = 0
+offset_left = 1106.0
+offset_top = 323.0
+offset_right = 1252.0
+offset_bottom = 426.0
+color = Color(0.7289079, 0.5300827, 0.35512727, 1)
+
+[node name="BtnNextPhase" type="Button" parent="UI/ColorRect" unique_id=1196673691]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 48.0
+offset_right = 141.0
+offset_bottom = 99.0
+text = "Next Phase"
+
+[node name="LblCurrentPhase" type="Label" parent="UI/ColorRect" unique_id=333355816]
+layout_mode = 0
+offset_right = 139.0
+offset_bottom = 47.0
+text = "Current Phase:"
+autowrap_mode = 2
+
 [connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_entered"]
 [connection signal="area_exited" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_exited"]
 [connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
@@ -287,3 +312,4 @@ text = "X"
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnNextPage" to="UI/RulesLayer" method="_on_btn_next_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnPreviousPage" to="UI/RulesLayer" method="_on_btn_previous_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnCloseRules" to="UI/RulesLayer" method="_on_btn_close_rules_pressed"]
+[connection signal="pressed" from="UI/ColorRect/BtnNextPhase" to="GameManager" method="_on_btn_next_phase_pressed"]

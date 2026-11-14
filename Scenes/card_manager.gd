@@ -79,8 +79,32 @@ func _on_card_left_hand_area(card: Card) -> void:
 	
 func on_card_released(card: Card) -> void:
 	if card_in_play_area:
-		if game_manager.current_phase == game_manager.Phase.ACTION and card.card_type == CardData.CardType.ACTION:
-			pass
+		if game_manager.current_phase == game_manager.Phase.ACTION:
+			if card.card_type == CardData.CardType.ACTION:
+				play_card(card)
+			else:
+				if card in cards_in_hand:
+					set_card_positions()
+				else:
+					cards_in_hand.append(card)
+					set_card_positions()
+		elif game_manager.current_phase == game_manager.Phase.BUY:
+			if card.card_type == CardData.CardType.TREASURE:
+				play_card(card)
+			else:
+				if card in cards_in_hand:
+					set_card_positions()
+				else:
+					cards_in_hand.append(card)
+					set_card_positions()
+	else:
+		if card in cards_in_hand:
+			set_card_positions()
+		else:
+			cards_in_hand.append(card)
+			set_card_positions()
+			
+func play_card(card: Card) -> void:
 		cards_in_hand.erase(card)
 		var highest_zindex: int = -100
 		if cards_in_discard_pile.size() == 0:
@@ -94,12 +118,6 @@ func on_card_released(card: Card) -> void:
 		move_card(card,play_stack_center)
 		cards_in_play_stack.append(card)
 		card_played.emit(card)
-	else:
-		if card in cards_in_hand:
-			set_card_positions()
-		else:
-			cards_in_hand.append(card)
-			set_card_positions()
 		
 func on_card_hovered(card: Card):
 	cards_hovering.append(card)
@@ -153,6 +171,17 @@ func reshuffle_discard_into_deck() -> void:
 	cards_in_deck.append_array(cards_in_discard_pile)
 	cards_in_discard_pile.clear()
 
+func clean_up_cards() -> void:
+	for c in cards_in_play_stack:
+		move_card_to_discard(c)
+		cards_in_discard_pile.append(c)
+	for c in cards_in_hand:
+		move_card_to_discard(c)
+		cards_in_discard_pile.append(c)
+	cards_in_play_stack.clear()
+	cards_in_hand.clear()
+	draw_cards(5)
+	
 func _on_draw_cards_debug_pressed() -> void:
 	draw_cards(1)
 	print("Cards in deck: " + str(cards_in_deck.size()))
