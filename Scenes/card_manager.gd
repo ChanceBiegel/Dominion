@@ -79,6 +79,8 @@ func _on_card_left_hand_area(card: Card) -> void:
 	
 func on_card_released(card: Card) -> void:
 	if card_in_play_area:
+		if game_manager.current_phase == game_manager.Phase.ACTION and card.card_type == CardData.CardType.ACTION:
+			pass
 		cards_in_hand.erase(card)
 		var highest_zindex: int = -100
 		if cards_in_discard_pile.size() == 0:
@@ -114,10 +116,10 @@ func on_card_unhovered(card: Card):
 	#set_card_positions()
 	#move_card(card,discard_area.global_position)
 
-func _on_card_entered_play_area(card: Card):
+func _on_card_entered_play_area(_card: Card):
 	card_in_play_area = true
 	
-func _on_card_exited_play_area(card: Card):
+func _on_card_exited_play_area(_card: Card):
 	card_in_play_area = false
 
 func move_card_to_discard(card: Card):

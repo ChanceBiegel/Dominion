@@ -7,6 +7,8 @@
 [ext_resource type="Resource" uid="uid://cp38j0hm13b1u" path="res://Resources/Cards/Copper.tres" id="6_jw32o"]
 [ext_resource type="Resource" uid="uid://xeljh85ygyl7" path="res://Resources/Cards/Silver.tres" id="7_50glp"]
 [ext_resource type="Resource" uid="uid://oii01nmgxj7g" path="res://Resources/Cards/Laboratory.tres" id="7_jw32o"]
+[ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
+[ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scenes/RulebookManager.gd" id="8_sxkr1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
@@ -19,6 +21,15 @@ size = Vector2(199, 271)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50glp"]
 size = Vector2(200, 269)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kpch"]
+bg_color = Color(0.34117648, 0.039215688, 0.039215688, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy5pj"]
+bg_color = Color(0.6, 0.072000004, 0.072000004, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmxlf"]
+bg_color = Color(0.34117648, 0.039215688, 0.039215688, 1)
 
 [node name="Main" type="Node2D" unique_id=1203181833]
 
@@ -203,6 +214,14 @@ offset_right = 1027.0
 offset_bottom = 309.0
 mouse_filter = 2
 
+[node name="BtnOpenRules" type="Button" parent="UI" unique_id=1733617643]
+layout_mode = 0
+offset_left = 301.0
+offset_top = 11.0
+offset_right = 401.0
+offset_bottom = 71.0
+text = "Rulebook"
+
 [node name="DrawCardsDebug" type="Button" parent="UI" unique_id=1586708029]
 layout_mode = 0
 offset_left = 13.0
@@ -219,7 +238,52 @@ offset_right = 96.0
 offset_bottom = 257.0
 text = "Play Cards"
 
+[node name="RulesLayer" type="CanvasLayer" parent="UI" unique_id=838986262]
+script = ExtResource("8_sxkr1")
+
+[node name="Background" type="ColorRect" parent="UI/RulesLayer" unique_id=1388438233]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.28627452, 0.28627452, 0.28627452, 0.8627451)
+
+[node name="Page" type="Sprite2D" parent="UI/RulesLayer/Background" unique_id=973713019]
+position = Vector2(640, 360)
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("8_50glp")
+
+[node name="BtnNextPage" type="Button" parent="UI/RulesLayer/Background" unique_id=331093483]
+layout_mode = 0
+offset_left = 948.0
+offset_top = 310.0
+offset_right = 1048.0
+offset_bottom = 360.0
+text = "Next Page"
+autowrap_mode = 2
+
+[node name="BtnPreviousPage" type="Button" parent="UI/RulesLayer/Background" unique_id=786681792]
+layout_mode = 0
+offset_left = 225.0
+offset_top = 310.0
+offset_right = 325.0
+offset_bottom = 360.0
+text = "Previous Page"
+autowrap_mode = 2
+
+[node name="BtnCloseRules" type="Button" parent="UI/RulesLayer/Background" unique_id=1611738787]
+layout_mode = 0
+offset_left = 896.0
+offset_right = 938.0
+offset_bottom = 36.0
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
+text = "X"
+
 [connection signal="area_entered" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_entered"]
 [connection signal="area_exited" from="UI/CardPlayZone/PlayArea" to="CardManager/Card" method="_on_play_area_area_exited"]
+[connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
 [connection signal="pressed" from="UI/DrawCardsDebug" to="CardManager" method="_on_draw_cards_debug_pressed"]
 [connection signal="pressed" from="UI/PlayCardsDebug" to="CardManager" method="_on_play_cards_debug_pressed"]
+[connection signal="pressed" from="UI/RulesLayer/Background/BtnNextPage" to="UI/RulesLayer" method="_on_btn_next_page_pressed"]
+[connection signal="pressed" from="UI/RulesLayer/Background/BtnPreviousPage" to="UI/RulesLayer" method="_on_btn_previous_page_pressed"]
+[connection signal="pressed" from="UI/RulesLayer/Background/BtnCloseRules" to="UI/RulesLayer" method="_on_btn_close_rules_pressed"]
