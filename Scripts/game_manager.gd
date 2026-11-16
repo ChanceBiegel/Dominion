@@ -49,18 +49,20 @@ func next_phase() -> void:
 	match current_phase:
 		Phase.ACTION:
 			current_phase = Phase.BUY
+			phase_entered.emit()
 		Phase.BUY:
 			current_phase = Phase.CLEANUP
-			next_phase()
-		Phase.CLEANUP:
 			card_manager.clean_up_cards()
 			money = 0
 			actions = 1
 			money_changed.emit(money)
 			actions_changed.emit(actions)
+			phase_entered.emit()
+			#await get_tree().create_timer(2).timeout
+		Phase.CLEANUP:
 			current_phase = Phase.ACTION
+			phase_entered.emit()
 
 
 func _on_btn_next_phase_pressed() -> void:
 	next_phase()
-	phase_entered.emit()

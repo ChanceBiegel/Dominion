@@ -5,6 +5,7 @@ extends Node
 @onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
 @onready var game_manager: Node = $"../GameManager"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
+@onready var discard_to_deck_timer: Timer = $"../DiscardToDeckTimer"
 const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
 const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
@@ -21,7 +22,7 @@ var hand_size: int
 var card_in_play_area: bool = false
 const HAND_TWEEN_TIME: float = 0.1
 const MOVE_TWEEN_TIME: float = 0.3
-const MOVE_STAGGER: float = 0.1
+const MOVE_STAGGER: float = 0.05
 const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
@@ -58,7 +59,7 @@ func set_card_positions(new_cards: Array[Card] = []) -> void:
 		card.z_index = i
 		var new_index := new_cards.find(card)
 		if new_index >= 0:
-			move_card(card, target, MOVE_TWEEN_TIME, new_index * MOVE_STAGGER)
+			move_card(card, target, MOVE_TWEEN_TIME)
 		else:
 			move_card(card, target, HAND_TWEEN_TIME)
 
@@ -119,6 +120,12 @@ func on_card_released(card: Card) -> void:
 				else:
 					cards_in_hand.append(card)
 					set_card_positions()
+		elif game_manager.current_phase == game_manager.Phase.CLEANUP:
+			if card in cards_in_hand:
+				set_card_positions()
+			else:
+				cards_in_hand.append(card)
+				set_card_positions()
 	else:
 		if card in cards_in_hand:
 			set_card_positions()
@@ -157,25 +164,23 @@ func _on_card_exited_play_area(_card: Card):
 	card_in_play_area = false
 
 func move_card_to_discard(card: Card):
-	move_card(card,discard_center, MOVE_TWEEN_TIME, MOVE_STAGGER)
+	move_card(card,discard_center, MOVE_TWEEN_TIME)
 
 func move_card_to_deck(card: Card):
 	card.card_image.texture = CARDBACK
-	move_card(card,deck_center,MOVE_TWEEN_TIME, MOVE_STAGGER)
+	move_card(card,deck_center,MOVE_TWEEN_TIME)
 	
-func move_card(card, target, tween_time: float, delay: float = 0.0):
+func move_card(card, target, tween_time: float):
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
 	var t = card.move_tween.tween_property(card, "global_position", target, tween_time)
 	t.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
-	if delay > 0.0:
-		t.set_delay(delay)
 
 	
 func draw_cards(amount: int) -> void:
 	if cards_in_deck.size() < amount and cards_in_discard_pile.size() > 0:
-		reshuffle_discard_into_deck()
+		await reshuffle_discard_into_deck()
 
 	var drawn: Array[Card] = []
 	var to_draw: int = mini(amount, cards_in_deck.size())
@@ -187,22 +192,34 @@ func draw_cards(amount: int) -> void:
 	set_card_positions(drawn)
 
 func reshuffle_discard_into_deck() -> void:
-	cards_in_discard_pile.shuffle()
-	for c in cards_in_discard_pile:
-		move_card_to_deck(c)
-	cards_in_deck.append_array(cards_in_discard_pile)
+	var to_move: Array[Card] = cards_in_discard_pile.duplicate()
+	to_move.shuffle()
 	cards_in_discard_pile.clear()
+	cards_in_deck.append_array(to_move)
+
+	for c in to_move:
+		move_card_to_deck(c)
+		await get_tree().create_timer(MOVE_STAGGER).timeout
+	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
 func clean_up_cards() -> void:
-	for c in cards_in_play_stack:
-		move_card_to_discard(c)
-		cards_in_discard_pile.append(c)
-	for c in cards_in_hand:
-		move_card_to_discard(c)
-		cards_in_discard_pile.append(c)
+	var to_discard: Array[Card] = []
+	to_discard.append_array(cards_in_play_stack)
+	to_discard.append_array(cards_in_hand)
+
+	# State first: nothing is "in hand" or "in play" anymore
 	cards_in_play_stack.clear()
 	cards_in_hand.clear()
-	draw_cards(5)
+	cards_in_discard_pile.append_array(to_discard)
+
+	# Then animate, iterating over the local copy
+	for c in to_discard:
+		move_card_to_discard(c)
+		await get_tree().create_timer(MOVE_STAGGER).timeout
+
+	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout  # let the last card land
+	await draw_cards(5)
+	game_manager.next_phase()
 	
 func _on_draw_cards_debug_pressed() -> void:
 	draw_cards(1)
@@ -215,3 +232,9 @@ func _on_play_cards_debug_pressed() -> void:
 		cards_in_discard_pile.append(c)
 		move_card_to_discard(c)
 	cards_in_play_stack.clear()
+
+
+func _on_btn_debug_pressed() -> void:
+	print("Cards in hand: " + str(cards_in_hand.size()))
+	print("Cards in discard: " + str(cards_in_discard_pile.size()))
+	print("Cards in deck: " + str(cards_in_deck.size()))

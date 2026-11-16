@@ -3,8 +3,15 @@
 [ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/game_manager.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/card_manager.gd" id="3_jw32o"]
+[ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/200px-Copper~English~2016.jpg" id="6_4kpch"]
+[ext_resource type="Texture2D" uid="uid://bip0msol8gn17" path="res://Assets/Basic Cards/200px-Silver~English~2016.jpg" id="7_grg3l"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
+[ext_resource type="Texture2D" uid="uid://dv3wjoinmoafw" path="res://Assets/Basic Cards/200px-Gold~English~2016.jpg" id="8_frkhe"]
 [ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scenes/RulebookManager.gd" id="8_sxkr1"]
+[ext_resource type="Texture2D" uid="uid://bq3x3utg1do8j" path="res://Assets/Basic Cards/200px-Estate~English~2016.jpg" id="9_1p5hy"]
+[ext_resource type="Texture2D" uid="uid://b4v04lk35r480" path="res://Assets/Basic Cards/200px-Duchy~English~2016.jpg" id="10_h1m7h"]
+[ext_resource type="Texture2D" uid="uid://dkywokb2g6rao" path="res://Assets/Basic Cards/200px-Province~English~2016.jpg" id="11_erwvk"]
+[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/200px-Laboratory~English~2016.jpg" id="12_grg3l"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
@@ -261,6 +268,134 @@ offset_bottom = 47.0
 text = "Current Phase:"
 autowrap_mode = 2
 
+[node name="BtnDebug" type="Button" parent="UI" unique_id=233942889]
+layout_mode = 0
+offset_left = 526.0
+offset_top = 8.0
+offset_right = 732.0
+offset_bottom = 87.0
+text = "Debug"
+
+[node name="BtnBuyCard" type="Button" parent="UI" unique_id=1350160286]
+layout_mode = 0
+offset_left = 542.0
+offset_top = 370.0
+offset_right = 666.0
+offset_bottom = 438.0
+text = "Buy cards"
+
+[node name="ShopLayer" type="CanvasLayer" parent="UI" unique_id=801625126]
+
+[node name="Background" type="ColorRect" parent="UI/ShopLayer" unique_id=207211476]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.28627452, 0.28627452, 0.28627452, 0.8627451)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ShopLayer/Background" unique_id=1089349813]
+layout_mode = 0
+offset_left = 335.0
+offset_top = 116.0
+offset_right = 1555.0
+offset_bottom = 1176.0
+scale = Vector2(0.5, 0.5)
+
+[node name="MarginContainer" type="MarginContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1632994617]
+layout_mode = 2
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer" unique_id=968607212]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1800943016]
+layout_mode = 2
+texture = ExtResource("6_4kpch")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=942548921]
+layout_mode = 2
+texture = ExtResource("7_grg3l")
+
+[node name="TextureRect3" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1357742382]
+layout_mode = 2
+texture = ExtResource("8_frkhe")
+
+[node name="TextureRect4" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=876136750]
+layout_mode = 2
+texture = ExtResource("9_1p5hy")
+
+[node name="TextureRect5" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=2048093511]
+layout_mode = 2
+texture = ExtResource("10_h1m7h")
+
+[node name="TextureRect6" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1712420271]
+layout_mode = 2
+texture = ExtResource("11_erwvk")
+
+[node name="HBoxContainer4" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1219760238]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=1623332549]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=2144010541]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect3" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=1922721212]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect4" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=844029557]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect5" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=1094545282]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="HBoxContainer3" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1393086156]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=605792044]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect2" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=1870315563]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect3" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=2001004538]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect4" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=1905719444]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="TextureRect5" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=308843876]
+layout_mode = 2
+texture = ExtResource("12_grg3l")
+
+[node name="BtnCloseShop" type="Button" parent="UI/ShopLayer" unique_id=415833405]
+offset_left = 954.0
+offset_top = 45.0
+offset_right = 996.0
+offset_bottom = 81.0
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
+theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
+text = "X"
+
+[node name="DiscardToDeckTimer" type="Timer" parent="." unique_id=564873816]
+wait_time = 0.15
+one_shot = true
+
 [connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
 [connection signal="pressed" from="UI/DrawCardsDebug" to="CardManager" method="_on_draw_cards_debug_pressed"]
 [connection signal="pressed" from="UI/PlayCardsDebug" to="CardManager" method="_on_play_cards_debug_pressed"]
@@ -268,3 +403,7 @@ autowrap_mode = 2
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnPreviousPage" to="UI/RulesLayer" method="_on_btn_previous_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnCloseRules" to="UI/RulesLayer" method="_on_btn_close_rules_pressed"]
 [connection signal="pressed" from="UI/ColorRect/BtnNextPhase" to="GameManager" method="_on_btn_next_phase_pressed"]
+[connection signal="pressed" from="UI/BtnDebug" to="CardManager" method="_on_btn_debug_pressed"]
+[connection signal="pressed" from="UI/BtnBuyCard" to="UIManager" method="_on_btn_buy_card_pressed"]
+[connection signal="pressed" from="UI/ShopLayer/BtnCloseShop" to="UIManager" method="_on_btn_close_shop_pressed"]
+[connection signal="timeout" from="DiscardToDeckTimer" to="CardManager" method="_on_discard_to_deck_timer_timeout"]
