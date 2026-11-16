@@ -3,14 +3,16 @@ extends Node
 enum Phase {ACTION, BUY, CLEANUP}
 
 var money: int = 0
-var VP: int = 0
+var vp: int = 3
 var actions: int = 1
 var purchases: int = 1
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
+signal vp_changed(amount: int)
 @onready var card_manager: Node = $"../CardManager"
 var current_phase: Phase = Phase.ACTION
 signal phase_entered()
+
 
 func _ready() -> void:
 	card_manager.card_played.connect(_on_card_played)
@@ -22,10 +24,13 @@ func add_money(amount: int) -> void:
 	money += amount
 	money_changed.emit(money)
 	
-
 func decrease_money(amount: int) -> void:
 	money -= amount
 	money_changed.emit(money)
+	
+func add_vp(amount: int) -> void:
+	vp += amount
+	vp_changed.emit(vp)
 	
 func add_actions(amount: int) -> void:
 	actions += amount

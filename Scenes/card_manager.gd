@@ -5,6 +5,7 @@ extends Node
 @onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
 @onready var game_manager: Node = $"../GameManager"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
+const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
 const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
 var discard_center: Vector2
@@ -18,7 +19,9 @@ var cards_in_play_stack: Array[Card] = []
 var initial_positions: Dictionary = {}
 var hand_size: int
 var card_in_play_area: bool = false
-const TWEEN_TIME: float = 0.1
+const HAND_TWEEN_TIME: float = 0.1
+const MOVE_TWEEN_TIME: float = 0.3
+const MOVE_STAGGER: float = 0.1
 const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
@@ -27,18 +30,37 @@ func _ready() -> void:
 	discard_center = discard_area.global_position + discard_area.size / 2
 	deck_center  = deck_area.global_position + deck_area.size / 2
 	play_stack_center = play_stack_area.global_position + play_stack_area.size / 2
+	for i in range(7):
+		var c = spawn_card(preload("res://Resources/Cards/Copper.tres"))
+		move_card_to_deck(c)
+		cards_in_deck.append(c)
+	for i in range(3):
+		var c = spawn_card(preload("res://Resources/Cards/Estate.tres"))
+		move_card_to_deck(c)
+		cards_in_deck.append(c)
+	draw_cards(5)
 func _process(_delta: float) -> void:
 	pass
 
-func set_card_positions() -> void:
+func spawn_card(card_data: CardData, position: Vector2 = Vector2.ZERO) -> Card:
+	var card = CARD_SCENE.instantiate()
+	card.card_data = card_data
+	add_child(card)
+	return card
+
+func set_card_positions(new_cards: Array[Card] = []) -> void:
 	hand_size = cards_in_hand.size()
 	for i in range(hand_size):
 		var card := cards_in_hand[i]
 		if card.is_dragging:
-			continue  # it follows the mouse; it snaps in when released
+			continue
 		var target = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
 		card.z_index = i
-		move_card(card,target)
+		var new_index := new_cards.find(card)
+		if new_index >= 0:
+			move_card(card, target, MOVE_TWEEN_TIME, new_index * MOVE_STAGGER)
+		else:
+			move_card(card, target, HAND_TWEEN_TIME)
 
 func register_card(card: Card) -> void:
 	card.card_entered_hand.connect(_on_card_entered_hand)
@@ -115,7 +137,7 @@ func play_card(card: Card) -> void:
 					highest_zindex = c.z_index
 		card.z_index = highest_zindex + 1
 		set_card_positions()
-		move_card(card,play_stack_center)
+		move_card(card,play_stack_center, MOVE_TWEEN_TIME)
 		cards_in_play_stack.append(card)
 		card_played.emit(card)
 		
@@ -127,42 +149,42 @@ func on_card_unhovered(card: Card):
 	cards_hovering.erase(card)
 	update_highlights()
 
-#func _on_card_played(card: Card):
-	#cards_hovering.erase(card)
-	#cards_in_hand.erase(card)
-	#cards_in_discard_pile.append(card)
-	#set_card_positions()
-	#move_card(card,discard_area.global_position)
-
 func _on_card_entered_play_area(_card: Card):
 	card_in_play_area = true
+	print("card entered play area")
 	
 func _on_card_exited_play_area(_card: Card):
 	card_in_play_area = false
 
 func move_card_to_discard(card: Card):
-	move_card(card,discard_center)
+	move_card(card,discard_center, MOVE_TWEEN_TIME, MOVE_STAGGER)
 
 func move_card_to_deck(card: Card):
 	card.card_image.texture = CARDBACK
-	move_card(card,deck_center)
+	move_card(card,deck_center,MOVE_TWEEN_TIME, MOVE_STAGGER)
 	
-func move_card(card, target):
+func move_card(card, target, tween_time: float, delay: float = 0.0):
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
-	card.move_tween.tween_property(card, "global_position",target, TWEEN_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var t = card.move_tween.tween_property(card, "global_position", target, tween_time)
+	t.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	if delay > 0.0:
+		t.set_delay(delay)
 
+	
 func draw_cards(amount: int) -> void:
 	if cards_in_deck.size() < amount and cards_in_discard_pile.size() > 0:
 		reshuffle_discard_into_deck()
 
+	var drawn: Array[Card] = []
 	var to_draw: int = mini(amount, cards_in_deck.size())
 	for i in to_draw:
 		var c: Card = cards_in_deck.pop_front()
 		cards_in_hand.append(c)
 		c.card_image.texture = c.card_data.image
-	set_card_positions()
+		drawn.append(c)
+	set_card_positions(drawn)
 
 func reshuffle_discard_into_deck() -> void:
 	cards_in_discard_pile.shuffle()

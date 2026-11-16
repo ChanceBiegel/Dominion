@@ -17,6 +17,7 @@ var card_cost: int
 var card_type
 @onready var card_image: Sprite2D = $CardImage
 @onready var hand_area: Area2D = $"../../UI/HandAreaDisplay/HandArea"
+@onready var play_area: Area2D = $"../../UI/CardPlayZone/PlayArea"
 signal card_released(card: Card)
 signal card_left_hand_area(card: Card)
 signal card_entered_hand(card: Card)
@@ -27,6 +28,8 @@ signal card_exited_play_area(card: Card)
 
 
 func _ready() -> void:
+	play_area.area_entered.connect(_on_play_area_area_entered)
+	play_area.area_exited.connect(_on_play_area_area_exited)
 	initial_scale = global_scale
 	card_manager.register_card(self)
 	hand_area.area_entered.connect(_on_hand_area_entered)
@@ -35,6 +38,8 @@ func _ready() -> void:
 	card_cost = card_data.cost
 	card_type = card_data.type
 	card_image.texture = card_data.image
+
+
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Click"):
@@ -96,11 +101,11 @@ func stop_highlight() -> void:
 	get_child(0).modulate = Color(1,1,1)
 
 func _on_play_area_area_entered(area: Area2D) -> void:
-	if area is Card:
+	if area == self:
 		card_entered_play_area.emit(self)
 		#print("Card entered play area")
 
 func _on_play_area_area_exited(area: Area2D) -> void:
-	if area is Card:
+	if area == self:
 		card_exited_play_area.emit(self)
 		#print("Card exited play area")

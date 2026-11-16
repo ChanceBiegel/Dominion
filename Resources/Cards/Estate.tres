@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c6tvxpf2sjr7b"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_p5kju"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_2pcat"]
+[ext_resource type="Texture2D" uid="uid://bq3x3utg1do8j" path="res://Assets/Basic Cards/200px-Estate~English~2016.jpg" id="2_c5mbj"]
+[ext_resource type="Resource" uid="uid://6pyj03u6of84" path="res://Resources/Effects/AddVP_1.tres" id="2_fr7x2"]
+
+[resource]
+script = ExtResource("2_2pcat")
+name = "Estate"
+cost = 2
+type = 5
+image = ExtResource("2_c5mbj")
+effects = Array[ExtResource("1_p5kju")]([ExtResource("2_fr7x2")])
+metadata/_custom_type_script = "uid://khejq3e6v5dg"
