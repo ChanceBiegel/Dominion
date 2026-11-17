@@ -294,99 +294,197 @@ color = Color(0.28627452, 0.28627452, 0.28627452, 0.8627451)
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/ShopLayer/Background" unique_id=1089349813]
 layout_mode = 0
 offset_left = 335.0
-offset_top = 116.0
-offset_right = 1555.0
-offset_bottom = 1176.0
+offset_top = 57.0
+offset_right = 1603.0
+offset_bottom = 1249.0
 scale = Vector2(0.5, 0.5)
 
 [node name="MarginContainer" type="MarginContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1632994617]
 layout_mode = 2
 theme_override_constants/margin_bottom = 100
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer" unique_id=968607212]
+[node name="HBoxBasicCards" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer" unique_id=968607212]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1800943016]
+[node name="BtnBaseCard1" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=215135227]
 layout_mode = 2
-texture = ExtResource("6_4kpch")
+icon = ExtResource("6_4kpch")
 
-[node name="TextureRect2" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=942548921]
+[node name="BtnBaseCard2" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=2093976422]
 layout_mode = 2
-texture = ExtResource("7_grg3l")
+icon = ExtResource("7_grg3l")
 
-[node name="TextureRect3" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1357742382]
+[node name="BtnBaseCard3" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=1075801595]
 layout_mode = 2
-texture = ExtResource("8_frkhe")
+icon = ExtResource("8_frkhe")
 
-[node name="TextureRect4" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=876136750]
+[node name="BtnBaseCard4" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=551048807]
 layout_mode = 2
-texture = ExtResource("9_1p5hy")
+icon = ExtResource("9_1p5hy")
 
-[node name="TextureRect5" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=2048093511]
+[node name="BtnBaseCard5" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=1555917796]
 layout_mode = 2
-texture = ExtResource("10_h1m7h")
+icon = ExtResource("10_h1m7h")
 
-[node name="TextureRect6" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxContainer2" unique_id=1712420271]
+[node name="BtnBaseCard6" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=657890704]
 layout_mode = 2
-texture = ExtResource("11_erwvk")
+icon = ExtResource("11_erwvk")
 
-[node name="HBoxContainer4" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1219760238]
+[node name="MarginContainer2" type="MarginContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=121676683]
+layout_mode = 2
+theme_override_constants/margin_bottom = 50
+
+[node name="HboxShopRow1" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2" unique_id=1219760238]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=1623332549]
+[node name="BtnKingdomCard1" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1455491317]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="TextureRect2" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=2144010541]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard1" unique_id=1200317224]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="BtnKingdomCard2" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1317763291]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="TextureRect3" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=1922721212]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard2" unique_id=604841216]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="BtnKingdomCard3" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=2034682294]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="TextureRect4" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=844029557]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard3" unique_id=1497481600]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="BtnKingdomCard4" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=980629465]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="TextureRect5" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer4" unique_id=1094545282]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard4" unique_id=1108988296]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="BtnKingdomCard5" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1110135683]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="HBoxContainer3" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1393086156]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard5" unique_id=1174165454]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="MarginContainer3" type="MarginContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1106712258]
+layout_mode = 2
+theme_override_constants/margin_bottom = 50
+
+[node name="HBoxShopRow2" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3" unique_id=1393086156]
 layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="TextureRect" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=605792044]
+[node name="BtnKingdomCard6" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1657015745]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="TextureRect2" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=1870315563]
-layout_mode = 2
-texture = ExtResource("12_grg3l")
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard6" unique_id=358228902]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
 
-[node name="TextureRect3" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=2001004538]
+[node name="BtnKingdomCard7" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=156589051]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
 
-[node name="TextureRect4" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=1905719444]
-layout_mode = 2
-texture = ExtResource("12_grg3l")
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard7" unique_id=1588137181]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
 
-[node name="TextureRect5" type="TextureRect" parent="UI/ShopLayer/Background/VBoxContainer/HBoxContainer3" unique_id=308843876]
+[node name="BtnKingdomCard8" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=300458193]
 layout_mode = 2
-texture = ExtResource("12_grg3l")
+icon = ExtResource("12_grg3l")
+
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard8" unique_id=1152318473]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="BtnKingdomCard9" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1546958311]
+layout_mode = 2
+icon = ExtResource("12_grg3l")
+
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard9" unique_id=1605528445]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
+
+[node name="BtnKingdomCard10" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=55352276]
+layout_mode = 2
+icon = ExtResource("12_grg3l")
+
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard10" unique_id=882145751]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/10"
 
 [node name="BtnCloseShop" type="Button" parent="UI/ShopLayer" unique_id=415833405]
-offset_left = 954.0
-offset_top = 45.0
-offset_right = 996.0
-offset_bottom = 81.0
+offset_left = 978.0
+offset_top = 18.0
+offset_right = 1020.0
+offset_bottom = 54.0
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
