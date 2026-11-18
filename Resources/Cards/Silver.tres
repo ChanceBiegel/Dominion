@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_mjrmt"]
 [ext_resource type="Resource" uid="uid://c50w7l6ehpd1a" path="res://Resources/Effects/AddMoney_2.tres" id="2_mjrmt"]
-[ext_resource type="Texture2D" uid="uid://bip0msol8gn17" path="res://Assets/Basic Cards/200px-Silver~English~2016.jpg" id="3_mjrmt"]
+[ext_resource type="Texture2D" uid="uid://bip0msol8gn17" path="res://Assets/Basic Cards/Silver.jpg" id="3_mjrmt"]
 [ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="4_ku2sb"]
 
 [resource]

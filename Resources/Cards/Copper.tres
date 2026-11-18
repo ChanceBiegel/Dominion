@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_1bvaa"]
 [ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="1_8jyox"]
 [ext_resource type="Resource" uid="uid://db16g1nuo42r8" path="res://Resources/Effects/AddMoney_1.tres" id="2_1bvaa"]
-[ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/200px-Copper~English~2016.jpg" id="3_1bvaa"]
+[ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/Copper.jpg" id="3_1bvaa"]
 
 [resource]
 script = ExtResource("1_8jyox")

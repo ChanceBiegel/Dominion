@@ -5,7 +5,7 @@
 [ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_r3k38"]
 [ext_resource type="Resource" uid="uid://ckyybds6smlvd" path="res://Resources/Effects/AddActions_1.tres" id="3_s67n4"]
 [ext_resource type="Resource" uid="uid://igxvo8mbodd4" path="res://Resources/Effects/DecreaseActions_1.tres" id="4_s67n4"]
-[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/200px-Laboratory~English~2016.jpg" id="5_s67n4"]
+[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="5_s67n4"]
 
 [resource]
 script = ExtResource("2_r3k38")

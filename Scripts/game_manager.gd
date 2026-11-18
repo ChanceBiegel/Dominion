@@ -11,7 +11,7 @@ signal actions_changed(amount: int)
 signal vp_changed(amount: int)
 @onready var card_manager: Node = $"../CardManager"
 var current_phase: Phase = Phase.ACTION
-signal phase_entered()
+signal phase_entered(phase: Phase)
 
 
 func _ready() -> void:
@@ -49,20 +49,19 @@ func next_phase() -> void:
 	match current_phase:
 		Phase.ACTION:
 			current_phase = Phase.BUY
-			phase_entered.emit()
 		Phase.BUY:
 			current_phase = Phase.CLEANUP
+			reset_turn_resources()
 			card_manager.clean_up_cards()
-			money = 0
-			actions = 1
-			money_changed.emit(money)
-			actions_changed.emit(actions)
-			phase_entered.emit()
-			#await get_tree().create_timer(2).timeout
 		Phase.CLEANUP:
 			current_phase = Phase.ACTION
-			phase_entered.emit()
+	phase_entered.emit(current_phase)
 
+func reset_turn_resources() -> void:
+	money = 0
+	actions = 1
+	money_changed.emit(money)
+	actions_changed.emit(actions)
 
 func _on_btn_next_phase_pressed() -> void:
 	next_phase()

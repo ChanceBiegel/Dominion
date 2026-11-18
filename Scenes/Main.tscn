@@ -2,16 +2,26 @@
 
 [ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/game_manager.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
-[ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scenes/card_manager.gd" id="3_jw32o"]
-[ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/200px-Copper~English~2016.jpg" id="6_4kpch"]
-[ext_resource type="Texture2D" uid="uid://bip0msol8gn17" path="res://Assets/Basic Cards/200px-Silver~English~2016.jpg" id="7_grg3l"]
+[ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
+[ext_resource type="Script" uid="uid://hfqw71tbmp6r" path="res://Scripts/shop_manager.gd" id="4_frkhe"]
+[ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/Copper.jpg" id="6_4kpch"]
+[ext_resource type="Texture2D" uid="uid://bip0msol8gn17" path="res://Assets/Basic Cards/Silver.jpg" id="7_grg3l"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
-[ext_resource type="Texture2D" uid="uid://dv3wjoinmoafw" path="res://Assets/Basic Cards/200px-Gold~English~2016.jpg" id="8_frkhe"]
-[ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scenes/RulebookManager.gd" id="8_sxkr1"]
-[ext_resource type="Texture2D" uid="uid://bq3x3utg1do8j" path="res://Assets/Basic Cards/200px-Estate~English~2016.jpg" id="9_1p5hy"]
-[ext_resource type="Texture2D" uid="uid://b4v04lk35r480" path="res://Assets/Basic Cards/200px-Duchy~English~2016.jpg" id="10_h1m7h"]
-[ext_resource type="Texture2D" uid="uid://dkywokb2g6rao" path="res://Assets/Basic Cards/200px-Province~English~2016.jpg" id="11_erwvk"]
-[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/200px-Laboratory~English~2016.jpg" id="12_grg3l"]
+[ext_resource type="Texture2D" uid="uid://dv3wjoinmoafw" path="res://Assets/Basic Cards/Gold.jpg" id="8_frkhe"]
+[ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="8_sxkr1"]
+[ext_resource type="Texture2D" uid="uid://bq3x3utg1do8j" path="res://Assets/Basic Cards/Estate.jpg" id="9_1p5hy"]
+[ext_resource type="Texture2D" uid="uid://b4v04lk35r480" path="res://Assets/Basic Cards/Duchy.jpg" id="10_h1m7h"]
+[ext_resource type="Texture2D" uid="uid://dkywokb2g6rao" path="res://Assets/Basic Cards/Province.jpg" id="11_erwvk"]
+[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="12_grg3l"]
+[ext_resource type="Texture2D" uid="uid://ce3nrvyvvr1fl" path="res://Assets/Base Game/Artisan.jpg" id="13_1p5hy"]
+[ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="14_hwpts"]
+[ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="15_jyqft"]
+[ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="16_3tgeq"]
+[ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="17_c4ay3"]
+[ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="18_aht7i"]
+[ext_resource type="Texture2D" uid="uid://gwj2kndnpbh4" path="res://Assets/Base Game/Festival.jpg" id="19_5jffn"]
+[ext_resource type="Texture2D" uid="uid://bh2d0omrk2hsr" path="res://Assets/Base Game/Gardens.jpg" id="20_kpo4j"]
+[ext_resource type="Texture2D" uid="uid://bo2jq6gwv8g8d" path="res://Assets/Base Game/Harbinger.jpg" id="21_4n42c"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
 size = Vector2(692.5199, 1159.1201)
@@ -41,6 +51,9 @@ script = ExtResource("2_idj7w")
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285]
 script = ExtResource("2_pbw6q")
+
+[node name="ShopManager" type="Node" parent="." unique_id=399671582]
+script = ExtResource("4_frkhe")
 
 [node name="CardManager" type="Node" parent="." unique_id=1944656218]
 script = ExtResource("3_jw32o")
@@ -341,9 +354,9 @@ layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="BtnKingdomCard1" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1455491317]
+[node name="BtnKingdomCard1" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1359104812]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("13_1p5hy")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard1" unique_id=1200317224]
 layout_mode = 0
@@ -354,9 +367,9 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard2" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1317763291]
+[node name="BtnKingdomCard2" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1884700496]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("14_hwpts")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard2" unique_id=604841216]
 layout_mode = 0
@@ -367,9 +380,9 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard3" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=2034682294]
+[node name="BtnKingdomCard3" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1255230862]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("15_jyqft")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard3" unique_id=1497481600]
 layout_mode = 0
@@ -380,9 +393,9 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard4" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=980629465]
+[node name="BtnKingdomCard4" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=921071082]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("16_3tgeq")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard4" unique_id=1108988296]
 layout_mode = 0
@@ -393,9 +406,9 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard5" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1110135683]
+[node name="BtnKingdomCard5" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1502635839]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("17_c4ay3")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard5" unique_id=1174165454]
 layout_mode = 0
@@ -415,11 +428,11 @@ layout_mode = 2
 size_flags_vertical = 3
 alignment = 1
 
-[node name="BtnKingdomCard6" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1657015745]
+[node name="BtnKingdomCard6" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=656003422]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("18_aht7i")
 
-[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard6" unique_id=358228902]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard6" unique_id=1584737934]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 326.0
@@ -428,11 +441,11 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard7" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=156589051]
+[node name="BtnKingdomCard7" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1470768657]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("19_5jffn")
 
-[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard7" unique_id=1588137181]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard7" unique_id=1719141691]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 326.0
@@ -441,11 +454,11 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard8" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=300458193]
+[node name="BtnKingdomCard8" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1246532228]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("20_kpo4j")
 
-[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard8" unique_id=1152318473]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard8" unique_id=1639746727]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 326.0
@@ -454,11 +467,11 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard9" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1546958311]
+[node name="BtnKingdomCard9" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=6974670]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("21_4n42c")
 
-[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard9" unique_id=1605528445]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard9" unique_id=2037872160]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 326.0
@@ -467,11 +480,11 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
-[node name="BtnKingdomCard10" type="Button" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=55352276]
+[node name="BtnKingdomCard10" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1704728826]
 layout_mode = 2
-icon = ExtResource("12_grg3l")
+texture_normal = ExtResource("12_grg3l")
 
-[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard10" unique_id=882145751]
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard10" unique_id=886333215]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 326.0
