@@ -8,7 +8,7 @@
 [resource]
 script = ExtResource("4_ku2sb")
 id = &"silver"
-cost = 2
+cost = 3
 type = 4
 image = ExtResource("3_mjrmt")
 effects = Array[ExtResource("1_mjrmt")]([ExtResource("2_mjrmt")])

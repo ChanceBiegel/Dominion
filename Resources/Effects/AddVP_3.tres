@@ -1,0 +1,8 @@
+[gd_resource type="Resource" script_class="AddVictoryPoints" format=3 uid="uid://bithp0ga7gri3"]
+
+[ext_resource type="Script" uid="uid://di71gcswnnfsv" path="res://Scripts/AddVictoryPoints.gd" id="1_njteh"]
+
+[resource]
+script = ExtResource("1_njteh")
+amount = 3
+metadata/_custom_type_script = "uid://di71gcswnnfsv"

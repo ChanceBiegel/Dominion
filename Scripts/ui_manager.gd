@@ -21,18 +21,7 @@ func _ready() -> void:
 	GameManager.actions_changed.connect(_on_actions_changed)
 	GameManager.vp_changed.connect(_on_vp_changed)
 	GameManager.phase_entered.connect(_on_phase_entered)
-	#_on_money_changed(GameManager.money)
-	#_on_actions_changed(GameManager.actions)
 	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[GameManager.current_phase].capitalize()
-
-	#setting up card labels:
-	#if not shop_manager.is_node_ready():
-		#await shop_manager.ready
-	#for b in shop_manager.buttons:
-		#var card_name = b.texture_normal.resource_path.get_file().get_basename()
-		#stock_labels[card_name] = b.get_node("LblCardQty")
-		#stock_labels[card_name].text = str(shop_manager.cards_in_shop[card_name]) + "/10"
-	#shop_manager.card_bought_with_amount.connect(_on_card_bought)
 	
 func _on_vp_changed(amount: int) -> void:
 	vp_label.text = "Victory Point: " + str(amount)
@@ -60,6 +49,7 @@ func _on_phase_entered(phase) -> void:
 		btn_next_phase.disabled = false
 
 func _on_btn_buy_card_pressed() -> void:
+	shop_layer.refresh()
 	shop_layer.visible = true
 
 func _on_btn_close_shop_pressed() -> void:
