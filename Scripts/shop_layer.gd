@@ -10,6 +10,7 @@ var _basic_ids: Array[StringName] = []
 
 func _ready() -> void:
 	# Connect once; the handler looks up the id at press time.
+	shop_manager.card_bought.connect(_on_card_bought)
 	for i in slot_buttons.size():
 		slot_buttons[i].pressed.connect(_on_slot_pressed.bind(i))
 	for i in basic_card_buttons.size():
@@ -32,6 +33,7 @@ func refresh() -> void:
 			button.disabled = true
 			continue
 		_slot_ids.append(ids[i])
+		_update_slot(i)
 		button.texture_normal = card.image
 		button.disabled = false
 		
@@ -46,6 +48,7 @@ func refresh() -> void:
 			button.disabled = true
 			continue
 		_basic_ids.append(basics[i])
+		_update_basic(i)
 		button.texture_normal = card.image
 		button.disabled = false
 
@@ -58,3 +61,31 @@ func _on_basic_card_pressed(index: int) -> void:
 	var id := _basic_ids[index]
 	if id != &"":
 		shop_manager.try_buy(id)
+
+func _on_card_bought(card: StringName):
+	var i = _slot_ids.find(card)
+	if i >= 0:
+		_update_slot(i)
+	
+func _update_slot(i: int) -> void:
+	
+	var button := slot_buttons[i]
+	var id := _slot_ids[i]
+	if id == &"":
+		button.visible = false
+		return
+	var stock: int = shop_manager.cards_in_shop[id]
+	var max_stock: int = shop_manager.starting_stock_slots[id]
+	button.get_node("LblCardQty").text = "%d/%d" % [stock, max_stock]
+	button.disabled = stock <= 0
+	
+func _update_basic(i: int) -> void:
+	var button := basic_card_buttons[i]
+	var id := _basic_ids[i]
+	if id == &"":
+		button.visible = false
+		return
+	var stock: int = shop_manager.basic_cards[id]
+	var max_stock: int = shop_manager.starting_stock_basic[id]
+	button.get_node("LblCardQty").text = "%d/%d" % [stock, max_stock]
+	button.disabled = stock <= 0

@@ -319,20 +319,76 @@ alignment = 1
 [node name="BtnBaseCard1" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=473902710]
 layout_mode = 2
 
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard1" unique_id=903107229]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "test"
+horizontal_alignment = 1
+
 [node name="BtnBaseCard2" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=606679299]
 layout_mode = 2
+
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard2" unique_id=346017780]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
 
 [node name="BtnBaseCard3" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=1392545094]
 layout_mode = 2
 
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard3" unique_id=407317086]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
+
 [node name="BtnBaseCard4" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=1347176017]
 layout_mode = 2
+
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard4" unique_id=1966540100]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
 
 [node name="BtnBaseCard5" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=1793500913]
 layout_mode = 2
 
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard5" unique_id=678674065]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+text = "10/1"
+horizontal_alignment = 1
+
 [node name="BtnBaseCard6" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=1617330965]
 layout_mode = 2
+
+[node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard6" unique_id=175882806]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 326.0
+offset_right = 164.0
+offset_bottom = 381.0
+theme_override_font_sizes/font_size = 40
+horizontal_alignment = 1
 
 [node name="MarginContainer2" type="MarginContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=121676683]
 layout_mode = 2
