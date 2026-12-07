@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
-[ext_resource type="Script" uid="uid://c6x3ionp3ay8b" path="res://Scripts/game_manager.gd" id="2_idj7w"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
 [ext_resource type="Script" uid="uid://hfqw71tbmp6r" path="res://Scripts/shop_manager.gd" id="4_frkhe"]
 [ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/Copper.jpg" id="6_4kpch"]
+[ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scenes/shop_layer.gd" id="6_hwpts"]
 [ext_resource type="Texture2D" uid="uid://bip0msol8gn17" path="res://Assets/Basic Cards/Silver.jpg" id="7_grg3l"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
 [ext_resource type="Texture2D" uid="uid://dv3wjoinmoafw" path="res://Assets/Basic Cards/Gold.jpg" id="8_frkhe"]
@@ -45,9 +45,6 @@ bg_color = Color(0.6, 0.072000004, 0.072000004, 1)
 bg_color = Color(0.34117648, 0.039215688, 0.039215688, 1)
 
 [node name="Main" type="Node2D" unique_id=1203181833]
-
-[node name="GameManager" type="Node" parent="." unique_id=1007367273]
-script = ExtResource("2_idj7w")
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285]
 script = ExtResource("2_pbw6q")
@@ -297,7 +294,10 @@ offset_right = 666.0
 offset_bottom = 438.0
 text = "Buy cards"
 
-[node name="ShopLayer" type="CanvasLayer" parent="UI" unique_id=801625126]
+[node name="ShopLayer" type="CanvasLayer" parent="UI" unique_id=801625126 node_paths=PackedStringArray("shop_manager", "slot_buttons")]
+script = ExtResource("6_hwpts")
+shop_manager = NodePath("../../ShopManager")
+slot_buttons = [NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard1"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard2"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard3"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard4"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard5"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard6"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard7"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard8"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard9"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard10")]
 
 [node name="Background" type="ColorRect" parent="UI/ShopLayer" unique_id=207211476]
 offset_right = 1280.0
@@ -513,7 +513,6 @@ one_shot = true
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnNextPage" to="UI/RulesLayer" method="_on_btn_next_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnPreviousPage" to="UI/RulesLayer" method="_on_btn_previous_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnCloseRules" to="UI/RulesLayer" method="_on_btn_close_rules_pressed"]
-[connection signal="pressed" from="UI/ColorRect/BtnNextPhase" to="GameManager" method="_on_btn_next_phase_pressed"]
 [connection signal="pressed" from="UI/BtnDebug" to="CardManager" method="_on_btn_debug_pressed"]
 [connection signal="pressed" from="UI/BtnBuyCard" to="UIManager" method="_on_btn_buy_card_pressed"]
 [connection signal="pressed" from="UI/ShopLayer/BtnCloseShop" to="UIManager" method="_on_btn_close_shop_pressed"]

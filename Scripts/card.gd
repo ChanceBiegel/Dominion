@@ -12,7 +12,7 @@ var mouse_pos: Vector2
 var mouse_offset: Vector2
 @export var card_data: CardData
 const SCALING_FACTOR: float = 1.5
-var card_name: String
+var card_id: StringName
 var card_cost: int
 var card_type
 @onready var card_image: Sprite2D = $CardImage
@@ -34,7 +34,7 @@ func _ready() -> void:
 	card_manager.register_card(self)
 	hand_area.area_entered.connect(_on_hand_area_entered)
 	hand_area.area_exited.connect(_on_hand_area_exited)
-	card_name = card_data.name
+	card_id = card_data.id
 	card_cost = card_data.cost
 	card_type = card_data.type
 	card_image.texture = card_data.image

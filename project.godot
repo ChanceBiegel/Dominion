@@ -14,6 +14,11 @@ config/name="Dominion"
 run/main_scene="uid://by0u7opmswp2c"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[autoload]
+
+CardDb="*uid://c4mqn6t8ln68r"
+GameManager="*uid://c6x3ionp3ay8b"
+
 [display]
 
 window/size/viewport_width=1280

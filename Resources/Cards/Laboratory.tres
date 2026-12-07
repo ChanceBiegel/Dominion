@@ -9,7 +9,7 @@
 
 [resource]
 script = ExtResource("2_r3k38")
-name = "Laboratory"
+id = &"laboratory"
 cost = 5
 image = ExtResource("5_s67n4")
 effects = Array[ExtResource("1_4uq8y")]([ExtResource("2_3tjr4"), ExtResource("3_s67n4"), ExtResource("4_s67n4")])

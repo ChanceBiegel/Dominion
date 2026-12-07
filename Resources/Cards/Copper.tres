@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("1_8jyox")
-name = "Copper"
+id = &"copper"
 type = 4
 image = ExtResource("3_1bvaa")
 effects = Array[ExtResource("1_1bvaa")]([ExtResource("2_1bvaa")])

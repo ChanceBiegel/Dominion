@@ -7,7 +7,7 @@
 
 [resource]
 script = ExtResource("4_ku2sb")
-name = "Silver"
+id = &"silver"
 cost = 2
 type = 4
 image = ExtResource("3_mjrmt")

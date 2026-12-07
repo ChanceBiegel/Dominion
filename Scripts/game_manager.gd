@@ -9,13 +9,14 @@ var purchases: int = 1
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
 signal vp_changed(amount: int)
-@onready var card_manager: Node = $"../CardManager"
 var current_phase: Phase = Phase.ACTION
 signal phase_entered(phase: Phase)
+signal draw_requested(amount: int)
+signal cleanup_started
 
 
 func _ready() -> void:
-	card_manager.card_played.connect(_on_card_played)
+	pass
 	
 func _on_card_played(card: Card):
 	card.card_data.play(self)
@@ -43,7 +44,7 @@ func decrease_actions(amount: int) -> void:
 	print("actions decreased with " + str(amount) + ", total actions: " + str(actions))
 	
 func draw_cards(amount: int) -> void:
-	card_manager.draw_cards(amount)
+	draw_requested.emit(amount)
 
 func next_phase() -> void:
 	match current_phase:
@@ -52,7 +53,7 @@ func next_phase() -> void:
 		Phase.BUY:
 			current_phase = Phase.CLEANUP
 			reset_turn_resources()
-			card_manager.clean_up_cards()
+			cleanup_started.emit()
 		Phase.CLEANUP:
 			current_phase = Phase.ACTION
 	phase_entered.emit(current_phase)
@@ -62,6 +63,3 @@ func reset_turn_resources() -> void:
 	actions = 1
 	money_changed.emit(money)
 	actions_changed.emit(actions)
-
-func _on_btn_next_phase_pressed() -> void:
-	next_phase()

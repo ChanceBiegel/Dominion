@@ -3,7 +3,6 @@ extends Node
 var stock_labels: Dictionary[String,Label]
 @onready var money_label: Label = $"../UI/DataDisplay/VBoxContainer/MoneyLabel"
 @onready var actions_label: Label = $"../UI/DataDisplay/VBoxContainer/ActionsLabel"
-@onready var game_manager: Node = $"../GameManager"
 @onready var shop_manager: Node = $"../ShopManager"
 @onready var rules_layer: CanvasLayer = $"../UI/RulesLayer"
 @onready var shop_layer: CanvasLayer = $"../UI/ShopLayer"
@@ -17,22 +16,23 @@ func _ready() -> void:
 	shop_layer.visible = false
 	rules_layer.visible = false
 	btn_buy_card.visible = false
-	game_manager.money_changed.connect(_on_money_changed)
-	game_manager.actions_changed.connect(_on_actions_changed)
-	game_manager.vp_changed.connect(_on_vp_changed)
-	game_manager.phase_entered.connect(_on_phase_entered)
-	_on_money_changed(game_manager.money)
-	_on_actions_changed(game_manager.actions)
-	lbl_current_phase.text = "Current Phase: " + game_manager.Phase.keys()[game_manager.current_phase].capitalize()
+	btn_next_phase.pressed.connect(GameManager.next_phase)
+	GameManager.money_changed.connect(_on_money_changed)
+	GameManager.actions_changed.connect(_on_actions_changed)
+	GameManager.vp_changed.connect(_on_vp_changed)
+	GameManager.phase_entered.connect(_on_phase_entered)
+	#_on_money_changed(GameManager.money)
+	#_on_actions_changed(GameManager.actions)
+	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[GameManager.current_phase].capitalize()
 
 	#setting up card labels:
-	if not shop_manager.is_node_ready():
-		await shop_manager.ready
-	for b in shop_manager.buttons:
-		var card_name = b.texture_normal.resource_path.get_file().get_basename()
-		stock_labels[card_name] = b.get_node("LblCardQty")
-		stock_labels[card_name].text = str(shop_manager.cards_in_shop[card_name]) + "/10"
-	shop_manager.card_bought_with_amount.connect(_on_card_bought)
+	#if not shop_manager.is_node_ready():
+		#await shop_manager.ready
+	#for b in shop_manager.buttons:
+		#var card_name = b.texture_normal.resource_path.get_file().get_basename()
+		#stock_labels[card_name] = b.get_node("LblCardQty")
+		#stock_labels[card_name].text = str(shop_manager.cards_in_shop[card_name]) + "/10"
+	#shop_manager.card_bought_with_amount.connect(_on_card_bought)
 	
 func _on_vp_changed(amount: int) -> void:
 	vp_label.text = "Victory Point: " + str(amount)
@@ -47,14 +47,14 @@ func _on_btn_open_rules_pressed() -> void:
 	rules_layer.visible = true
 	
 func _on_phase_entered(phase) -> void:
-	lbl_current_phase.text = "Current Phase: " + game_manager.Phase.keys()[phase].capitalize()
-	if phase == game_manager.Phase.BUY:
+	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[phase].capitalize()
+	if phase == GameManager.Phase.BUY:
 		btn_buy_card.visible = true
 	else:
 		btn_buy_card.visible = false
 		btn_next_phase.disabled = false
 	
-	if phase == game_manager.Phase.CLEANUP:
+	if phase == GameManager.Phase.CLEANUP:
 		btn_next_phase.disabled = true
 	else:
 		btn_next_phase.disabled = false

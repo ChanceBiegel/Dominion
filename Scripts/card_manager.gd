@@ -3,7 +3,6 @@ extends Node
 @onready var discard_area: ColorRect = $"../UI/DiscardAreaDisplay"
 @onready var play_stack_area: ColorRect = $"../UI/PlayStackArea"
 @onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
-@onready var game_manager: Node = $"../GameManager"
 @onready var shop_manager: Node = $"../ShopManager"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
 @onready var discard_to_deck_timer: Timer = $"../DiscardToDeckTimer"
@@ -28,19 +27,23 @@ const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
 func _ready() -> void:
+	GameManager.draw_requested.connect(draw_cards)
+	GameManager.cleanup_started.connect(clean_up_cards)
+	card_played.connect(GameManager._on_card_played)
 	shop_manager.card_bought.connect(_on_card_bought)
 	hand_center = hand_area.global_position
 	discard_center = discard_area.global_position + discard_area.size / 2
 	deck_center  = deck_area.global_position + deck_area.size / 2
 	play_stack_center = play_stack_area.global_position + play_stack_area.size / 2
 	for i in range(7):
-		var c = spawn_card("Copper")
+		var c = spawn_card(&"copper")
 		move_card_to_deck(c)
 		cards_in_deck.append(c)
 	for i in range(3):
-		var c = spawn_card("Estate")
+		var c = spawn_card(&"estate")
 		move_card_to_deck(c)
 		cards_in_deck.append(c)
+	cards_in_deck.shuffle()
 	draw_cards(5)
 
 #func spawn_card(card_data: CardData, position: Vector2 = Vector2.ZERO) -> Card:
@@ -49,16 +52,10 @@ func _ready() -> void:
 	#add_child(card)
 	#return card
 	
-func spawn_card(card_name: String, position: Vector2 = Vector2.ZERO) -> Card:
-	var path = "res://Resources/Cards/" + card_name + ".tres"
-	if not ResourceLoader.exists(path):
-		push_error("No card resource: " + path)
-		return null
-	var card_data = load(path)
+func spawn_card(id: StringName, _position: Vector2 = Vector2.ZERO) -> Card:
 	var card = CARD_SCENE.instantiate()
-	card.card_data = card_data
+	card.card_data = CardDb.get_card(id)
 	add_child(card)
-	print(card)
 	return card
 
 func set_card_positions(new_cards: Array[Card] = []) -> void:
@@ -114,7 +111,7 @@ func _on_card_left_hand_area(card: Card) -> void:
 	
 func on_card_released(card: Card) -> void:
 	if card_in_play_area:
-		if game_manager.current_phase == game_manager.Phase.ACTION:
+		if GameManager.current_phase == GameManager.Phase.ACTION:
 			if card.card_type == CardData.CardType.ACTION:
 				play_card(card)
 			else:
@@ -123,7 +120,7 @@ func on_card_released(card: Card) -> void:
 				else:
 					cards_in_hand.append(card)
 					set_card_positions()
-		elif game_manager.current_phase == game_manager.Phase.BUY:
+		elif GameManager.current_phase == GameManager.Phase.BUY:
 			if card.card_type == CardData.CardType.TREASURE:
 				play_card(card)
 			else:
@@ -132,7 +129,7 @@ func on_card_released(card: Card) -> void:
 				else:
 					cards_in_hand.append(card)
 					set_card_positions()
-		elif game_manager.current_phase == game_manager.Phase.CLEANUP:
+		elif GameManager.current_phase == GameManager.Phase.CLEANUP:
 			if card in cards_in_hand:
 				set_card_positions()
 			else:
@@ -231,10 +228,10 @@ func clean_up_cards() -> void:
 
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout  # let the last card land
 	await draw_cards(5)
-	game_manager.next_phase()
+	GameManager.next_phase()
 
-func _on_card_bought(card_name) -> void:
-	var card = spawn_card(card_name)
+func _on_card_bought(id) -> void:
+	var card = spawn_card(id)
 	move_card_to_discard(card)
 	cards_in_discard_pile.append(card)
 
