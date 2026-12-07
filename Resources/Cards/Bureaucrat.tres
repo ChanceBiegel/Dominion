@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://d0l1xck727taa"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_rxkst"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_1vb7u"]
+[ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="2_jdyjs"]
+
+[resource]
+script = ExtResource("2_1vb7u")
+id = &"bureaucrat"
+cost = 4
+image = ExtResource("2_jdyjs")
+metadata/_custom_type_script = "uid://khejq3e6v5dg"

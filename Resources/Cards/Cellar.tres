@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://0jnp4d72xw0e"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_e3kxp"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_ruef2"]
+[ext_resource type="Resource" uid="uid://ckyybds6smlvd" path="res://Resources/Effects/AddActions_1.tres" id="2_ttgic"]
+[ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="3_yqr1l"]
+
+[resource]
+script = ExtResource("2_ruef2")
+id = &"cellar"
+cost = 2
+image = ExtResource("3_yqr1l")
+effects = Array[ExtResource("1_e3kxp")]([ExtResource("2_ttgic")])
+metadata/_custom_type_script = "uid://khejq3e6v5dg"

@@ -3,7 +3,6 @@ extends Node
 @onready var discard_area: ColorRect = $"../UI/DiscardAreaDisplay"
 @onready var play_stack_area: ColorRect = $"../UI/PlayStackArea"
 @onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
-@onready var shop_manager: Node = $"../ShopManager"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
 @onready var discard_to_deck_timer: Timer = $"../DiscardToDeckTimer"
 const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
@@ -30,7 +29,7 @@ func _ready() -> void:
 	GameManager.draw_requested.connect(draw_cards)
 	GameManager.cleanup_started.connect(clean_up_cards)
 	card_played.connect(GameManager._on_card_played)
-	shop_manager.card_bought.connect(_on_card_bought)
+	ShopManager.card_bought.connect(_on_card_bought)
 	hand_center = hand_area.global_position
 	discard_center = discard_area.global_position + discard_area.size / 2
 	deck_center  = deck_area.global_position + deck_area.size / 2

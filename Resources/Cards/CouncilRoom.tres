@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://br66uknngep3i"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_mrivp"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_h6noo"]
+[ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="2_ynntm"]
+
+[resource]
+script = ExtResource("2_h6noo")
+id = &"council_room"
+cost = 5
+image = ExtResource("2_ynntm")
+metadata/_custom_type_script = "uid://khejq3e6v5dg"
