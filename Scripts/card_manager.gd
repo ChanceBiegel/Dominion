@@ -106,7 +106,7 @@ func _on_card_left_hand_area(card: Card) -> void:
 	
 func on_card_released(card: Card) -> void:
 	if card_in_play_area:
-		if GameManager.current_phase == GameManager.Phase.ACTION:
+		if GameManager.current_phase == GameManager.Phase.ACTION and GameManager.actions > 0:
 			if card.card_type == CardData.CardType.ACTION:
 				play_card(card)
 			else:

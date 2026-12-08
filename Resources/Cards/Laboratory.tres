@@ -4,7 +4,6 @@
 [ext_resource type="Resource" uid="uid://b1ex6oyngar4w" path="res://Resources/Effects/DrawCards_2.tres" id="2_3tjr4"]
 [ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_r3k38"]
 [ext_resource type="Resource" uid="uid://ckyybds6smlvd" path="res://Resources/Effects/AddActions_1.tres" id="3_s67n4"]
-[ext_resource type="Resource" uid="uid://igxvo8mbodd4" path="res://Resources/Effects/DecreaseActions_1.tres" id="4_s67n4"]
 [ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="5_s67n4"]
 
 [resource]
@@ -12,5 +11,5 @@ script = ExtResource("2_r3k38")
 id = &"laboratory"
 cost = 5
 image = ExtResource("5_s67n4")
-effects = Array[ExtResource("1_4uq8y")]([ExtResource("2_3tjr4"), ExtResource("3_s67n4"), ExtResource("4_s67n4")])
+effects = Array[ExtResource("1_4uq8y")]([ExtResource("2_3tjr4"), ExtResource("3_s67n4")])
 metadata/_custom_type_script = "uid://khejq3e6v5dg"

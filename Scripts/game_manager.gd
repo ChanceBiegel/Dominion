@@ -26,6 +26,8 @@ func reset() -> void:
 	purchases = 1
 
 func _on_card_played(card: Card):
+	if card.card_data.type == CardData.CardType.ACTION:
+		decrease_actions(1)
 	card.card_data.play(self)
 
 func add_money(amount: int) -> void:
