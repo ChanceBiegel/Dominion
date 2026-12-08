@@ -10,7 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="14_hwpts"]
 [ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="15_jyqft"]
 [ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="16_3tgeq"]
-[ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scenes/game_over_layer.gd" id="16_erwvk"]
+[ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scripts/game_over_layer.gd" id="16_erwvk"]
 [ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="17_c4ay3"]
 [ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="18_aht7i"]
 [ext_resource type="Texture2D" uid="uid://gwj2kndnpbh4" path="res://Assets/Base Game/Festival.jpg" id="19_5jffn"]
