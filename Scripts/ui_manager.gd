@@ -1,6 +1,5 @@
 extends Node
 
-var stock_labels: Dictionary[String,Label]
 @onready var money_label: Label = $"../UI/DataDisplay/VBoxContainer/MoneyLabel"
 @onready var actions_label: Label = $"../UI/DataDisplay/VBoxContainer/ActionsLabel"
 @onready var vp_label: Label = $"../UI/DataDisplay/VBoxContainer/VPLabel"
@@ -61,9 +60,6 @@ func _on_btn_buy_card_pressed() -> void:
 
 func _on_btn_close_shop_pressed() -> void:
 	shop_layer.visible = false
-
-func _on_card_bought(card_name: String, amount: int) -> void:
-	stock_labels[card_name].text = str(amount) + "/10"
 
 func _on_game_over() -> void:
 	game_over_layer.visible = true

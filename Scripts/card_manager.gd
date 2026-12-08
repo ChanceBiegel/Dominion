@@ -27,7 +27,6 @@ signal card_played(card: Card)
 func _ready() -> void:
 	GameManager.draw_requested.connect(draw_cards)
 	GameManager.cleanup_started.connect(clean_up_cards)
-	GameManager.game_over.connect(_on_game_over)
 	card_played.connect(GameManager._on_card_played)
 	ShopManager.card_bought.connect(_on_card_bought)
 	hand_center = hand_area.global_position
@@ -226,9 +225,6 @@ func count_victory_points() -> int:
 		for card in pile:
 			total += card.card_data.victory_points
 	return total
-
-func _on_game_over() -> void:
-	GameManager.set_vp(count_victory_points())
 
 #debugging
 func _on_draw_cards_debug_pressed() -> void:
