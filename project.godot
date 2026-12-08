@@ -16,7 +16,7 @@ config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]
 
-CardDb="*uid://c4mqn6t8ln68r"
+CardDB="*uid://c4mqn6t8ln68r"
 GameManager="*uid://c6x3ionp3ay8b"
 ShopManager="*uid://hfqw71tbmp6r"
 

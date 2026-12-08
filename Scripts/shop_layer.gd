@@ -25,7 +25,7 @@ func refresh() -> void:
 		var button := slot_buttons[i]
 		var card: CardData = null
 		if i < ids.size():
-			card = CardDb.get_card(ids[i])
+			card = CardDB.get_card(ids[i])
 		if card == null:
 			_slot_ids.append(&"")
 			button.modulate.a = 0.0
@@ -40,7 +40,7 @@ func refresh() -> void:
 		var button := basic_card_buttons[i]
 		var card: CardData = null
 		if i < basics.size():
-			card = CardDb.get_card(basics[i])
+			card = CardDB.get_card(basics[i])
 		if card == null:
 			_basic_ids.append(&"")
 			button.modulate.a = 0.0

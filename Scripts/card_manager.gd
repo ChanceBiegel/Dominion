@@ -4,7 +4,6 @@ extends Node
 @onready var play_stack_area: ColorRect = $"../UI/PlayStackArea"
 @onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
-@onready var discard_to_deck_timer: Timer = $"../DiscardToDeckTimer"
 const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
 const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
@@ -20,8 +19,8 @@ var initial_positions: Dictionary = {}
 var hand_size: int
 var card_in_play_area: bool = false
 const HAND_TWEEN_TIME: float = 0.1
-const MOVE_TWEEN_TIME: float = 0.3
-const MOVE_STAGGER: float = 0.05
+const MOVE_TWEEN_TIME: float = 0.4
+const MOVE_STAGGER: float = 0.1
 const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
@@ -45,15 +44,12 @@ func _ready() -> void:
 	cards_in_deck.shuffle()
 	draw_cards(5)
 
-#func spawn_card(card_data: CardData, position: Vector2 = Vector2.ZERO) -> Card:
-	#var card = CARD_SCENE.instantiate()
-	#card.card_data = card_data
-	#add_child(card)
-	#return card
-	
 func spawn_card(id: StringName, _position: Vector2 = Vector2.ZERO) -> Card:
-	var card = CARD_SCENE.instantiate()
-	card.card_data = CardDb.get_card(id)
+	var data := CardDB.get_card(id)
+	if data == null:
+		return null  # get_card already pushed an error
+	var card: Card = CARD_SCENE.instantiate()
+	card.card_data = data
 	add_child(card)
 	return card
 

@@ -9,6 +9,7 @@ var purchases: int = 1
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
 signal vp_changed(amount: int)
+signal purchases_changed(amount: int)
 var current_phase: Phase = Phase.ACTION
 signal phase_entered(phase: Phase)
 signal draw_requested(amount: int)
@@ -16,8 +17,14 @@ signal cleanup_started
 
 
 func _ready() -> void:
-	pass
-	
+	reset()
+
+func reset() -> void:
+	money = 0
+	vp = 3
+	actions = 1
+	purchases = 1
+
 func _on_card_played(card: Card):
 	card.card_data.play(self)
 
@@ -42,7 +49,17 @@ func decrease_actions(amount: int) -> void:
 	actions -= amount
 	actions_changed.emit(actions)
 	print("actions decreased with " + str(amount) + ", total actions: " + str(actions))
-	
+
+func increase_purchases(amount: int) -> void:
+	purchases += amount
+	purchases_changed.emit(purchases)
+	print("Purchases increased with " + str(amount) + ", total purchases: " + str(purchases))
+
+func decrease_purchases(amount: int) -> void:
+	purchases -= amount
+	purchases_changed.emit(purchases)
+	print("Purchases increased with " + str(amount) + ", total purchases: " + str(purchases))
+
 func draw_cards(amount: int) -> void:
 	draw_requested.emit(amount)
 
@@ -61,5 +78,7 @@ func next_phase() -> void:
 func reset_turn_resources() -> void:
 	money = 0
 	actions = 1
+	purchases = 1
 	money_changed.emit(money)
 	actions_changed.emit(actions)
+	purchases_changed.emit(purchases)
