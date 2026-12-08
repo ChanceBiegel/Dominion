@@ -1,7 +1,6 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://tlqw1kingjwj"]
 
 [ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_ewccq"]
-[ext_resource type="Resource" uid="uid://b77ibgwyrvnqt" path="res://Resources/Effects/AddVP_6.tres" id="2_jhtno"]
 [ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_lorjl"]
 [ext_resource type="Texture2D" uid="uid://dkywokb2g6rao" path="res://Assets/Basic Cards/Province.jpg" id="3_d2sgu"]
 
@@ -10,6 +9,6 @@ script = ExtResource("2_lorjl")
 id = &"province"
 cost = 8
 type = 5
+victory_points = 6
 image = ExtResource("3_d2sgu")
-effects = Array[ExtResource("1_ewccq")]([ExtResource("2_jhtno")])
 metadata/_custom_type_script = "uid://khejq3e6v5dg"

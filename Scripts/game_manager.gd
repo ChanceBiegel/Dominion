@@ -6,6 +6,7 @@ var money: int = 0
 var vp: int = 3
 var actions: int = 1
 var purchases: int = 1
+var game_end_triggered: bool = false
 signal money_changed(amount: int)
 signal actions_changed(amount: int)
 signal vp_changed(amount: int)
@@ -14,6 +15,7 @@ var current_phase: Phase = Phase.ACTION
 signal phase_entered(phase: Phase)
 signal draw_requested(amount: int)
 signal cleanup_started
+signal game_over
 
 
 func _ready() -> void:
@@ -24,6 +26,7 @@ func reset() -> void:
 	vp = 3
 	actions = 1
 	purchases = 1
+	game_end_triggered = false
 
 func _on_card_played(card: Card):
 	if card.card_data.type == CardData.CardType.ACTION:
@@ -38,8 +41,8 @@ func decrease_money(amount: int) -> void:
 	money -= amount
 	money_changed.emit(money)
 	
-func add_vp(amount: int) -> void:
-	vp += amount
+func set_vp(amount: int) -> void:
+	vp = amount
 	vp_changed.emit(vp)
 	
 func add_actions(amount: int) -> void:
@@ -74,8 +77,14 @@ func next_phase() -> void:
 			reset_turn_resources()
 			cleanup_started.emit()
 		Phase.CLEANUP:
+			if game_end_triggered:
+				game_over.emit()
+				return
 			current_phase = Phase.ACTION
 	phase_entered.emit(current_phase)
+
+func trigger_game_end() -> void:
+	game_end_triggered = true
 
 func reset_turn_resources() -> void:
 	money = 0

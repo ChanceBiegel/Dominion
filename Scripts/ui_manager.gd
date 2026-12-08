@@ -7,6 +7,7 @@ var stock_labels: Dictionary[String,Label]
 @onready var purchases_label: Label = $"../UI/DataDisplay/VBoxContainer/PurchasesLabel"
 @onready var rules_layer: CanvasLayer = $"../UI/RulesLayer"
 @onready var shop_layer: CanvasLayer = $"../UI/ShopLayer"
+@onready var game_over_layer: CanvasLayer = $"../UI/GameOverLayer"
 @onready var lbl_current_phase: Label = $"../UI/ColorRect/LblCurrentPhase"
 @onready var btn_buy_card: Button = $"../UI/BtnBuyCard"
 @onready var btn_next_phase: Button = $"../UI/ColorRect/BtnNextPhase"
@@ -16,13 +17,14 @@ func _ready() -> void:
 	shop_layer.visible = false
 	rules_layer.visible = false
 	btn_buy_card.visible = false
+	game_over_layer.visible = false
 	btn_next_phase.pressed.connect(GameManager.next_phase)
+	GameManager.game_over.connect(_on_game_over)
 	GameManager.money_changed.connect(_on_money_changed)
 	GameManager.actions_changed.connect(_on_actions_changed)
 	GameManager.vp_changed.connect(_on_vp_changed)
 	GameManager.purchases_changed.connect(_on_purchases_changed)
 	GameManager.phase_entered.connect(_on_phase_entered)
-	
 	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[GameManager.current_phase].capitalize()
 	
 func _on_vp_changed(amount: int) -> void:
@@ -62,3 +64,6 @@ func _on_btn_close_shop_pressed() -> void:
 
 func _on_card_bought(card_name: String, amount: int) -> void:
 	stock_labels[card_name].text = str(amount) + "/10"
+
+func _on_game_over() -> void:
+	game_over_layer.visible = true

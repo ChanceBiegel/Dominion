@@ -19,14 +19,15 @@ var initial_positions: Dictionary = {}
 var hand_size: int
 var card_in_play_area: bool = false
 const HAND_TWEEN_TIME: float = 0.1
-const MOVE_TWEEN_TIME: float = 0.4
-const MOVE_STAGGER: float = 0.1
+const MOVE_TWEEN_TIME: float = 0.3
+const MOVE_STAGGER: float = 0.05
 const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
 func _ready() -> void:
 	GameManager.draw_requested.connect(draw_cards)
 	GameManager.cleanup_started.connect(clean_up_cards)
+	GameManager.game_over.connect(_on_game_over)
 	card_played.connect(GameManager._on_card_played)
 	ShopManager.card_bought.connect(_on_card_bought)
 	hand_center = hand_area.global_position
@@ -42,6 +43,7 @@ func _ready() -> void:
 		move_card_to_deck(c)
 		cards_in_deck.append(c)
 	cards_in_deck.shuffle()
+	GameManager.set_vp(count_victory_points())
 	draw_cards(5)
 
 func spawn_card(id: StringName, _position: Vector2 = Vector2.ZERO) -> Card:
@@ -105,38 +107,23 @@ func _on_card_left_hand_area(card: Card) -> void:
 	set_card_positions.call_deferred() #close the gap in hand when dragged out
 	
 func on_card_released(card: Card) -> void:
-	if card_in_play_area:
-		if GameManager.current_phase == GameManager.Phase.ACTION and GameManager.actions > 0:
-			if card.card_type == CardData.CardType.ACTION:
-				play_card(card)
-			else:
-				if card in cards_in_hand:
-					set_card_positions()
-				else:
-					cards_in_hand.append(card)
-					set_card_positions()
-		elif GameManager.current_phase == GameManager.Phase.BUY:
-			if card.card_type == CardData.CardType.TREASURE:
-				play_card(card)
-			else:
-				if card in cards_in_hand:
-					set_card_positions()
-				else:
-					cards_in_hand.append(card)
-					set_card_positions()
-		elif GameManager.current_phase == GameManager.Phase.CLEANUP:
-			if card in cards_in_hand:
-				set_card_positions()
-			else:
-				cards_in_hand.append(card)
-				set_card_positions()
+	if card_in_play_area and can_play(card):
+		play_card(card)
 	else:
-		if card in cards_in_hand:
-			set_card_positions()
-		else:
-			cards_in_hand.append(card)
-			set_card_positions()
-			
+		return_to_hand(card)
+
+func can_play(card: Card) -> bool:
+	if GameManager.current_phase == GameManager.Phase.ACTION:
+		return card.card_type == CardData.CardType.ACTION and GameManager.actions > 0
+	if GameManager.current_phase == GameManager.Phase.BUY:
+		return card.card_type == CardData.CardType.TREASURE
+	return false  # cleanup phase: nothing can be played
+
+func return_to_hand(card: Card) -> void:
+	if card not in cards_in_hand:
+		cards_in_hand.append(card)
+	set_card_positions()
+
 func play_card(card: Card) -> void:
 		cards_in_hand.erase(card)
 		var highest_zindex: int = -100
@@ -227,8 +214,21 @@ func clean_up_cards() -> void:
 
 func _on_card_bought(id) -> void:
 	var card = spawn_card(id)
+	if card == null:
+		return
 	move_card_to_discard(card)
 	cards_in_discard_pile.append(card)
+	GameManager.set_vp(count_victory_points())
+
+func count_victory_points() -> int:
+	var total := 0
+	for pile in [cards_in_deck, cards_in_hand, cards_in_discard_pile, cards_in_play_stack]:
+		for card in pile:
+			total += card.card_data.victory_points
+	return total
+
+func _on_game_over() -> void:
+	GameManager.set_vp(count_victory_points())
 
 #debugging
 func _on_draw_cards_debug_pressed() -> void:

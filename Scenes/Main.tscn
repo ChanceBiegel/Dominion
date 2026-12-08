@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="14_hwpts"]
 [ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="15_jyqft"]
 [ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="16_3tgeq"]
+[ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scenes/game_over_layer.gd" id="16_erwvk"]
 [ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="17_c4ay3"]
 [ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="18_aht7i"]
 [ext_resource type="Texture2D" uid="uid://gwj2kndnpbh4" path="res://Assets/Base Game/Festival.jpg" id="19_5jffn"]
@@ -549,6 +550,25 @@ theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
 theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
 text = "X"
+
+[node name="GameOverLayer" type="CanvasLayer" parent="UI" unique_id=1466777020]
+visible = false
+script = ExtResource("16_erwvk")
+
+[node name="ColorRect" type="ColorRect" parent="UI/GameOverLayer" unique_id=1795289047]
+offset_right = 1278.0
+offset_bottom = 715.0
+color = Color(0.16, 0.16, 0.16, 1)
+
+[node name="GameOverLabel" type="Label" parent="UI/GameOverLayer/ColorRect" unique_id=78489841]
+layout_mode = 0
+offset_left = 620.0
+offset_top = 331.0
+offset_right = 712.0
+offset_bottom = 354.0
+text = "GAME OVER"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
 [connection signal="pressed" from="UI/DrawCardsDebug" to="CardManager" method="_on_draw_cards_debug_pressed"]

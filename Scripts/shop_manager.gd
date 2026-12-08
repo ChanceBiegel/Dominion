@@ -8,7 +8,7 @@ signal card_bought(card_id: StringName)
 
 func _ready() -> void:
 	reset()
-	basic_cards = {&"copper":2, &"silver":40, &"gold":30, &"estate":8, &"duchy":8, &"province": 8}
+	basic_cards = {&"copper":60, &"silver":40, &"gold":30, &"estate":8, &"duchy":8, &"province": 8}
 	add_card_to_slot(&"laboratory",10)
 	starting_stock_basic = basic_cards.duplicate()
 
@@ -33,10 +33,25 @@ func try_buy(card_id: StringName) -> void:
 	GameManager.decrease_money(card.cost)
 	GameManager.decrease_purchases(1)
 	card_bought.emit(card_id)
+	if check_game_end():
+		GameManager.trigger_game_end()
 
 func add_card_to_slot(id: StringName, stock: int):
 	cards_in_shop[id] = stock
 	starting_stock_slots[id] = stock
+
+func check_game_end() -> bool:
+	if basic_cards.get(&"province", 1) <= 0:
+		return true
+	var empty_piles := 0
+	for stock in cards_in_shop.values():
+		if stock <= 0:
+			empty_piles += 1
+	for stock in basic_cards.values():
+		if stock <= 0:
+			empty_piles += 1
+	return empty_piles >= 3
+	
 
 func reset() -> void:
 	basic_cards.clear()
