@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cbl4fgvxk144t"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_gt3el"]
+[ext_resource type="Texture2D" uid="uid://ddhqxg3hj1v47" path="res://Assets/Base Game/Smithy.jpg" id="2_d2xs0"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_m53ge"]
+[ext_resource type="Resource" uid="uid://dt57q5ry84em3" path="res://Resources/Effects/DrawCards_3.tres" id="2_w55vv"]
+
+[resource]
+script = ExtResource("2_m53ge")
+id = &"smithy"
+cost = 4
+image = ExtResource("2_d2xs0")
+effects = Array[ExtResource("1_gt3el")]([ExtResource("2_w55vv")])
+metadata/_custom_type_script = "uid://khejq3e6v5dg"

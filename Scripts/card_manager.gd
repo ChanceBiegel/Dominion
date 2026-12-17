@@ -243,3 +243,10 @@ func _on_btn_debug_pressed() -> void:
 	print("Cards in hand: " + str(cards_in_hand.size()))
 	print("Cards in discard: " + str(cards_in_discard_pile.size()))
 	print("Cards in deck: " + str(cards_in_deck.size()))
+
+
+func _on_btn_play_all_money_pressed() -> void:
+	if GameManager.current_phase == GameManager.Phase.BUY:
+		for card in cards_in_hand.duplicate():
+			if card.card_data.type == CardData.CardType.TREASURE:
+				play_card(card)

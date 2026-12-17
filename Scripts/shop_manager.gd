@@ -10,6 +10,7 @@ func _ready() -> void:
 	reset()
 	basic_cards = {&"copper":60, &"silver":40, &"gold":30, &"estate":8, &"duchy":8, &"province": 8}
 	add_card_to_slot(&"laboratory",10)
+	add_card_to_slot(&"smithy",10)
 	starting_stock_basic = basic_cards.duplicate()
 
 func try_buy(card_id: StringName) -> void:

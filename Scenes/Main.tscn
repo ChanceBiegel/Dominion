@@ -291,6 +291,14 @@ offset_right = 666.0
 offset_bottom = 438.0
 text = "Buy cards"
 
+[node name="BtnPlayAllMoney" type="Button" parent="UI" unique_id=1679854651]
+layout_mode = 0
+offset_left = 693.0
+offset_top = 368.0
+offset_right = 817.0
+offset_bottom = 436.0
+text = "Play all money"
+
 [node name="ShopLayer" type="CanvasLayer" parent="UI" unique_id=801625126 node_paths=PackedStringArray("slot_buttons", "basic_card_buttons")]
 visible = false
 script = ExtResource("6_hwpts")
@@ -578,4 +586,5 @@ vertical_alignment = 1
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnCloseRules" to="UI/RulesLayer" method="_on_btn_close_rules_pressed"]
 [connection signal="pressed" from="UI/BtnDebug" to="CardManager" method="_on_btn_debug_pressed"]
 [connection signal="pressed" from="UI/BtnBuyCard" to="UIManager" method="_on_btn_buy_card_pressed"]
+[connection signal="pressed" from="UI/BtnPlayAllMoney" to="CardManager" method="_on_btn_play_all_money_pressed"]
 [connection signal="pressed" from="UI/ShopLayer/BtnCloseShop" to="UIManager" method="_on_btn_close_shop_pressed"]
