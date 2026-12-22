@@ -1,9 +1,11 @@
 extends Node
 
-@onready var discard_area: ReferenceRect = $"../UI/DiscardAreaDisplay"
-@onready var play_stack_area: ReferenceRect = $"../UI/PlayStackArea"
-@onready var deck_area: ReferenceRect = $"../UI/DeckAreaDisplay"
-@onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
+# Set in the Inspector (select CardManager), so renaming or moving these nodes is safe.
+# The first three are Control, so any kind of rect or panel works.
+@export var discard_area: Control
+@export var play_stack_area: Control
+@export var deck_area: Control
+@export var hand_area: Area2D
 const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
 const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
@@ -17,7 +19,6 @@ var cards_in_deck: Array[Card] = []
 var cards_in_play_stack: Array[Card] = []
 var initial_positions: Dictionary = {}
 var hand_size: int
-var card_in_play_area: bool = false
 const HAND_TWEEN_TIME: float = 0.1
 const MOVE_TWEEN_TIME: float = 0.3
 const MOVE_STAGGER: float = 0.05
@@ -53,6 +54,7 @@ func spawn_card(id: StringName, _position: Vector2 = Vector2.ZERO) -> Card:
 		return null  # get_card already pushed an error
 	var card: Card = CARD_SCENE.instantiate()
 	card.card_data = data
+	card.hand_area = hand_area
 	add_child(card)
 	return card
 
@@ -77,8 +79,6 @@ func register_card(card: Card) -> void:
 	card.card_released.connect(on_card_released)
 	card.hovered.connect(on_card_hovered)
 	card.unhovered.connect(on_card_unhovered)
-	card.card_entered_play_area.connect(_on_card_entered_play_area)
-	card.card_exited_play_area.connect(_on_card_exited_play_area)
 	print("Card signals connected")
 
 func get_top_card() -> Card:
@@ -111,10 +111,15 @@ func _on_card_left_hand_area(card: Card) -> void:
 	set_card_positions.call_deferred() #close the gap in hand when dragged out
 	
 func on_card_released(card: Card) -> void:
-	if card_in_play_area and can_play(card):
+	if is_over_play_stack(card) and can_play(card):
 		play_card(card)
 	else:
 		return_to_hand(card)
+
+## True when the card's center or the mouse pointer is over the oak board.
+func is_over_play_stack(card: Card) -> bool:
+	var board := play_stack_area.get_global_rect()
+	return board.has_point(card.global_position) or board.has_point(card.get_global_mouse_position())
 
 ## Only cards sitting in your hand can be picked up. Cards already played, or lying in
 ## the deck or discard pile, stay where they are.
@@ -188,13 +193,6 @@ func on_card_hovered(card: Card):
 func on_card_unhovered(card: Card):
 	cards_hovering.erase(card)
 	update_highlights()
-
-func _on_card_entered_play_area(_card: Card):
-	card_in_play_area = true
-	print("card entered play area")
-	
-func _on_card_exited_play_area(_card: Card):
-	card_in_play_area = false
 
 func move_card_to_discard(card: Card):
 	move_card(card,discard_center, MOVE_TWEEN_TIME)

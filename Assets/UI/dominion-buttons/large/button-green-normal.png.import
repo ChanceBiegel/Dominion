@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://4prdkk2ycmys"
-path="res://.godot/imported/layer-3-front-hill.png-bd1e77ff6f3b5752d820334efb5aa002.ctex"
+uid="uid://by2d6sbuhreyk"
+path="res://.godot/imported/button-green-normal.png-07b3a45233aec716294ac04a6a47e82a.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/valley-parallax/layer-3-front-hill.png"
-dest_files=["res://.godot/imported/layer-3-front-hill.png-bd1e77ff6f3b5752d820334efb5aa002.ctex"]
+source_file="res://Assets/UI/dominion-buttons/large/button-green-normal.png"
+dest_files=["res://.godot/imported/button-green-normal.png-07b3a45233aec716294ac04a6a47e82a.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlt8u5aaebyl5"
-path="res://.godot/imported/layer-1-back-sky.png-de00fb00a3c02afb08bc28f7873d5c95.ctex"
+uid="uid://dr4ivb85e0rdg"
+path="res://.godot/imported/button-steel-disabled.png-462962d50669b11cb3c692c9d434ba41.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/valley-parallax/layer-1-back-sky.png"
-dest_files=["res://.godot/imported/layer-1-back-sky.png-de00fb00a3c02afb08bc28f7873d5c95.ctex"]
+source_file="res://Assets/UI/dominion-buttons/small/button-steel-disabled.png"
+dest_files=["res://.godot/imported/button-steel-disabled.png-462962d50669b11cb3c692c9d434ba41.ctex"]
 
 [params]
 

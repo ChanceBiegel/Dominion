@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://u3wpadj6fmmq"
-path="res://.godot/imported/layer-1-back-sky.webp-a2ddc8e7596f259a7fb1831c268b01a0.ctex"
+uid="uid://b6pk2txcgau3r"
+path="res://.godot/imported/button-green-disabled.png-9a93832e6e01cfceae311f25cd27a739.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/valley-parallax/layer-1-back-sky.webp"
-dest_files=["res://.godot/imported/layer-1-back-sky.webp-a2ddc8e7596f259a7fb1831c268b01a0.ctex"]
+source_file="res://Assets/UI/dominion-buttons/large/button-green-disabled.png"
+dest_files=["res://.godot/imported/button-green-disabled.png-9a93832e6e01cfceae311f25cd27a739.ctex"]
 
 [params]
 

@@ -1,19 +1,18 @@
 extends Node
 
-@onready var money_label: Label = $"../UI/DataDisplay/VBoxContainer/MoneyLabel"
-@onready var actions_label: Label = $"../UI/DataDisplay/VBoxContainer/ActionsLabel"
-@onready var vp_label: Label = $"../UI/DataDisplay/VBoxContainer/VPLabel"
-@onready var purchases_label: Label = $"../UI/DataDisplay/VBoxContainer/PurchasesLabel"
-@onready var rules_layer: CanvasLayer = $"../UI/RulesLayer"
-@onready var shop_layer: CanvasLayer = $"../UI/ShopLayer"
-@onready var shop_money_label: Label = $"../UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer/MoneyLabel"
-@onready var shop_purchases_label: Label = $"../UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer/PurchasesLabel"
-@onready var shop_vp_label: Label = $"../UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer/VPLabel"
-@onready var game_over_layer: CanvasLayer = $"../UI/GameOverLayer"
-@onready var lbl_current_phase: Label = $"../UI/ColorRect/LblCurrentPhase"
-@onready var btn_buy_card: Button = $"../UI/BtnBuyCard"
-@onready var btn_next_phase: Button = $"../UI/ColorRect/BtnNextPhase"
-@onready var btn_play_all_money: Button = $"../UI/BtnPlayAllMoney"
+# Set in the Inspector (select UIManager), so renaming or moving these nodes is safe.
+@export var money_label: Label
+@export var actions_label: Label
+@export var vp_label: Label
+@export var buys_label: Label
+@export var rules_layer: CanvasLayer
+@export var shop_layer: CanvasLayer
+@export var shop_money_label: Label
+@export var shop_buys_label: Label
+@export var game_over_layer: CanvasLayer
+@export var btn_buy_card: Button
+@export var btn_next_phase: Button
+@export var btn_play_all_money: Button
 
 
 func _ready() -> void:
@@ -28,29 +27,30 @@ func _ready() -> void:
 	GameManager.vp_changed.connect(_on_vp_changed)
 	GameManager.purchases_changed.connect(_on_purchases_changed)
 	GameManager.phase_entered.connect(_on_phase_entered)
-	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[GameManager.current_phase].capitalize()
+	# The signals only fire on changes, so show the starting numbers here.
+	_on_money_changed(GameManager.money)
+	_on_actions_changed(GameManager.actions)
+	_on_purchases_changed(GameManager.purchases)
 	btn_play_all_money.visible = false
 	
 func _on_vp_changed(amount: int) -> void:
-	vp_label.text = "Victory Points: " + str(amount)
-	shop_vp_label.text = vp_label.text
+	vp_label.text = str(amount)
 
 func _on_money_changed(amount: int) -> void:
-	money_label.text = "Money: " + str(amount)
+	money_label.text = str(amount)
 	shop_money_label.text = money_label.text
 
 func _on_actions_changed(amount: int) -> void:
-	actions_label.text = "Actions: " + str(amount)
+	actions_label.text = str(amount)
 
 func _on_purchases_changed(amount: int) -> void:
-	purchases_label.text = "Purchases: " + str(amount)
-	shop_purchases_label.text = purchases_label.text
+	buys_label.text = str(amount)
+	shop_buys_label.text = buys_label.text
 
 func _on_btn_open_rules_pressed() -> void:
 	rules_layer.visible = true
 	
 func _on_phase_entered(phase) -> void:
-	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[phase].capitalize()
 	btn_buy_card.visible = phase == GameManager.Phase.BUY
 	btn_play_all_money.visible = phase == GameManager.Phase.BUY
 	if phase == GameManager.Phase.BUY:

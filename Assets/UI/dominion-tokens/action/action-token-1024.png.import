@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://rtss64k3w2uj"
-path="res://.godot/imported/Coin.png-9c77af4c078f18cdfd900d7b64fdea9c.ctex"
+uid="uid://b5748rgshbd64"
+path="res://.godot/imported/action-token-1024.png-3355c8169b3cc6f80f87f5d7521023aa.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/UI/Coin.png"
-dest_files=["res://.godot/imported/Coin.png-9c77af4c078f18cdfd900d7b64fdea9c.ctex"]
+source_file="res://Assets/UI/dominion-tokens/action/action-token-1024.png"
+dest_files=["res://.godot/imported/action-token-1024.png-3355c8169b3cc6f80f87f5d7521023aa.ctex"]
 
 [params]
 

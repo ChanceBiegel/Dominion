@@ -3,9 +3,15 @@
 [ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_sxkr1"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
+[ext_resource type="Texture2D" uid="uid://cvdvqfabgw3ku" path="res://Assets/UI/dominion-tokens/action/action-token-128.png" id="4_3tgeq"]
+[ext_resource type="Texture2D" uid="uid://fum8sspyefeu" path="res://Assets/UI/dominion-boards/hand-area-walnut.png" id="4_aht7i"]
+[ext_resource type="Texture2D" path="res://Assets/UI/dominion-tokens/coin-token.tres" id="5_3tgeq"]
+[ext_resource type="Texture2D" uid="uid://sjunfsu70v6b" path="res://Assets/UI/dominion-tokens/buys/buys-token-128.png" id="6_aht7i"]
 [ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
+[ext_resource type="Texture2D" uid="uid://bhprp5yjoguox" path="res://Assets/UI/dominion-tokens/victory/victory-token-128.png" id="7_5jffn"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
 [ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="8_sxkr1"]
+[ext_resource type="Texture2D" uid="uid://d4afl5ax37g30" path="res://Assets/UI/dominion-boards/play-area-oak.png" id="9_5jffn"]
 [ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="12_grg3l"]
 [ext_resource type="Texture2D" uid="uid://ce3nrvyvvr1fl" path="res://Assets/Base Game/Artisan.jpg" id="13_1p5hy"]
 [ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="14_hwpts"]
@@ -21,9 +27,6 @@
 [ext_resource type="Texture2D" uid="uid://bh2d0omrk2hsr" path="res://Assets/Base Game/Gardens.jpg" id="20_kpo4j"]
 [ext_resource type="Texture2D" uid="uid://bo2jq6gwv8g8d" path="res://Assets/Base Game/Harbinger.jpg" id="21_4n42c"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_r150o"]
-size = Vector2(692.5199, 1159.1201)
-
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
 size = Vector2(800.5, 180.25)
 
@@ -33,24 +36,31 @@ size = Vector2(199, 271)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50glp"]
 size = Vector2(200, 269)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4kpch"]
-bg_color = Color(0.34117648, 0.039215688, 0.039215688, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_vy5pj"]
-bg_color = Color(0.6, 0.072000004, 0.072000004, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bmxlf"]
-bg_color = Color(0.34117648, 0.039215688, 0.039215688, 1)
-
 [node name="Main" type="Node2D" unique_id=1203181833]
 
 [node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_sxkr1")]
 
-[node name="UIManager" type="Node" parent="." unique_id=1232897285]
+[node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money")]
 script = ExtResource("2_pbw6q")
+money_label = NodePath("../UI/DataDisplay/VBoxContainer/MoneyToken/MoneyLabel")
+actions_label = NodePath("../UI/DataDisplay/VBoxContainer/ActionsToken/ActionsLabel")
+vp_label = NodePath("../UI/DataDisplay/VBoxContainer/VPToken/VPLabel")
+buys_label = NodePath("../UI/DataDisplay/VBoxContainer/BuysToken/BuysLabel")
+rules_layer = NodePath("../UI/RulesLayer")
+shop_layer = NodePath("../UI/ShopLayer")
+shop_money_label = NodePath("../UI/ShopLayer/Background/ShopDataDisplay/MoneyToken/MoneyLabel")
+shop_buys_label = NodePath("../UI/ShopLayer/Background/ShopDataDisplay/BuysToken/BuysLabel")
+game_over_layer = NodePath("../UI/GameOverLayer")
+btn_buy_card = NodePath("../UI/BtnBuyCard")
+btn_next_phase = NodePath("../UI/BtnNextPhase")
+btn_play_all_money = NodePath("../UI/BtnPlayAllMoney")
 
-[node name="CardManager" type="Node" parent="." unique_id=1944656218]
+[node name="CardManager" type="Node" parent="." unique_id=1944656218 node_paths=PackedStringArray("discard_area", "play_stack_area", "deck_area", "hand_area")]
 script = ExtResource("3_jw32o")
+discard_area = NodePath("../UI/DiscardAreaDisplay")
+play_stack_area = NodePath("../UI/PlayStackArea")
+deck_area = NodePath("../UI/DeckAreaDisplay")
+hand_area = NodePath("../UI/HandAreaDisplay/HandArea")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
 layout_mode = 3
@@ -59,45 +69,13 @@ offset_right = 40.0
 offset_bottom = 40.0
 mouse_filter = 2
 
-[node name="CardPlayZone" type="ColorRect" parent="UI" unique_id=770768945]
-layout_mode = 1
-anchors_preset = -1
-anchor_left = 31.889002
-anchor_right = 31.889002
-anchor_bottom = 1.0
-offset_left = -202.56006
-offset_top = 6.0
-offset_right = -2.5600586
-offset_bottom = 266.0
-grow_horizontal = 0
-mouse_filter = 2
-
-[node name="PlayArea" type="Area2D" parent="UI/CardPlayZone" unique_id=632412410]
-position = Vector2(2.9999695, 3)
-scale = Vector2(0.28735623, 0.25773194)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="UI/CardPlayZone/PlayArea" unique_id=866899731]
-position = Vector2(341.04004, 570.36005)
-scale = Vector2(0.99999994, 1)
-shape = SubResource("RectangleShape2D_r150o")
-
-[node name="Label" type="Label" parent="UI/CardPlayZone" unique_id=1008699302]
-layout_mode = 0
-offset_left = 3.0
-offset_top = 7.0
-offset_right = 159.0
-offset_bottom = 44.0
-theme_override_font_sizes/font_size = 20
-text = "Drag Cards here to play"
-autowrap_mode = 2
-
 [node name="HandAreaDisplay" type="ReferenceRect" parent="UI" unique_id=496332819]
 layout_mode = 0
-offset_left = 240.0
+offset_left = 302.0
 offset_top = 527.0
-offset_right = 1040.0
+offset_right = 1102.0
 offset_bottom = 709.0
-scale = Vector2(0.9273028, 1)
+scale = Vector2(0.807304, 1)
 mouse_filter = 2
 
 [node name="HandArea" type="Area2D" parent="UI/HandAreaDisplay" unique_id=755406765]
@@ -107,39 +85,146 @@ position = Vector2(401, 93)
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_v1gob")
 
+[node name="HandBoard" type="NinePatchRect" parent="UI/HandAreaDisplay" unique_id=1444041328]
+z_index = -1
+texture_filter = 4
+layout_mode = 0
+offset_left = 10.0
+offset_top = -9.0
+offset_right = 1414.0
+offset_bottom = 435.0
+scale = Vector2(0.5574, 0.45)
+texture = ExtResource("4_aht7i")
+patch_margin_left = 104
+patch_margin_top = 104
+patch_margin_right = 104
+patch_margin_bottom = 104
+
 [node name="DataDisplay" type="ReferenceRect" parent="UI" unique_id=546502153]
 layout_mode = 0
 offset_left = 241.0
-offset_top = 410.0
-offset_right = 534.0
-offset_bottom = 525.0
+offset_top = 461.0
+offset_right = 309.0
+offset_bottom = 718.0
 mouse_filter = 2
 
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/DataDisplay" unique_id=40279008]
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/DataDisplay" unique_id=474557350]
 layout_mode = 1
-offset_right = 209.0
-offset_bottom = 119.0
+offset_right = 100.0
+offset_bottom = 256.0
 theme_override_constants/separation = 0
 
-[node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1351211973]
+[node name="ActionsToken" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=1151954645]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Actions: 1"
+size_flags_horizontal = 0
+texture = ExtResource("4_3tgeq")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=2025227864]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Money: 0"
+[node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/ActionsToken" unique_id=1031848690]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="PurchasesLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=700413210]
+[node name="MoneyToken" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=1423809600]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Purchases: 1"
+size_flags_horizontal = 0
+texture = ExtResource("5_3tgeq")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=148425866]
+[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/MoneyToken" unique_id=1648231733]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuysToken" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=1125072428]
+custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Victory Points: 3"
+size_flags_horizontal = 0
+texture = ExtResource("6_aht7i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BuysLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/BuysToken" unique_id=1835812456]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VPToken" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=228977562]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+texture = ExtResource("7_5jffn")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/VPToken" unique_id=1815692390]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DeckAreaDisplay" type="ReferenceRect" parent="UI" unique_id=2061785916]
 layout_mode = 0
@@ -190,12 +275,25 @@ offset_right = 1023.0
 offset_bottom = 358.0
 mouse_filter = 2
 
+[node name="PlayStackBoard" type="NinePatchRect" parent="UI/PlayStackArea" unique_id=382291658]
+z_index = -1
+texture_filter = 4
+layout_mode = 0
+offset_right = 1731.0
+offset_bottom = 498.0
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("9_5jffn")
+patch_margin_left = 104
+patch_margin_top = 104
+patch_margin_right = 104
+patch_margin_bottom = 104
+
 [node name="BtnOpenRules" type="Button" parent="UI" unique_id=1733617643]
 layout_mode = 0
-offset_left = 301.0
-offset_top = 11.0
-offset_right = 401.0
-offset_bottom = 71.0
+offset_left = 280.0
+offset_top = 21.0
+offset_right = 408.0
+offset_bottom = 61.0
 text = "Rulebook"
 
 [node name="RulesLayer" type="CanvasLayer" parent="UI" unique_id=838986262]
@@ -216,52 +314,36 @@ texture = ExtResource("8_50glp")
 layout_mode = 0
 offset_left = 948.0
 offset_top = 310.0
-offset_right = 1048.0
+offset_right = 1108.0
 offset_bottom = 360.0
+theme_override_font_sizes/font_size = 14
 text = "Next Page"
-autowrap_mode = 2
 
 [node name="BtnPreviousPage" type="Button" parent="UI/RulesLayer/Background" unique_id=786681792]
 layout_mode = 0
-offset_left = 225.0
+offset_left = 170.0
 offset_top = 310.0
-offset_right = 325.0
+offset_right = 330.0
 offset_bottom = 360.0
 text = "Previous Page"
-autowrap_mode = 2
 
 [node name="BtnCloseRules" type="Button" parent="UI/RulesLayer/Background" unique_id=1611738787]
 layout_mode = 0
 offset_left = 896.0
 offset_right = 938.0
 offset_bottom = 36.0
-theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
-theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
+theme_type_variation = &"CopperButton"
 text = "X"
 
-[node name="ColorRect" type="ColorRect" parent="UI" unique_id=58943509]
+[node name="BtnNextPhase" type="Button" parent="UI" unique_id=1196673691]
 layout_mode = 0
-offset_left = 1096.0
-offset_top = 323.0
-offset_right = 1264.0
-offset_bottom = 426.0
-color = Color(0.7289079, 0.5300827, 0.35512727, 1)
-
-[node name="BtnNextPhase" type="Button" parent="UI/ColorRect" unique_id=1196673691]
-layout_mode = 0
-offset_left = 5.0
-offset_top = 48.0
-offset_right = 163.0
-offset_bottom = 99.0
+offset_left = 1101.0
+offset_top = 363.0
+offset_right = 1259.0
+offset_bottom = 414.0
+theme_type_variation = &"GreenButton"
+theme_override_font_sizes/font_size = 13
 text = "Go to Buy"
-
-[node name="LblCurrentPhase" type="Label" parent="UI/ColorRect" unique_id=333355816]
-layout_mode = 0
-offset_right = 139.0
-offset_bottom = 47.0
-text = "Current Phase:"
-autowrap_mode = 2
 
 [node name="BtnDebug" type="Button" parent="UI" unique_id=233942889]
 visible = false
@@ -274,18 +356,20 @@ text = "Debug"
 
 [node name="BtnBuyCard" type="Button" parent="UI" unique_id=1350160286]
 layout_mode = 0
-offset_left = 542.0
-offset_top = 370.0
-offset_right = 666.0
-offset_bottom = 438.0
+offset_left = 436.0
+offset_top = 461.0
+offset_right = 616.0
+offset_bottom = 517.0
+theme_type_variation = &"CopperButton"
 text = "Buy cards"
 
 [node name="BtnPlayAllMoney" type="Button" parent="UI" unique_id=1679854651]
 layout_mode = 0
-offset_left = 693.0
-offset_top = 368.0
-offset_right = 817.0
-offset_bottom = 436.0
+offset_left = 628.0
+offset_top = 461.0
+offset_right = 808.0
+offset_bottom = 517.0
+theme_type_variation = &"GoldButton"
 text = "Play all money"
 
 [node name="ShopLayer" type="CanvasLayer" parent="UI" unique_id=801625126 node_paths=PackedStringArray("slot_buttons", "basic_card_buttons")]
@@ -552,43 +636,63 @@ theme_override_font_sizes/font_size = 40
 text = "10/10"
 horizontal_alignment = 1
 
-[node name="ShopDataDisplay" type="ColorRect" parent="UI/ShopLayer/Background" unique_id=659688464]
-layout_mode = 0
-offset_right = 293.0
-offset_bottom = 124.0
-mouse_filter = 2
-color = Color(0.91898423, 0.63512623, 0.47104907, 1)
-
-[node name="VBoxContainer" type="VBoxContainer" parent="UI/ShopLayer/Background/ShopDataDisplay" unique_id=328271321]
+[node name="ShopDataDisplay" type="HBoxContainer" parent="UI/ShopLayer/Background" unique_id=945740388]
 layout_mode = 0
 offset_left = 10.0
-offset_top = 14.0
-offset_right = 283.0
+offset_top = 10.0
+offset_right = 210.0
 offset_bottom = 110.0
+mouse_filter = 2
+theme_override_constants/separation = 0
 
-[node name="MoneyLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=1964160327]
+[node name="MoneyToken" type="TextureRect" parent="UI/ShopLayer/Background/ShopDataDisplay" unique_id=575498481]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Money: 0"
+mouse_filter = 2
+texture = ExtResource("5_3tgeq")
+expand_mode = 1
+stretch_mode = 5
 
-[node name="PurchasesLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=903657909]
-layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Purchases: 1"
+[node name="MoneyLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/MoneyToken" unique_id=1261941128]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 34.0
+offset_right = 70.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
-[node name="VPLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=1847220801]
+[node name="BuysToken" type="TextureRect" parent="UI/ShopLayer/Background/ShopDataDisplay" unique_id=394831461]
+custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-theme_override_font_sizes/font_size = 20
-text = "Victory Points: 3"
+mouse_filter = 2
+texture = ExtResource("6_aht7i")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BuysLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/BuysToken" unique_id=1950681753]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 34.0
+offset_right = 70.0
+offset_bottom = 67.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="BtnCloseShop" type="Button" parent="UI/ShopLayer" unique_id=415833405]
 offset_left = 1000.0
 offset_top = 18.0
 offset_right = 1042.0
 offset_bottom = 54.0
-theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
-theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")
-theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_bmxlf")
+theme_type_variation = &"CopperButton"
 text = "X"
 
 [node name="GameOverLayer" type="CanvasLayer" parent="UI" unique_id=1466777020]
@@ -719,8 +823,9 @@ theme_override_font_sizes/font_size = 40
 text = "Opponent's turn"
 horizontal_alignment = 1
 
-[node name="OpponentController" type="Node" parent="." unique_id=1785088003]
+[node name="OpponentController" type="Node" parent="." unique_id=1785088003 node_paths=PackedStringArray("view")]
 script = ExtResource("17_2w5on")
+view = NodePath("../UI/OpponentArea")
 
 [connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnNextPage" to="UI/RulesLayer" method="_on_btn_next_page_pressed"]

@@ -13,7 +13,6 @@ var is_dragging: bool = false
 var in_hand_area: bool = false
 var hand_slot: int = 0  # slot this card was picked up from, so it can go back there
 var can_highlight: bool = true
-var in_play_area: bool = false
 var mouse_pos: Vector2
 var mouse_offset: Vector2
 var card_data: CardData
@@ -23,20 +22,15 @@ var card_cost: int
 var card_type
 @onready var card_image: Sprite2D = $CardImage
 @onready var playable_glow: Panel = $PlayableGlow
-@onready var hand_area: Area2D = $"../../UI/HandAreaDisplay/HandArea"
-@onready var play_area: Area2D = $"../../UI/CardPlayZone/PlayArea"
+var hand_area: Area2D  # set by CardManager.spawn_card()
 signal card_released(card: Card)
 signal card_left_hand_area(card: Card)
 signal card_entered_hand(card: Card)
 signal hovered(card: Card)
 signal unhovered(card: Card)
-signal card_entered_play_area(card: Card)
-signal card_exited_play_area(card: Card)
 
 
 func _ready() -> void:
-	play_area.area_entered.connect(_on_play_area_area_entered)
-	play_area.area_exited.connect(_on_play_area_area_exited)
 	initial_scale = global_scale
 	glow_rest_y = playable_glow.position.y
 	card_manager.register_card(self)
@@ -127,13 +121,3 @@ func _lift_to(height: float) -> void:
 ## Yellow border that shows this card can be played right now.
 func set_playable(playable: bool) -> void:
 	playable_glow.visible = playable
-
-func _on_play_area_area_entered(area: Area2D) -> void:
-	if area == self:
-		card_entered_play_area.emit(self)
-		#print("Card entered play area")
-
-func _on_play_area_area_exited(area: Area2D) -> void:
-	if area == self:
-		card_exited_play_area.emit(self)
-		#print("Card exited play area")

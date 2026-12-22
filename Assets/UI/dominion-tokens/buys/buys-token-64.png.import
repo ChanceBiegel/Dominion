@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cjqh0ftewk1uk"
-path="res://.godot/imported/layer-2-middle-mountains.webp-b18061ef7c53f6596b31319cdbfaf6d9.ctex"
+uid="uid://bt5rc65m7n3eo"
+path="res://.godot/imported/buys-token-64.png-9d0a92273ee4f3c399dcee3b73c05992.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/valley-parallax/layer-2-middle-mountains.webp"
-dest_files=["res://.godot/imported/layer-2-middle-mountains.webp-b18061ef7c53f6596b31319cdbfaf6d9.ctex"]
+source_file="res://Assets/UI/dominion-tokens/buys/buys-token-64.png"
+dest_files=["res://.godot/imported/buys-token-64.png-9d0a92273ee4f3c399dcee3b73c05992.ctex"]
 
 [params]
 

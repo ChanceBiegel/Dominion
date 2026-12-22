@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c6cg5g3qaum5g"
-path="res://.godot/imported/layer-3-front-hill.webp-47f3d907e31d4f2d3beca919f9751b31.ctex"
+uid="uid://d3387nxodni6t"
+path="res://.godot/imported/button-gold-disabled.png-086e297f6f10076dd7c43ae9f663995f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/valley-parallax/layer-3-front-hill.webp"
-dest_files=["res://.godot/imported/layer-3-front-hill.webp-47f3d907e31d4f2d3beca919f9751b31.ctex"]
+source_file="res://Assets/UI/dominion-buttons/large/button-gold-disabled.png"
+dest_files=["res://.godot/imported/button-gold-disabled.png-086e297f6f10076dd7c43ae9f663995f.ctex"]
 
 [params]
 

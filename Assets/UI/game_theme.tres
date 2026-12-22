@@ -1,16 +1,170 @@
 [gd_resource type="Theme" format=3 uid="uid://tgoxjrws1yg1"]
 
 [ext_resource type="FontVariation" uid="uid://b0vluakm51bp8" path="res://Assets/Fonts/game_font.tres" id="1"]
+[ext_resource type="Texture2D" uid="uid://1jkup4157he6" path="res://Assets/UI/dominion-buttons/small/button-copper-disabled.png" id="copper_disabled"]
+[ext_resource type="Texture2D" uid="uid://cf00eyxn23te6" path="res://Assets/UI/dominion-buttons/small/button-copper-hover.png" id="copper_hover"]
+[ext_resource type="Texture2D" uid="uid://y13c4o8w6wve" path="res://Assets/UI/dominion-buttons/small/button-copper-normal.png" id="copper_normal"]
+[ext_resource type="Texture2D" uid="uid://cl8r44rk4qy2t" path="res://Assets/UI/dominion-buttons/small/button-copper-pressed.png" id="copper_pressed"]
+[ext_resource type="Texture2D" uid="uid://c7v4ag72b5wt7" path="res://Assets/UI/dominion-buttons/small/button-gold-disabled.png" id="gold_disabled"]
+[ext_resource type="Texture2D" uid="uid://bvhyoew2nyukl" path="res://Assets/UI/dominion-buttons/small/button-gold-hover.png" id="gold_hover"]
+[ext_resource type="Texture2D" uid="uid://biypsjddde4rt" path="res://Assets/UI/dominion-buttons/small/button-gold-normal.png" id="gold_normal"]
+[ext_resource type="Texture2D" uid="uid://jfg77km6iri5" path="res://Assets/UI/dominion-buttons/small/button-gold-pressed.png" id="gold_pressed"]
+[ext_resource type="Texture2D" uid="uid://cwq1bhvtbhwl8" path="res://Assets/UI/dominion-buttons/small/button-green-disabled.png" id="green_disabled"]
+[ext_resource type="Texture2D" uid="uid://d11gtqfn2d2uh" path="res://Assets/UI/dominion-buttons/small/button-green-hover.png" id="green_hover"]
+[ext_resource type="Texture2D" uid="uid://hy4ymnfoy8qn" path="res://Assets/UI/dominion-buttons/small/button-green-normal.png" id="green_normal"]
+[ext_resource type="Texture2D" uid="uid://nhwvx5ql55ur" path="res://Assets/UI/dominion-buttons/small/button-green-pressed.png" id="green_pressed"]
+[ext_resource type="Texture2D" uid="uid://dr4ivb85e0rdg" path="res://Assets/UI/dominion-buttons/small/button-steel-disabled.png" id="steel_disabled"]
+[ext_resource type="Texture2D" uid="uid://7oku6evvbibb" path="res://Assets/UI/dominion-buttons/small/button-steel-hover.png" id="steel_hover"]
+[ext_resource type="Texture2D" uid="uid://bcv8urboj8fqc" path="res://Assets/UI/dominion-buttons/small/button-steel-normal.png" id="steel_normal"]
+[ext_resource type="Texture2D" uid="uid://b268hdmf1jpe" path="res://Assets/UI/dominion-buttons/small/button-steel-pressed.png" id="steel_pressed"]
+
+[sub_resource type="StyleBoxTexture" id="style_steel_disabled"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("steel_disabled")
+
+[sub_resource type="StyleBoxEmpty" id="style_focus"]
+
+[sub_resource type="StyleBoxTexture" id="style_steel_hover"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("steel_hover")
+
+[sub_resource type="StyleBoxTexture" id="style_steel_pressed"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 2.0
+texture = ExtResource("steel_pressed")
+
+[sub_resource type="StyleBoxTexture" id="style_steel_normal"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("steel_normal")
+
+[sub_resource type="StyleBoxTexture" id="style_copper_disabled"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("copper_disabled")
+
+[sub_resource type="StyleBoxTexture" id="style_copper_hover"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("copper_hover")
+
+[sub_resource type="StyleBoxTexture" id="style_copper_pressed"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("copper_pressed")
+
+[sub_resource type="StyleBoxTexture" id="style_copper_normal"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("copper_normal")
+
+[sub_resource type="StyleBoxTexture" id="style_gold_disabled"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("gold_disabled")
+
+[sub_resource type="StyleBoxTexture" id="style_gold_hover"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("gold_hover")
+
+[sub_resource type="StyleBoxTexture" id="style_gold_pressed"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("gold_pressed")
+
+[sub_resource type="StyleBoxTexture" id="style_gold_normal"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("gold_normal")
+
+[sub_resource type="StyleBoxTexture" id="style_green_disabled"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("green_disabled")
+
+[sub_resource type="StyleBoxTexture" id="style_green_hover"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("green_hover")
+
+[sub_resource type="StyleBoxTexture" id="style_green_pressed"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 4.0
+texture = ExtResource("green_pressed")
+
+[sub_resource type="StyleBoxTexture" id="style_green_normal"]
+content_margin_left = 6.0
+content_margin_top = 2.0
+content_margin_right = 6.0
+content_margin_bottom = 5.0
+texture = ExtResource("green_normal")
 
 [resource]
 default_font = ExtResource("1")
-Button/colors/font_color = Color(1, 1, 1, 1)
-Button/colors/font_focus_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_color = Color(1, 1, 1, 1)
-Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
-Button/colors/font_outline_color = Color(0, 0, 0, 1)
-Button/colors/font_pressed_color = Color(1, 1, 1, 1)
-Button/constants/outline_size = 4
+Button/colors/font_color = Color(0.08, 0.05, 0.03, 1)
+Button/colors/font_disabled_color = Color(0.08, 0.05, 0.03, 0.6)
+Button/colors/font_focus_color = Color(0.08, 0.05, 0.03, 1)
+Button/colors/font_hover_color = Color(0.08, 0.05, 0.03, 1)
+Button/colors/font_hover_pressed_color = Color(0.08, 0.05, 0.03, 1)
+Button/colors/font_pressed_color = Color(0.08, 0.05, 0.03, 1)
+Button/constants/outline_size = 0
+Button/styles/disabled = SubResource("style_steel_disabled")
+Button/styles/focus = SubResource("style_focus")
+Button/styles/hover = SubResource("style_steel_hover")
+Button/styles/hover_pressed = SubResource("style_steel_pressed")
+Button/styles/normal = SubResource("style_steel_normal")
+Button/styles/pressed = SubResource("style_steel_pressed")
+CopperButton/base_type = &"Button"
+CopperButton/styles/disabled = SubResource("style_copper_disabled")
+CopperButton/styles/hover = SubResource("style_copper_hover")
+CopperButton/styles/hover_pressed = SubResource("style_copper_pressed")
+CopperButton/styles/normal = SubResource("style_copper_normal")
+CopperButton/styles/pressed = SubResource("style_copper_pressed")
+GoldButton/base_type = &"Button"
+GoldButton/styles/disabled = SubResource("style_gold_disabled")
+GoldButton/styles/hover = SubResource("style_gold_hover")
+GoldButton/styles/hover_pressed = SubResource("style_gold_pressed")
+GoldButton/styles/normal = SubResource("style_gold_normal")
+GoldButton/styles/pressed = SubResource("style_gold_pressed")
+GreenButton/base_type = &"Button"
+GreenButton/styles/disabled = SubResource("style_green_disabled")
+GreenButton/styles/hover = SubResource("style_green_hover")
+GreenButton/styles/hover_pressed = SubResource("style_green_pressed")
+GreenButton/styles/normal = SubResource("style_green_normal")
+GreenButton/styles/pressed = SubResource("style_green_pressed")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/constants/outline_size = 2
