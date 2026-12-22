@@ -43,7 +43,7 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("Click"):
-		if clickable and card_manager.get_top_card() == self:
+		if clickable and card_manager.get_top_card() == self and card_manager.can_drag(self):
 			can_highlight = false
 			stop_highlight()
 			z_index += 100
