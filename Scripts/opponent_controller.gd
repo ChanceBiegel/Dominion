@@ -1,19 +1,19 @@
 extends Node
 ## Runs the opponent's turn: changes the AIPlayer's state, then waits for the
 ## OpponentView to show it. Add this script to ONE plain Node named "OpponentController"
-## directly under Main. It creates the AIPlayer and the OpponentView itself.
+## directly under Main, below UI. It creates the AIPlayer itself; the OpponentView is
+## the UI/OpponentArea node in the scene.
 
 const TREASURE_PAUSE := 0.15
 
 var ai: AIPlayer
-var view: OpponentView
+
+@onready var view: OpponentView = $"../UI/OpponentArea"
 
 
 func _ready() -> void:
 	ai = AIPlayer.new()
 	add_child(ai)
-	view = OpponentView.new()
-	add_child(view)
 	ai.setup_starting_deck()
 	view.setup(ai)
 	GameManager.has_opponent = true

@@ -2,6 +2,9 @@
 
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
+[ext_resource type="Texture2D" uid="uid://rtss64k3w2uj" path="res://Assets/UI/Coin.png" id="3_sxkr1"]
+[ext_resource type="Texture2D" uid="uid://cgiduuakh6p8n" path="res://Assets/UI/VP.png" id="4_fq0cl"]
+[ext_resource type="FontVariation" uid="uid://dja6bb1jm6u38" path="res://Assets/Fonts/game_font_bold.tres" id="5_hwpts"]
 [ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
 [ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="8_sxkr1"]
@@ -11,9 +14,11 @@
 [ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="15_jyqft"]
 [ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="16_3tgeq"]
 [ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scripts/game_over_layer.gd" id="16_erwvk"]
+[ext_resource type="Script" uid="uid://c2wj4d5pa5dg6" path="res://Scripts/opponent_view.gd" id="17_0sclb"]
 [ext_resource type="Script" uid="uid://dlgmu38mi8fog" path="res://Scripts/opponent_controller.gd" id="17_2w5on"]
 [ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="17_c4ay3"]
 [ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="18_aht7i"]
+[ext_resource type="Texture2D" uid="uid://c17uk8yrl7p5y" path="res://Assets/Basic Cards/dominion_cardback.png" id="18_sxkr1"]
 [ext_resource type="Texture2D" uid="uid://gwj2kndnpbh4" path="res://Assets/Base Game/Festival.jpg" id="19_5jffn"]
 [ext_resource type="Texture2D" uid="uid://bh2d0omrk2hsr" path="res://Assets/Base Game/Gardens.jpg" id="20_kpo4j"]
 [ext_resource type="Texture2D" uid="uid://bo2jq6gwv8g8d" path="res://Assets/Base Game/Harbinger.jpg" id="21_4n42c"]
@@ -105,14 +110,14 @@ shape = SubResource("RectangleShape2D_v1gob")
 [node name="DataDisplay" type="ColorRect" parent="UI" unique_id=457581110]
 layout_mode = 0
 offset_right = 293.0
-offset_bottom = 124.0
+offset_bottom = 134.0
 mouse_filter = 2
 color = Color(0.91898423, 0.63512623, 0.47104907, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/DataDisplay" unique_id=40279008]
-layout_mode = 0
+layout_mode = 1
 offset_right = 209.0
-offset_bottom = 119.0
+offset_bottom = 134.0
 
 [node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=215620577]
 layout_mode = 2
@@ -120,11 +125,28 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Actions: 1"
 
-[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1272925548]
+[node name="MoneySymbol" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=766129136]
+custom_minimum_size = Vector2(34, 34)
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+size_flags_horizontal = 0
+texture = ExtResource("3_sxkr1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/MoneySymbol" unique_id=1272925548]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_hwpts")
 theme_override_font_sizes/font_size = 20
-text = "Money: 0"
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="PurchasesLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1704770446]
 layout_mode = 2
@@ -132,9 +154,29 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Purchases: 1"
 
-[node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=530734479]
+[node name="VPSymbol" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=1666072412]
+custom_minimum_size = Vector2(32, 32)
 layout_mode = 2
-text = "Victory Points: 3"
+size_flags_horizontal = 0
+texture = ExtResource("4_fq0cl")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/VPSymbol" unique_id=530734479]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("5_hwpts")
+theme_override_font_sizes/font_size = 20
+text = "3"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DeckAreaDisplay" type="ColorRect" parent="UI" unique_id=1072249227]
 layout_mode = 0
@@ -255,9 +297,9 @@ text = "X"
 
 [node name="ColorRect" type="ColorRect" parent="UI" unique_id=58943509]
 layout_mode = 0
-offset_left = 1106.0
+offset_left = 1096.0
 offset_top = 323.0
-offset_right = 1252.0
+offset_right = 1264.0
 offset_bottom = 426.0
 color = Color(0.7289079, 0.5300827, 0.35512727, 1)
 
@@ -265,7 +307,7 @@ color = Color(0.7289079, 0.5300827, 0.35512727, 1)
 layout_mode = 0
 offset_left = 5.0
 offset_top = 48.0
-offset_right = 141.0
+offset_right = 163.0
 offset_bottom = 99.0
 text = "Go to Buy"
 
@@ -424,6 +466,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard2" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1884700496]
 layout_mode = 2
@@ -437,6 +480,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard3" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1255230862]
 layout_mode = 2
@@ -450,6 +494,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard4" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=921071082]
 layout_mode = 2
@@ -463,6 +508,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard5" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1502635839]
 layout_mode = 2
@@ -476,6 +522,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="MarginContainer3" type="MarginContainer" parent="UI/ShopLayer/Background/VBoxContainer" unique_id=1106712258]
 layout_mode = 2
@@ -498,6 +545,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard7" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1470768657]
 layout_mode = 2
@@ -511,6 +559,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard8" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1246532228]
 layout_mode = 2
@@ -524,6 +573,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard9" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=6974670]
 layout_mode = 2
@@ -537,6 +587,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="BtnKingdomCard10" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1704728826]
 layout_mode = 2
@@ -550,6 +601,7 @@ offset_right = 164.0
 offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
+horizontal_alignment = 1
 
 [node name="ShopDataDisplay" type="ColorRect" parent="UI/ShopLayer/Background" unique_id=659688464]
 layout_mode = 0
@@ -611,6 +663,118 @@ offset_bottom = 354.0
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="OpponentArea" type="Control" parent="UI" unique_id=543023294]
+z_index = 100
+anchors_preset = 0
+offset_left = 410.0
+offset_right = 1060.0
+offset_bottom = 130.0
+mouse_filter = 2
+script = ExtResource("17_0sclb")
+
+[node name="DeckArea" type="TextureRect" parent="UI/OpponentArea" unique_id=959635982]
+layout_mode = 0
+offset_left = 9.0
+offset_top = 8.0
+offset_right = 71.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("18_sxkr1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/OpponentArea/DeckArea" unique_id=252357913]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 102.0
+offset_bottom = 125.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "Deck 0"
+
+[node name="DiscardArea" type="TextureRect" parent="UI/OpponentArea" unique_id=2077002974]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 8.0
+offset_right = 149.0
+offset_bottom = 108.0
+mouse_filter = 2
+texture = ExtResource("18_sxkr1")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Label" type="Label" parent="UI/OpponentArea/DiscardArea" unique_id=1901610395]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 102.0
+offset_bottom = 125.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "Discard 0"
+
+[node name="HandArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=783388421]
+layout_mode = 0
+offset_left = 169.0
+offset_top = 8.0
+offset_right = 405.0
+offset_bottom = 108.0
+mouse_filter = 2
+border_width = 2.0
+
+[node name="StatusLabel" type="Label" parent="UI/OpponentArea/HandArea" unique_id=1034216655]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 102.0
+offset_bottom = 125.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 13
+text = "Opponent   Coins 0   Actions 1   Buys 1"
+
+[node name="PlayArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=471028941]
+layout_mode = 0
+offset_left = 409.0
+offset_top = 8.0
+offset_right = 641.0
+offset_bottom = 108.0
+mouse_filter = 2
+border_width = 2.0
+
+[node name="BoughtCardArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=544803100]
+layout_mode = 0
+offset_left = 168.0
+offset_top = 115.0
+offset_right = 292.0
+offset_bottom = 315.0
+mouse_filter = 2
+border_width = 2.0
+
+[node name="Label" type="Label" parent="UI/OpponentArea/BoughtCardArea" unique_id=1374810000]
+layout_mode = 0
+offset_left = -138.0
+offset_top = 206.0
+offset_right = 262.0
+offset_bottom = 234.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 20
+text = "Opponent bought Silver"
+horizontal_alignment = 1
+
+[node name="Banner" type="Label" parent="UI/OpponentArea" unique_id=1913214966]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 215.0
+offset_right = 430.0
+offset_bottom = 271.0
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 40
+text = "Opponent's turn"
+horizontal_alignment = 1
 
 [node name="OpponentController" type="Node" parent="." unique_id=1785088003]
 script = ExtResource("17_2w5on")

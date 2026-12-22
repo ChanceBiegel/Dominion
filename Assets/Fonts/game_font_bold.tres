@@ -1,0 +1,9 @@
+[gd_resource type="FontVariation" format=3 uid="uid://dja6bb1jm6u38"]
+
+[ext_resource type="FontFile" uid="uid://bvm3qpvjkty56" path="res://Assets/Fonts/Cinzel/Cinzel-Variable.ttf" id="1"]
+
+[resource]
+base_font = ExtResource("1")
+variation_opentype = {
+2003265652: 600
+}
