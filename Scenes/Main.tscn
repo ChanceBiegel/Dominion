@@ -551,6 +551,38 @@ offset_bottom = 381.0
 theme_override_font_sizes/font_size = 40
 text = "10/10"
 
+[node name="ShopDataDisplay" type="ColorRect" parent="UI/ShopLayer/Background" unique_id=659688464]
+layout_mode = 0
+offset_right = 293.0
+offset_bottom = 124.0
+mouse_filter = 2
+color = Color(0.91898423, 0.63512623, 0.47104907, 1)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="UI/ShopLayer/Background/ShopDataDisplay" unique_id=328271321]
+layout_mode = 0
+offset_left = 10.0
+offset_top = 14.0
+offset_right = 283.0
+offset_bottom = 110.0
+
+[node name="MoneyLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=1964160327]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Money: 0"
+
+[node name="PurchasesLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=903657909]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Purchases: 1"
+
+[node name="VPLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=1847220801]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "Victory Points: 3"
+
 [node name="BtnCloseShop" type="Button" parent="UI/ShopLayer" unique_id=415833405]
 offset_left = 978.0
 offset_top = 18.0

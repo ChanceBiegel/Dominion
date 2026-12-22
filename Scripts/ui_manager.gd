@@ -6,6 +6,9 @@ extends Node
 @onready var purchases_label: Label = $"../UI/DataDisplay/VBoxContainer/PurchasesLabel"
 @onready var rules_layer: CanvasLayer = $"../UI/RulesLayer"
 @onready var shop_layer: CanvasLayer = $"../UI/ShopLayer"
+@onready var shop_money_label: Label = $"../UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer/MoneyLabel"
+@onready var shop_purchases_label: Label = $"../UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer/PurchasesLabel"
+@onready var shop_vp_label: Label = $"../UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer/VPLabel"
 @onready var game_over_layer: CanvasLayer = $"../UI/GameOverLayer"
 @onready var lbl_current_phase: Label = $"../UI/ColorRect/LblCurrentPhase"
 @onready var btn_buy_card: Button = $"../UI/BtnBuyCard"
@@ -30,15 +33,18 @@ func _ready() -> void:
 	
 func _on_vp_changed(amount: int) -> void:
 	vp_label.text = "Victory Point: " + str(amount)
+	shop_vp_label.text = "Victory Points: " + str(amount)
 
 func _on_money_changed(amount: int) -> void:
 	money_label.text = "Money: " + str(amount)
+	shop_money_label.text = money_label.text
 
 func _on_actions_changed(amount: int) -> void:
 	actions_label.text = "Actions: " + str(amount)
 
 func _on_purchases_changed(amount: int) -> void:
 	purchases_label.text = "Purchases: " + str(amount)
+	shop_purchases_label.text = purchases_label.text
 
 func _on_btn_open_rules_pressed() -> void:
 	rules_layer.visible = true
