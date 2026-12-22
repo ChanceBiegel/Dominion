@@ -2,9 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
-[ext_resource type="Texture2D" uid="uid://rtss64k3w2uj" path="res://Assets/UI/Coin.png" id="3_sxkr1"]
-[ext_resource type="Texture2D" uid="uid://cgiduuakh6p8n" path="res://Assets/UI/VP.png" id="4_fq0cl"]
-[ext_resource type="FontVariation" uid="uid://dja6bb1jm6u38" path="res://Assets/Fonts/game_font_bold.tres" id="5_hwpts"]
 [ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
 [ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="8_sxkr1"]
@@ -110,73 +107,36 @@ shape = SubResource("RectangleShape2D_v1gob")
 [node name="DataDisplay" type="ColorRect" parent="UI" unique_id=457581110]
 layout_mode = 0
 offset_right = 293.0
-offset_bottom = 134.0
+offset_bottom = 124.0
 mouse_filter = 2
 color = Color(0.91898423, 0.63512623, 0.47104907, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/DataDisplay" unique_id=40279008]
 layout_mode = 1
 offset_right = 209.0
-offset_bottom = 134.0
+offset_bottom = 119.0
 
-[node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=215620577]
+[node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1351211973]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Actions: 1"
 
-[node name="MoneySymbol" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=766129136]
-custom_minimum_size = Vector2(34, 34)
+[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=2025227864]
 layout_mode = 2
-size_flags_horizontal = 0
-texture = ExtResource("3_sxkr1")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/MoneySymbol" unique_id=1272925548]
-layout_mode = 0
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("5_hwpts")
+theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
-text = "0"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Money: 0"
 
-[node name="PurchasesLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1704770446]
+[node name="PurchasesLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=700413210]
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Purchases: 1"
 
-[node name="VPSymbol" type="TextureRect" parent="UI/DataDisplay/VBoxContainer" unique_id=1666072412]
-custom_minimum_size = Vector2(32, 32)
+[node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=148425866]
 layout_mode = 2
-size_flags_horizontal = 0
-texture = ExtResource("4_fq0cl")
-expand_mode = 1
-stretch_mode = 5
-
-[node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/VPSymbol" unique_id=530734479]
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_colors/font_color = Color(1, 1, 1, 1)
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 5
-theme_override_fonts/font = ExtResource("5_hwpts")
-theme_override_font_sizes/font_size = 20
-text = "3"
-horizontal_alignment = 1
-vertical_alignment = 1
+text = "Victory Points: 3"
 
 [node name="DeckAreaDisplay" type="ColorRect" parent="UI" unique_id=1072249227]
 layout_mode = 0

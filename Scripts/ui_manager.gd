@@ -1,8 +1,8 @@
 extends Node
 
-@onready var money_label: Label = $"../UI/DataDisplay/VBoxContainer/MoneySymbol/MoneyLabel"
+@onready var money_label: Label = $"../UI/DataDisplay/VBoxContainer/MoneyLabel"
 @onready var actions_label: Label = $"../UI/DataDisplay/VBoxContainer/ActionsLabel"
-@onready var vp_label: Label = $"../UI/DataDisplay/VBoxContainer/VPSymbol/VPLabel"
+@onready var vp_label: Label = $"../UI/DataDisplay/VBoxContainer/VPLabel"
 @onready var purchases_label: Label = $"../UI/DataDisplay/VBoxContainer/PurchasesLabel"
 @onready var rules_layer: CanvasLayer = $"../UI/RulesLayer"
 @onready var shop_layer: CanvasLayer = $"../UI/ShopLayer"
@@ -32,12 +32,12 @@ func _ready() -> void:
 	btn_play_all_money.visible = false
 	
 func _on_vp_changed(amount: int) -> void:
-	vp_label.text = str(amount)
-	shop_vp_label.text = "Victory Points: " + str(amount)
+	vp_label.text = "Victory Points: " + str(amount)
+	shop_vp_label.text = vp_label.text
 
 func _on_money_changed(amount: int) -> void:
-	money_label.text = str(amount)  # just the number: it sits on the coin icon
-	shop_money_label.text = "Money: " + str(amount)
+	money_label.text = "Money: " + str(amount)
+	shop_money_label.text = money_label.text
 
 func _on_actions_changed(amount: int) -> void:
 	actions_label.text = "Actions: " + str(amount)
