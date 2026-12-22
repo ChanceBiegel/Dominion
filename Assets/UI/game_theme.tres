@@ -1,0 +1,16 @@
+[gd_resource type="Theme" format=3 uid="uid://tgoxjrws1yg1"]
+
+[ext_resource type="FontVariation" uid="uid://b0vluakm51bp8" path="res://Assets/Fonts/game_font.tres" id="1"]
+
+[resource]
+default_font = ExtResource("1")
+Button/colors/font_color = Color(1, 1, 1, 1)
+Button/colors/font_focus_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_color = Color(1, 1, 1, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/constants/outline_size = 4
+Label/colors/font_color = Color(1, 1, 1, 1)
+Label/colors/font_outline_color = Color(0, 0, 0, 1)
+Label/constants/outline_size = 2

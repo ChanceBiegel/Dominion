@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
-[ext_resource type="PackedScene" path="res://Scenes/valley_background.tscn" id="1_sxkr1"]
+[ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_sxkr1"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
 [ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
@@ -87,7 +87,6 @@ offset_left = 3.0
 offset_top = 7.0
 offset_right = 159.0
 offset_bottom = 44.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Drag Cards here to play"
 autowrap_mode = 2
@@ -98,6 +97,7 @@ offset_left = 240.0
 offset_top = 527.0
 offset_right = 1040.0
 offset_bottom = 709.0
+scale = Vector2(0.9273028, 1)
 mouse_filter = 2
 
 [node name="HandArea" type="Area2D" parent="UI/HandAreaDisplay" unique_id=755406765]
@@ -107,38 +107,38 @@ position = Vector2(401, 93)
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_v1gob")
 
-[node name="DataDisplay" type="ColorRect" parent="UI" unique_id=457581110]
+[node name="DataDisplay" type="ReferenceRect" parent="UI" unique_id=546502153]
 layout_mode = 0
-offset_right = 293.0
-offset_bottom = 124.0
+offset_left = 241.0
+offset_top = 410.0
+offset_right = 534.0
+offset_bottom = 525.0
 mouse_filter = 2
-color = Color(0.91898423, 0.63512623, 0.47104907, 1)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/DataDisplay" unique_id=40279008]
 layout_mode = 1
 offset_right = 209.0
 offset_bottom = 119.0
+theme_override_constants/separation = 0
 
 [node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=1351211973]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Actions: 1"
 
 [node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=2025227864]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Money: 0"
 
 [node name="PurchasesLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=700413210]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Purchases: 1"
 
 [node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer" unique_id=148425866]
 layout_mode = 2
+theme_override_font_sizes/font_size = 20
 text = "Victory Points: 3"
 
 [node name="DeckAreaDisplay" type="ReferenceRect" parent="UI" unique_id=2061785916]
@@ -197,22 +197,6 @@ offset_top = 11.0
 offset_right = 401.0
 offset_bottom = 71.0
 text = "Rulebook"
-
-[node name="DrawCardsDebug" type="Button" parent="UI" unique_id=1586708029]
-layout_mode = 0
-offset_left = 13.0
-offset_top = 316.0
-offset_right = 113.0
-offset_bottom = 416.0
-text = "Draw card"
-
-[node name="PlayCardsDebug" type="Button" parent="UI" unique_id=829254587]
-layout_mode = 0
-offset_left = 19.0
-offset_top = 206.0
-offset_right = 96.0
-offset_bottom = 257.0
-text = "Play Cards"
 
 [node name="RulesLayer" type="CanvasLayer" parent="UI" unique_id=838986262]
 visible = false
@@ -584,19 +568,16 @@ offset_bottom = 110.0
 
 [node name="MoneyLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=1964160327]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Money: 0"
 
 [node name="PurchasesLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=903657909]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Purchases: 1"
 
 [node name="VPLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/VBoxContainer" unique_id=1847220801]
 layout_mode = 2
-theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 20
 text = "Victory Points: 3"
 
@@ -615,16 +596,23 @@ visible = false
 script = ExtResource("16_erwvk")
 
 [node name="ColorRect" type="ColorRect" parent="UI/GameOverLayer" unique_id=1795289047]
-offset_right = 1278.0
-offset_bottom = 715.0
+offset_right = 1301.0
+offset_bottom = 736.0
 color = Color(0.16, 0.16, 0.16, 1)
 
 [node name="GameOverLabel" type="Label" parent="UI/GameOverLayer/ColorRect" unique_id=78489841]
-layout_mode = 0
-offset_left = 620.0
-offset_top = 331.0
-offset_right = 712.0
-offset_bottom = 354.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -11.5
+offset_right = 50.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
 text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
@@ -654,8 +642,6 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 102.0
 offset_bottom = 125.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
 text = "Deck 0"
 
@@ -675,8 +661,6 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 102.0
 offset_bottom = 125.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
 text = "Discard 0"
 
@@ -694,8 +678,6 @@ layout_mode = 0
 offset_left = -1.0
 offset_top = 102.0
 offset_bottom = 125.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 13
 text = "Opponent   Coins 0   Actions 1   Buys 1"
 
@@ -723,8 +705,6 @@ offset_left = -138.0
 offset_top = 206.0
 offset_right = 262.0
 offset_bottom = 234.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 20
 text = "Opponent bought Silver"
 horizontal_alignment = 1
@@ -735,8 +715,6 @@ offset_left = 30.0
 offset_top = 215.0
 offset_right = 430.0
 offset_bottom = 271.0
-theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
-theme_override_constants/outline_size = 4
 theme_override_font_sizes/font_size = 40
 text = "Opponent's turn"
 horizontal_alignment = 1
@@ -745,8 +723,6 @@ horizontal_alignment = 1
 script = ExtResource("17_2w5on")
 
 [connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
-[connection signal="pressed" from="UI/DrawCardsDebug" to="CardManager" method="_on_draw_cards_debug_pressed"]
-[connection signal="pressed" from="UI/PlayCardsDebug" to="CardManager" method="_on_play_cards_debug_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnNextPage" to="UI/RulesLayer" method="_on_btn_next_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnPreviousPage" to="UI/RulesLayer" method="_on_btn_previous_page_pressed"]
 [connection signal="pressed" from="UI/RulesLayer/Background/BtnCloseRules" to="UI/RulesLayer" method="_on_btn_close_rules_pressed"]
