@@ -9,4 +9,11 @@ func _ready() -> void:
 
 
 func _on_game_over() -> void:
-	game_over_label.text = "GAME OVER. Victory Points: " + str(GameManager.vp)
+	var you := GameManager.vp
+	var them := GameManager.opponent_vp
+	var result := "It's a tie!"
+	if you > them:
+		result = "You win!"
+	elif them > you:
+		result = "The opponent wins!"
+	game_over_label.text = "GAME OVER\n%s\nYou: %d VP   Opponent: %d VP" % [result, you, them]
