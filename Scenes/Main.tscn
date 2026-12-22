@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://d4afl5ax37g30" path="res://Assets/UI/dominion-boards/play-area-oak.png" id="9_5jffn"]
 [ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="12_grg3l"]
 [ext_resource type="Texture2D" uid="uid://ce3nrvyvvr1fl" path="res://Assets/Base Game/Artisan.jpg" id="13_1p5hy"]
+[ext_resource type="StyleBox" uid="uid://p36bfad8vuj7" path="res://Assets/UI/next_phase_glow.tres" id="13_kpo4j"]
 [ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="14_hwpts"]
 [ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="15_jyqft"]
 [ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="16_3tgeq"]
@@ -41,7 +42,7 @@ size = Vector2(200, 269)
 
 [node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_sxkr1")]
 
-[node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money")]
+[node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money", "next_phase_glow", "card_manager")]
 script = ExtResource("2_pbw6q")
 money_label = NodePath("../UI/DataDisplay/VBoxContainer/MoneyToken/MoneyLabel")
 actions_label = NodePath("../UI/DataDisplay/VBoxContainer/ActionsToken/ActionsLabel")
@@ -55,6 +56,8 @@ game_over_layer = NodePath("../UI/GameOverLayer")
 btn_buy_card = NodePath("../UI/BtnBuyCard")
 btn_next_phase = NodePath("../UI/BtnNextPhase")
 btn_play_all_money = NodePath("../UI/BtnPlayAllMoney")
+next_phase_glow = NodePath("../UI/BtnNextPhase/NextPhaseGlow")
+card_manager = NodePath("../CardManager")
 
 [node name="CardManager" type="Node" parent="." unique_id=1944656218 node_paths=PackedStringArray("discard_area", "play_stack_area", "deck_area", "hand_area")]
 script = ExtResource("3_jw32o")
@@ -359,6 +362,14 @@ offset_bottom = 414.0
 theme_type_variation = &"GreenButton"
 theme_override_font_sizes/font_size = 13
 text = "Go to Buy"
+
+[node name="NextPhaseGlow" type="Panel" parent="UI/BtnNextPhase" unique_id=367333409]
+show_behind_parent = true
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("13_kpo4j")
 
 [node name="BtnDebug" type="Button" parent="UI" unique_id=233942889]
 visible = false

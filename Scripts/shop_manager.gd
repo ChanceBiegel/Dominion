@@ -44,6 +44,14 @@ func why_not_buy(card_id: StringName) -> String:
 		return "Not enough money"
 	return ""
 
+## True if your money can still buy something. Free cards (Copper) don't count, because
+## those can always be bought.
+func can_spend_money() -> bool:
+	for id: StringName in basic_cards.keys() + cards_in_shop.keys():
+		if can_buy(id) and CardDB.get_card(id).cost > 0:
+			return true
+	return false
+
 func has_stock(card_id: StringName) -> bool:
 	if cards_in_shop.has(card_id):
 		return cards_in_shop[card_id] > 0

@@ -11,20 +11,25 @@ const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
 var discard_center: Vector2
 var deck_center: Vector2
-var play_stack_center: Vector2
 var cards_in_hand: Array[Card] = []
 var cards_hovering: Array[Card]= []
 var cards_in_discard_pile: Array[Card] = []
 var cards_in_deck: Array[Card] = []
 var cards_in_play_stack: Array[Card] = []
+var play_row: Array[Card] = []  # played cards that are on the board already, from left to right
 var initial_positions: Dictionary = {}
 var hand_size: int
 const HAND_TWEEN_TIME: float = 0.1
 const MOVE_TWEEN_TIME: float = 0.3
 const MOVE_STAGGER: float = 0.05  # between cards going back into the deck
 const DEAL_STAGGER: float = 0.09  # seconds between cards being drawn or discarded
+const PLAY_SPACING: float = 120.0  # distance between played cards, as long as they fit on the board
+const PLAY_MARGIN: float = 26.0  # space kept free at both ends of the board for its frame
+const PLAY_Z_INDEX: int = 20  # played cards fly over the cards in your hand
 const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
+var draws_waiting: int = 0  # draws that are waiting for the discard pile to be reshuffled
 signal card_played(card: Card)
+signal playable_cards_updated  # your hand, or which cards in it you can play, may have changed
 
 func _ready() -> void:
 	GameManager.draw_requested.connect(draw_cards)
@@ -36,7 +41,6 @@ func _ready() -> void:
 	hand_center = hand_area.global_position
 	discard_center = discard_area.global_position + discard_area.size / 2
 	deck_center  = deck_area.global_position + deck_area.size / 2
-	play_stack_center = play_stack_area.global_position + play_stack_area.size / 2
 	for i in range(7):
 		var c = spawn_card(&"copper")
 		move_card_to_deck(c)
@@ -146,7 +150,17 @@ func update_playable_glow() -> void:
 	for child in get_children():
 		var card := child as Card
 		if card:
-			card.set_playable((card in cards_in_hand or card.is_dragging) and can_play(card))
+			card.set_playable(_is_playable_now(card))
+	playable_cards_updated.emit()
+
+func _is_playable_now(card: Card) -> bool:
+	return (card in cards_in_hand or card.is_dragging) and can_play(card)
+
+## True if you can still play a card, or new cards are on their way to your hand.
+func has_playable_card() -> bool:
+	if draws_waiting > 0:
+		return true
+	return get_children().any(func(child): return child is Card and _is_playable_now(child))
 
 ## Dropped on your hand: the card takes the slot it was let go over.
 ## Dropped anywhere else: it goes back to the slot it came from.
@@ -179,23 +193,41 @@ func nearest_hand_slot(x: float, count: int) -> int:
 
 ## delay only holds back the picture; the card counts as played straight away.
 func play_card(card: Card, delay: float = 0.0) -> void:
-		cards_in_hand.erase(card)
-		var highest_zindex: int = -100
-		if cards_in_discard_pile.size() == 0:
-			highest_zindex = card.z_index
-		else:
-			for c in cards_in_discard_pile:
-				if c.z_index > highest_zindex:
-					highest_zindex = c.z_index
-		card.z_index = highest_zindex + 1
-		set_card_positions()
-		move_card(card,play_stack_center, MOVE_TWEEN_TIME, delay)
-		cards_in_play_stack.append(card)
-		if card.card_type == CardData.CardType.TREASURE:
-			AudioManager.play_coin()
-		card_played.emit(card)
-		update_highlights()
-		
+	cards_in_hand.erase(card)
+	cards_in_play_stack.append(card)
+	set_card_positions()
+	if delay > 0.0:
+		if card.move_tween:
+			card.move_tween.kill()
+		card.move_tween = card.create_tween()
+		card.move_tween.tween_interval(delay)
+		card.move_tween.tween_callback(_add_to_play_row.bind(card))
+	else:
+		_add_to_play_row(card)
+	if card.card_type == CardData.CardType.TREASURE:
+		AudioManager.play_coin()
+	card_played.emit(card)
+	update_highlights()
+
+func _add_to_play_row(card: Card) -> void:
+	if card not in cards_in_play_stack:
+		return  # the turn ended while this card was still waiting to move
+	play_row.append(card)
+	_layout_play_row()
+
+## Spreads the played cards over the middle of the board, the newest on the right.
+## They move closer together, and start to overlap, once they no longer fit side by side.
+func _layout_play_row() -> void:
+	var board := play_stack_area.get_global_rect()
+	var picture: Sprite2D = play_row[0].card_image
+	var card_width := picture.get_rect().size.x * picture.global_scale.x
+	var room := board.size.x - 2 * PLAY_MARGIN - card_width
+	var spacing := minf(PLAY_SPACING, room / maxf(play_row.size() - 1, 1))
+	var first_x := board.get_center().x - spacing * (play_row.size() - 1) / 2
+	for i in play_row.size():
+		play_row[i].z_index = PLAY_Z_INDEX + i
+		move_card(play_row[i], Vector2(first_x + spacing * i, board.get_center().y), MOVE_TWEEN_TIME)
+
 func on_card_hovered(card: Card):
 	cards_hovering.append(card)
 	update_highlights()
@@ -206,9 +238,11 @@ func on_card_unhovered(card: Card):
 
 func move_card_to_discard(card: Card, flick_progress: float = 0.5):
 	AudioManager.play_card_flick(flick_progress)
+	card.z_index = cards_in_discard_pile.find(card)  # the last one ends up on top
 	move_card(card,discard_center, MOVE_TWEEN_TIME)
 
 func move_card_to_deck(card: Card):
+	card.z_index = 0
 	move_card(card,deck_center,MOVE_TWEEN_TIME)
 	card.card_image.texture = CARDBACK  # after move_card, which turns the card face up
 	
@@ -233,7 +267,10 @@ func _start_move(card: Card, on_start: Callable) -> void:
 	
 func draw_cards(amount: int) -> void:
 	if cards_in_deck.size() < amount and cards_in_discard_pile.size() > 0:
+		draws_waiting += 1
+		playable_cards_updated.emit()  # so the next phase button doesn't glow while you wait
 		await reshuffle_discard_into_deck()
+		draws_waiting -= 1
 
 	var drawn: Array[Card] = []
 	var to_draw: int = mini(amount, cards_in_deck.size())
@@ -263,6 +300,7 @@ func clean_up_cards() -> void:
 
 	# State first: nothing is "in hand" or "in play" anymore
 	cards_in_play_stack.clear()
+	play_row.clear()
 	cards_in_hand.clear()
 	cards_in_discard_pile.append_array(to_discard)
 
@@ -281,6 +319,7 @@ func _on_card_bought(id) -> void:
 		return
 	move_card(card, discard_center, MOVE_TWEEN_TIME)  # no card flick: AudioManager plays the buy sound
 	cards_in_discard_pile.append(card)
+	card.z_index = cards_in_discard_pile.size() - 1
 	GameManager.set_vp(count_victory_points())
 
 func count_victory_points() -> int:
@@ -302,6 +341,7 @@ func _on_play_cards_debug_pressed() -> void:
 		cards_in_discard_pile.append(c)
 		move_card_to_discard(c)
 	cards_in_play_stack.clear()
+	play_row.clear()
 
 func _on_btn_debug_pressed() -> void:
 	print("Cards in hand: " + str(cards_in_hand.size()))

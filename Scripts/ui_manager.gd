@@ -13,6 +13,8 @@ extends Node
 @export var btn_buy_card: Button
 @export var btn_next_phase: Button
 @export var btn_play_all_money: Button
+@export var next_phase_glow: Panel
+@export var card_manager: Node
 
 
 func _ready() -> void:
@@ -32,7 +34,26 @@ func _ready() -> void:
 	_on_actions_changed(GameManager.actions)
 	_on_purchases_changed(GameManager.purchases)
 	btn_play_all_money.visible = false
-	
+	next_phase_glow.visible = false
+	card_manager.playable_cards_updated.connect(_update_next_phase_glow)
+	GameManager.phase_entered.connect(_update_next_phase_glow.unbind(1))
+	GameManager.money_changed.connect(_update_next_phase_glow.unbind(1))
+	GameManager.purchases_changed.connect(_update_next_phase_glow.unbind(1))
+
+## Green glow on the next phase button when there is nothing left to do in this phase.
+func _update_next_phase_glow() -> void:
+	next_phase_glow.visible = _nothing_left_to_do()
+
+func _nothing_left_to_do() -> bool:
+	match GameManager.current_phase:
+		GameManager.Phase.ACTION:
+			return not card_manager.has_playable_card()
+		GameManager.Phase.BUY:
+			if GameManager.purchases < 1:
+				return true  # more money is no use anymore
+			return not card_manager.has_playable_card() and not ShopManager.can_spend_money()
+	return false  # cleanup or the opponent's turn: the button can't be clicked
+
 func _on_vp_changed(amount: int) -> void:
 	vp_label.text = str(amount)
 
