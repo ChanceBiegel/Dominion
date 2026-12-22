@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://tgoxjrws1yg1"]
 
 [ext_resource type="FontVariation" uid="uid://b0vluakm51bp8" path="res://Assets/Fonts/game_font.tres" id="1"]
+[ext_resource type="FontVariation" path="res://Assets/Fonts/tooltip_title_font.tres" id="17_njgjn"]
 [ext_resource type="Texture2D" uid="uid://1jkup4157he6" path="res://Assets/UI/dominion-buttons/small/button-copper-disabled.png" id="copper_disabled"]
 [ext_resource type="Texture2D" uid="uid://cf00eyxn23te6" path="res://Assets/UI/dominion-buttons/small/button-copper-hover.png" id="copper_hover"]
 [ext_resource type="Texture2D" uid="uid://y13c4o8w6wve" path="res://Assets/UI/dominion-buttons/small/button-copper-normal.png" id="copper_normal"]
@@ -132,6 +133,22 @@ content_margin_right = 6.0
 content_margin_bottom = 5.0
 texture = ExtResource("green_normal")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_wn7ei"]
+content_margin_left = 12.0
+content_margin_top = 8.0
+content_margin_right = 12.0
+content_margin_bottom = 8.0
+bg_color = Color(0.16862746, 0.101960786, 0.0627451, 0.9607843)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.6901961, 0.5411765, 0.27058825, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
 [resource]
 default_font = ExtResource("1")
 Button/colors/font_color = Color(0.08, 0.05, 0.03, 1)
@@ -168,3 +185,11 @@ GreenButton/styles/pressed = SubResource("style_green_pressed")
 Label/colors/font_color = Color(1, 1, 1, 1)
 Label/colors/font_outline_color = Color(0, 0, 0, 1)
 Label/constants/outline_size = 2
+TooltipLabel/colors/font_color = Color(1, 1, 1, 1)
+TooltipLabel/colors/font_outline_color = Color(0, 0, 0, 1)
+TooltipLabel/constants/outline_size = 2
+TooltipLabel/font_sizes/font_size = 16
+TooltipPanel/styles/panel = SubResource("StyleBoxFlat_wn7ei")
+TooltipText/font_sizes/font_size = 13
+TooltipTitle/font_sizes/font_size = 17
+TooltipTitle/fonts/font = ExtResource("17_njgjn")

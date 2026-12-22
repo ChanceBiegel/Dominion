@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cvdvqfabgw3ku" path="res://Assets/UI/dominion-tokens/action/action-token-128.png" id="4_3tgeq"]
 [ext_resource type="Texture2D" uid="uid://fum8sspyefeu" path="res://Assets/UI/dominion-boards/hand-area-walnut.png" id="4_aht7i"]
 [ext_resource type="Texture2D" path="res://Assets/UI/dominion-tokens/coin-token.tres" id="5_3tgeq"]
+[ext_resource type="Script" uid="uid://b8m0ddu3mf1be" path="res://Scripts/token_tooltip.gd" id="6_5jffn"]
 [ext_resource type="Texture2D" uid="uid://sjunfsu70v6b" path="res://Assets/UI/dominion-tokens/buys/buys-token-128.png" id="6_aht7i"]
 [ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
 [ext_resource type="Texture2D" uid="uid://bhprp5yjoguox" path="res://Assets/UI/dominion-tokens/victory/victory-token-128.png" id="7_5jffn"]
@@ -118,9 +119,12 @@ theme_override_constants/separation = 0
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 0
+tooltip_text = "Actions
+Action cards you can still play this turn."
 texture = ExtResource("4_3tgeq")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6_5jffn")
 
 [node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/ActionsToken" unique_id=1031848690]
 layout_mode = 1
@@ -146,9 +150,13 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 0
+tooltip_text = "Money
+Coins you can spend in the shop this turn.
+Play treasures to get more."
 texture = ExtResource("5_3tgeq")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6_5jffn")
 
 [node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/MoneyToken" unique_id=1648231733]
 layout_mode = 1
@@ -174,9 +182,12 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 0
+tooltip_text = "Buys
+Cards you can still buy this turn."
 texture = ExtResource("6_aht7i")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6_5jffn")
 
 [node name="BuysLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/BuysToken" unique_id=1835812456]
 layout_mode = 1
@@ -202,9 +213,13 @@ vertical_alignment = 1
 custom_minimum_size = Vector2(64, 64)
 layout_mode = 2
 size_flags_horizontal = 0
+tooltip_text = "Victory points
+The points on all your cards together.
+The most points at the end wins."
 texture = ExtResource("7_5jffn")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6_5jffn")
 
 [node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/VPToken" unique_id=1815692390]
 layout_mode = 1
@@ -270,9 +285,9 @@ text = "DISCARD PILE"
 [node name="PlayStackArea" type="ReferenceRect" parent="UI" unique_id=1035347282]
 layout_mode = 0
 offset_left = 244.0
-offset_top = 134.0
+offset_top = 190.0
 offset_right = 1023.0
-offset_bottom = 358.0
+offset_bottom = 414.0
 mouse_filter = 2
 
 [node name="PlayStackBoard" type="NinePatchRect" parent="UI/PlayStackArea" unique_id=382291658]
@@ -648,10 +663,13 @@ theme_override_constants/separation = 0
 [node name="MoneyToken" type="TextureRect" parent="UI/ShopLayer/Background/ShopDataDisplay" unique_id=575498481]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-mouse_filter = 2
+tooltip_text = "Money
+Coins you can spend in the shop this turn.
+Play treasures to get more."
 texture = ExtResource("5_3tgeq")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6_5jffn")
 
 [node name="MoneyLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/MoneyToken" unique_id=1261941128]
 layout_mode = 0
@@ -669,10 +687,12 @@ vertical_alignment = 1
 [node name="BuysToken" type="TextureRect" parent="UI/ShopLayer/Background/ShopDataDisplay" unique_id=394831461]
 custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
-mouse_filter = 2
+tooltip_text = "Buys
+Cards you can still buy this turn."
 texture = ExtResource("6_aht7i")
 expand_mode = 1
 stretch_mode = 5
+script = ExtResource("6_5jffn")
 
 [node name="BuysLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/BuysToken" unique_id=1950681753]
 layout_mode = 0

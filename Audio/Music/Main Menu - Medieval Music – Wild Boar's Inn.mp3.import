@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dym3f4ofj42eb"
+path="res://.godot/imported/Main Menu - Medieval Music – Wild Boar's Inn.mp3-0bc3edd0ffacde76941f76458ad7f2ba.mp3str"
+
+[deps]
+
+source_file="res://Audio/Music/Main Menu - Medieval Music – Wild Boar's Inn.mp3"
+dest_files=["res://.godot/imported/Main Menu - Medieval Music – Wild Boar's Inn.mp3-0bc3edd0ffacde76941f76458ad7f2ba.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

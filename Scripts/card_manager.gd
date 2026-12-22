@@ -21,7 +21,8 @@ var initial_positions: Dictionary = {}
 var hand_size: int
 const HAND_TWEEN_TIME: float = 0.1
 const MOVE_TWEEN_TIME: float = 0.3
-const MOVE_STAGGER: float = 0.05
+const MOVE_STAGGER: float = 0.05  # between cards going back into the deck
+const DEAL_STAGGER: float = 0.09  # seconds between cards being drawn or discarded
 const CARDBACK: Texture2D = preload("uid://c17uk8yrl7p5y")
 signal card_played(card: Card)
 
@@ -44,8 +45,11 @@ func _ready() -> void:
 		var c = spawn_card(&"estate")
 		move_card_to_deck(c)
 		cards_in_deck.append(c)
+	for c in cards_in_deck:
+		c.global_position = deck_center  # the starting deck is simply there, it doesn't fly in
 	cards_in_deck.shuffle()
 	GameManager.set_vp(count_victory_points())
+	await get_tree().create_timer(0.5).timeout  # let the game finish loading before dealing
 	draw_cards(5)
 
 func spawn_card(id: StringName, _position: Vector2 = Vector2.ZERO) -> Card:
@@ -68,7 +72,10 @@ func set_card_positions(new_cards: Array[Card] = []) -> void:
 		card.z_index = i
 		var new_index := new_cards.find(card)
 		if new_index >= 0:
-			move_card(card, target, MOVE_TWEEN_TIME)
+			# Dealt one by one: each card waits at the deck for its turn, then turns over and flies.
+			var progress: float = AudioManager.row_progress(new_index, new_cards.size())
+			card.card_image.texture = CARDBACK
+			move_card(card, target, MOVE_TWEEN_TIME, new_index * DEAL_STAGGER, AudioManager.play_card_flick.bind(progress))
 		else:
 			move_card(card, target, HAND_TWEEN_TIME)
 	update_playable_glow()
@@ -170,7 +177,8 @@ func nearest_hand_slot(x: float, count: int) -> int:
 	var first_x := hand_center.x - spacing / 2 * (count - 1)
 	return clampi(roundi((x - first_x) / spacing), 0, count - 1)
 
-func play_card(card: Card) -> void:
+## delay only holds back the picture; the card counts as played straight away.
+func play_card(card: Card, delay: float = 0.0) -> void:
 		cards_in_hand.erase(card)
 		var highest_zindex: int = -100
 		if cards_in_discard_pile.size() == 0:
@@ -181,8 +189,10 @@ func play_card(card: Card) -> void:
 					highest_zindex = c.z_index
 		card.z_index = highest_zindex + 1
 		set_card_positions()
-		move_card(card,play_stack_center, MOVE_TWEEN_TIME)
+		move_card(card,play_stack_center, MOVE_TWEEN_TIME, delay)
 		cards_in_play_stack.append(card)
+		if card.card_type == CardData.CardType.TREASURE:
+			AudioManager.play_coin()
 		card_played.emit(card)
 		update_highlights()
 		
@@ -194,19 +204,31 @@ func on_card_unhovered(card: Card):
 	cards_hovering.erase(card)
 	update_highlights()
 
-func move_card_to_discard(card: Card):
+func move_card_to_discard(card: Card, flick_progress: float = 0.5):
+	AudioManager.play_card_flick(flick_progress)
 	move_card(card,discard_center, MOVE_TWEEN_TIME)
 
 func move_card_to_deck(card: Card):
-	card.card_image.texture = CARDBACK
 	move_card(card,deck_center,MOVE_TWEEN_TIME)
+	card.card_image.texture = CARDBACK  # after move_card, which turns the card face up
 	
-func move_card(card, target, tween_time: float):
+## Flies a card to target, face up. With a delay it waits first; on_start runs as it leaves.
+func move_card(card, target, tween_time: float, delay: float = 0.0, on_start: Callable = Callable()):
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
+	if delay > 0.0:
+		card.move_tween.tween_interval(delay)
+		card.move_tween.tween_callback(_start_move.bind(card, on_start))
+	else:
+		_start_move(card, on_start)
 	var t = card.move_tween.tween_property(card, "global_position", target, tween_time)
 	t.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+
+func _start_move(card: Card, on_start: Callable) -> void:
+	card.card_image.texture = card.card_data.image
+	if on_start.is_valid():
+		on_start.call()
 
 	
 func draw_cards(amount: int) -> void:
@@ -218,7 +240,6 @@ func draw_cards(amount: int) -> void:
 	for i in to_draw:
 		var c: Card = cards_in_deck.pop_front()
 		cards_in_hand.append(c)
-		c.card_image.texture = c.card_data.image
 		drawn.append(c)
 	set_card_positions(drawn)
 
@@ -228,8 +249,10 @@ func reshuffle_discard_into_deck() -> void:
 	cards_in_discard_pile.clear()
 	cards_in_deck.append_array(to_move)
 
-	for c in to_move:
-		move_card_to_deck(c)
+	for i in to_move.size():
+		if i % 2 == 0:  # every other card: they go too fast for a sound each
+			AudioManager.play_card_flick(AudioManager.row_progress(i, to_move.size()))
+		move_card_to_deck(to_move[i])
 		await get_tree().create_timer(MOVE_STAGGER).timeout
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
@@ -244,9 +267,9 @@ func clean_up_cards() -> void:
 	cards_in_discard_pile.append_array(to_discard)
 
 	# Then animate, iterating over the local copy
-	for c in to_discard:
-		move_card_to_discard(c)
-		await get_tree().create_timer(MOVE_STAGGER).timeout
+	for i in to_discard.size():
+		move_card_to_discard(to_discard[i], 1.0 - AudioManager.row_progress(i, to_discard.size()))
+		await get_tree().create_timer(DEAL_STAGGER).timeout
 
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout  # let the last card land
 	await draw_cards(5)
@@ -256,7 +279,7 @@ func _on_card_bought(id) -> void:
 	var card = spawn_card(id)
 	if card == null:
 		return
-	move_card_to_discard(card)
+	move_card(card, discard_center, MOVE_TWEEN_TIME)  # no card flick: AudioManager plays the buy sound
 	cards_in_discard_pile.append(card)
 	GameManager.set_vp(count_victory_points())
 
@@ -288,6 +311,8 @@ func _on_btn_debug_pressed() -> void:
 
 func _on_btn_play_all_money_pressed() -> void:
 	if GameManager.current_phase == GameManager.Phase.BUY:
+		var played := 0
 		for card in cards_in_hand.duplicate():
 			if card.card_data.type == CardData.CardType.TREASURE:
-				play_card(card)
+				play_card(card, played * AudioManager.coin_gap)  # in step with the coin sounds
+				played += 1

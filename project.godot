@@ -20,6 +20,7 @@ CardDB="*uid://c4mqn6t8ln68r"
 GameManager="*uid://c6x3ionp3ay8b"
 ShopManager="*uid://hfqw71tbmp6r"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+AudioManager="*res://Scenes/audio_manager.tscn"
 
 [display]
 
@@ -33,6 +34,8 @@ enabled=PackedStringArray("res://addons/godot_ai/plugin.cfg")
 
 [gui]
 
+timers/tooltip_delay_sec=0.3
+timers/tooltip_delay_sec.editor_hint=0.3
 theme/custom="res://Assets/UI/game_theme.tres"
 theme/custom_font="uid://b0vluakm51bp8"
 

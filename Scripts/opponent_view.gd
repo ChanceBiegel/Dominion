@@ -11,7 +11,7 @@ class_name OpponentView extends Control
 
 const MOVE_TIME := 0.35
 const STEP_PAUSE := 0.45
-const STAGGER := 0.06
+const STAGGER := 0.09  # seconds between cards being drawn or discarded
 
 ## Distance between neighbouring cards, as long as they fit in the area.
 @export var hand_spacing: float = 34.0
@@ -40,19 +40,23 @@ func _ready() -> void:
 
 ## Call once after the AIPlayer has its starting hand.
 func setup(ai: AIPlayer) -> void:
-	sync(ai)
+	sync(ai, true)  # silent, so only your own first hand is heard
 
 
 ## Makes the picture match the AIPlayer's state: right number of card backs in hand,
 ## and up-to-date counters. Call it after anything that changes the hand (for example
 ## a Smithy drawing cards), instead of tracking every single card by hand.
-func sync(ai: AIPlayer) -> void:
+func sync(ai: AIPlayer, silent: bool = false) -> void:
+	var first_new := _hand.size()  # cards from here on are being drawn now
 	while _hand.size() < ai.hand.size():
 		_hand.append(_make_card(_center(_deck_area)))  # appears at the deck, then flies into place
 	while _hand.size() > ai.hand.size():
 		var extra: CardVisual = _hand.pop_back()
 		extra.queue_free()
-	_layout_hand()
+	if silent:
+		_layout_hand()
+	else:
+		_layout_hand(first_new)
 	_deck_label.text = "Deck %d" % ai.deck.size()
 	_discard_label.text = "Discard %d" % ai.discard.size()
 	_status_label.text = "Opponent   Coins %d   Actions %d   Buys %d" % [ai.money, ai.actions, ai.purchases]
@@ -83,6 +87,8 @@ func play_card(data: CardData, pause: float = STEP_PAUSE) -> void:
 	_played.append(visual)
 	_layout_hand()
 	_layout_played()
+	if data.type == CardData.CardType.TREASURE:
+		AudioManager.play_coin()
 	await visual.flip_to_face(data)
 	await get_tree().create_timer(pause).timeout
 
@@ -102,6 +108,7 @@ func buy_card(data: CardData) -> void:
 	await appear.finished
 	await get_tree().create_timer(0.9).timeout
 	_bought_label.visible = false
+	AudioManager.play_card_flick()
 	var small := _card_height() / float(toast.texture.get_height())
 	var leave := toast.create_tween().set_parallel(true)
 	leave.tween_property(toast, "position", _center(_discard_area), MOVE_TIME)
@@ -118,14 +125,15 @@ func cleanup_and_draw(ai: AIPlayer) -> void:
 	leaving.append_array(_hand)
 	_played.clear()
 	_hand.clear()
-	for visual in leaving:
-		_fly(visual, _center(_discard_area))
+	for i in leaving.size():
+		AudioManager.play_card_flick(1.0 - AudioManager.row_progress(i, leaving.size()))
+		_fly(leaving[i], _center(_discard_area))
 		await get_tree().create_timer(STAGGER).timeout
 	await get_tree().create_timer(MOVE_TIME).timeout
 	for visual in leaving:
 		visual.queue_free()
 	sync(ai)  # creates the new backs at the deck and flies them into the hand
-	await get_tree().create_timer(MOVE_TIME + 0.2).timeout
+	await get_tree().create_timer(_hand.size() * STAGGER + MOVE_TIME + 0.2).timeout
 
 
 # --- helpers -------------------------------------------------------------------------
@@ -147,9 +155,17 @@ func _row_slot(area: Control, max_spacing: float, index: int, count: int) -> Vec
 	return area.position + Vector2(card_width / 2.0 + index * spacing, area.size.y / 2.0)
 
 
-func _layout_hand() -> void:
+## Cards from number irst_new on are dealt one by one, each with its own sound.
+func _layout_hand(first_new: int = _hand.size()) -> void:
+	var new_count := _hand.size() - first_new
 	for i in _hand.size():
-		_fly(_hand[i], _row_slot(_hand_area, hand_spacing, i, _hand.size()))
+		var slot := _row_slot(_hand_area, hand_spacing, i, _hand.size())
+		var n := i - first_new
+		if n < 0:
+			_fly(_hand[i], slot)
+		else:
+			var progress: float = AudioManager.row_progress(n, new_count)
+			_fly(_hand[i], slot, MOVE_TIME, n * STAGGER, AudioManager.play_card_flick.bind(progress))
 
 
 func _layout_played() -> void:
@@ -157,13 +173,17 @@ func _layout_played() -> void:
 		_fly(_played[i], _row_slot(_play_area, play_spacing, i, _played.size()), 0.25)
 
 
-func _fly(node: Node2D, target: Vector2, time: float = MOVE_TIME) -> Tween:
+func _fly(node: Node2D, target: Vector2, time: float = MOVE_TIME, delay: float = 0.0, on_start: Callable = Callable()) -> Tween:
 	# Stop any move that is still running on this card, so two tweens never fight.
 	if node.has_meta(&"move_tween"):
 		var old: Tween = node.get_meta(&"move_tween")
 		if old != null and old.is_valid():
 			old.kill()
 	var tween := node.create_tween()
+	if delay > 0.0:
+		tween.tween_interval(delay)
+	if on_start.is_valid():
+		tween.tween_callback(on_start)
 	tween.tween_property(node, "position", target, time).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	node.set_meta(&"move_tween", tween)
 	return tween
