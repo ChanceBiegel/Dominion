@@ -1,8 +1,8 @@
 extends Node
 
-@onready var discard_area: ColorRect = $"../UI/DiscardAreaDisplay"
-@onready var play_stack_area: ColorRect = $"../UI/PlayStackArea"
-@onready var deck_area: ColorRect = $"../UI/DeckAreaDisplay"
+@onready var discard_area: ReferenceRect = $"../UI/DiscardAreaDisplay"
+@onready var play_stack_area: ReferenceRect = $"../UI/PlayStackArea"
+@onready var deck_area: ReferenceRect = $"../UI/DeckAreaDisplay"
 @onready var hand_area: Area2D = $"../UI/HandAreaDisplay/HandArea"
 const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
 const CARD_OFFSET: Vector2 = Vector2(400,0)

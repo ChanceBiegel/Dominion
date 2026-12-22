@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
+[ext_resource type="PackedScene" path="res://Scenes/valley_background.tscn" id="1_sxkr1"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
 [ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
@@ -24,7 +25,7 @@
 size = Vector2(692.5199, 1159.1201)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
-size = Vector2(800, 270)
+size = Vector2(800.5, 180.25)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jw32o"]
 size = Vector2(199, 271)
@@ -42,6 +43,8 @@ bg_color = Color(0.6, 0.072000004, 0.072000004, 1)
 bg_color = Color(0.34117648, 0.039215688, 0.039215688, 1)
 
 [node name="Main" type="Node2D" unique_id=1203181833]
+
+[node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_sxkr1")]
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285]
 script = ExtResource("2_pbw6q")
@@ -89,19 +92,19 @@ theme_override_font_sizes/font_size = 20
 text = "Drag Cards here to play"
 autowrap_mode = 2
 
-[node name="HandAreaDisplay" type="ColorRect" parent="UI" unique_id=986068076]
+[node name="HandAreaDisplay" type="ReferenceRect" parent="UI" unique_id=496332819]
 layout_mode = 0
 offset_left = 240.0
-offset_top = 450.0
+offset_top = 527.0
 offset_right = 1040.0
-offset_bottom = 720.0
+offset_bottom = 709.0
 mouse_filter = 2
-color = Color(0.33, 0.33, 0.33, 1)
 
 [node name="HandArea" type="Area2D" parent="UI/HandAreaDisplay" unique_id=755406765]
-position = Vector2(400, 135)
+position = Vector2(401, 93)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UI/HandAreaDisplay/HandArea" unique_id=1687497886]
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_v1gob")
 
 [node name="DataDisplay" type="ColorRect" parent="UI" unique_id=457581110]
@@ -138,12 +141,11 @@ text = "Purchases: 1"
 layout_mode = 2
 text = "Victory Points: 3"
 
-[node name="DeckAreaDisplay" type="ColorRect" parent="UI" unique_id=1072249227]
+[node name="DeckAreaDisplay" type="ReferenceRect" parent="UI" unique_id=2061785916]
 layout_mode = 0
 offset_top = 450.0
 offset_right = 200.0
 offset_bottom = 720.0
-color = Color(0.18, 0.72, 0.26999992, 1)
 
 [node name="DeckArea" type="Area2D" parent="UI/DeckAreaDisplay" unique_id=352771310]
 
@@ -159,13 +161,12 @@ offset_right = 107.0
 offset_bottom = 25.0
 text = "DECK"
 
-[node name="DiscardAreaDisplay" type="ColorRect" parent="UI" unique_id=1018606625]
+[node name="DiscardAreaDisplay" type="ReferenceRect" parent="UI" unique_id=262783871]
 layout_mode = 0
 offset_left = 1079.0
 offset_top = 449.0
 offset_right = 1279.0
 offset_bottom = 719.0
-color = Color(1, 0.06999999, 0.06999999, 1)
 
 [node name="DiscardArea" type="Area2D" parent="UI/DiscardAreaDisplay" unique_id=108218261]
 
@@ -181,7 +182,7 @@ offset_right = 107.0
 offset_bottom = 25.0
 text = "DISCARD PILE"
 
-[node name="PlayStackArea" type="ColorRect" parent="UI" unique_id=799414709]
+[node name="PlayStackArea" type="ReferenceRect" parent="UI" unique_id=1035347282]
 layout_mode = 0
 offset_left = 244.0
 offset_top = 134.0
