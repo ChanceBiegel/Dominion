@@ -21,8 +21,8 @@ var initial_positions: Dictionary = {}
 var hand_size: int
 const HAND_TWEEN_TIME: float = 0.1
 const MOVE_TWEEN_TIME: float = 0.3
-const MOVE_STAGGER: float = 0.05  # between cards going back into the deck
-const DEAL_STAGGER: float = 0.09  # seconds between cards being drawn or discarded
+@export var move_stagger: float = 0.05  # seconds between cards going back into the deck
+@export var deal_stagger: float = 0.1  # seconds between cards being drawn or discarded
 const PLAY_SPACING: float = 120.0  # distance between played cards, as long as they fit on the board
 const PLAY_MARGIN: float = 26.0  # space kept free at both ends of the board for its frame
 const PLAY_Z_INDEX: int = 20  # played cards fly over the cards in your hand
@@ -79,7 +79,7 @@ func set_card_positions(new_cards: Array[Card] = []) -> void:
 			# Dealt one by one: each card waits at the deck for its turn, then turns over and flies.
 			var progress: float = AudioManager.row_progress(new_index, new_cards.size())
 			card.card_image.texture = CARDBACK
-			move_card(card, target, MOVE_TWEEN_TIME, new_index * DEAL_STAGGER, AudioManager.play_card_flick.bind(progress))
+			move_card(card, target, MOVE_TWEEN_TIME, new_index * deal_stagger, AudioManager.play_card_flick.bind(progress))
 		else:
 			move_card(card, target, HAND_TWEEN_TIME)
 	update_playable_glow()
@@ -290,7 +290,7 @@ func reshuffle_discard_into_deck() -> void:
 		if i % 2 == 0:  # every other card: they go too fast for a sound each
 			AudioManager.play_card_flick(AudioManager.row_progress(i, to_move.size()))
 		move_card_to_deck(to_move[i])
-		await get_tree().create_timer(MOVE_STAGGER).timeout
+		await get_tree().create_timer(move_stagger).timeout
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
 func clean_up_cards() -> void:
@@ -307,7 +307,7 @@ func clean_up_cards() -> void:
 	# Then animate, iterating over the local copy
 	for i in to_discard.size():
 		move_card_to_discard(to_discard[i], 1.0 - AudioManager.row_progress(i, to_discard.size()))
-		await get_tree().create_timer(DEAL_STAGGER).timeout
+		await get_tree().create_timer(deal_stagger).timeout
 
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout  # let the last card land
 	await draw_cards(5)

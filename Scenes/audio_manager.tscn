@@ -9,6 +9,7 @@
 
 [node name="AudioManager" type="Node" unique_id=1257298314]
 script = ExtResource("1_script")
+coin_gap = 0.15
 
 [node name="CardFlick" type="AudioStreamPlayer" parent="." unique_id=1799273660]
 stream = ExtResource("2_qixve")
@@ -27,6 +28,7 @@ max_polyphony = 4
 
 [node name="Music_game" type="AudioStreamPlayer" parent="." unique_id=410101476]
 stream = ExtResource("5_0hehx")
+parameters/looping = true
 
 [node name="Music_menu" type="AudioStreamPlayer" parent="." unique_id=1054767396]
 stream = ExtResource("6_mjqhu")

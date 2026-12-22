@@ -1,33 +1,33 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
-[ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_sxkr1"]
-[ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_pbw6q"]
-[ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_jw32o"]
-[ext_resource type="Texture2D" uid="uid://cvdvqfabgw3ku" path="res://Assets/UI/dominion-tokens/action/action-token-128.png" id="4_3tgeq"]
-[ext_resource type="Texture2D" uid="uid://fum8sspyefeu" path="res://Assets/UI/dominion-boards/hand-area-walnut.png" id="4_aht7i"]
-[ext_resource type="Texture2D" path="res://Assets/UI/dominion-tokens/coin-token.tres" id="5_3tgeq"]
-[ext_resource type="Script" uid="uid://b8m0ddu3mf1be" path="res://Scripts/token_tooltip.gd" id="6_5jffn"]
-[ext_resource type="Texture2D" uid="uid://sjunfsu70v6b" path="res://Assets/UI/dominion-tokens/buys/buys-token-128.png" id="6_aht7i"]
-[ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="6_hwpts"]
-[ext_resource type="Texture2D" uid="uid://bhprp5yjoguox" path="res://Assets/UI/dominion-tokens/victory/victory-token-128.png" id="7_5jffn"]
-[ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="8_50glp"]
-[ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="8_sxkr1"]
-[ext_resource type="Texture2D" uid="uid://d4afl5ax37g30" path="res://Assets/UI/dominion-boards/play-area-oak.png" id="9_5jffn"]
-[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="12_grg3l"]
-[ext_resource type="Texture2D" uid="uid://ce3nrvyvvr1fl" path="res://Assets/Base Game/Artisan.jpg" id="13_1p5hy"]
-[ext_resource type="StyleBox" uid="uid://p36bfad8vuj7" path="res://Assets/UI/next_phase_glow.tres" id="13_kpo4j"]
-[ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="14_hwpts"]
-[ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="15_jyqft"]
-[ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="16_3tgeq"]
-[ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scripts/game_over_layer.gd" id="16_erwvk"]
-[ext_resource type="Script" uid="uid://c2wj4d5pa5dg6" path="res://Scripts/opponent_view.gd" id="17_0sclb"]
-[ext_resource type="Script" uid="uid://dlgmu38mi8fog" path="res://Scripts/opponent_controller.gd" id="17_2w5on"]
-[ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="17_c4ay3"]
-[ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="18_aht7i"]
-[ext_resource type="Texture2D" uid="uid://c17uk8yrl7p5y" path="res://Assets/Basic Cards/dominion_cardback.png" id="18_sxkr1"]
-[ext_resource type="Texture2D" uid="uid://gwj2kndnpbh4" path="res://Assets/Base Game/Festival.jpg" id="19_5jffn"]
-[ext_resource type="Texture2D" uid="uid://bh2d0omrk2hsr" path="res://Assets/Base Game/Gardens.jpg" id="20_kpo4j"]
-[ext_resource type="Texture2D" uid="uid://bo2jq6gwv8g8d" path="res://Assets/Base Game/Harbinger.jpg" id="21_4n42c"]
+[ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_356ba"]
+[ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_i4lct"]
+[ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_iyesh"]
+[ext_resource type="Texture2D" uid="uid://fum8sspyefeu" path="res://Assets/UI/dominion-boards/hand-area-walnut.png" id="4_i1pr2"]
+[ext_resource type="Texture2D" uid="uid://cvdvqfabgw3ku" path="res://Assets/UI/dominion-tokens/action/action-token-128.png" id="5_4f4ik"]
+[ext_resource type="Script" uid="uid://b8m0ddu3mf1be" path="res://Scripts/token_tooltip.gd" id="6_khs3t"]
+[ext_resource type="Texture2D" path="res://Assets/UI/dominion-tokens/coin-token.tres" id="7_0iyqm"]
+[ext_resource type="Texture2D" uid="uid://sjunfsu70v6b" path="res://Assets/UI/dominion-tokens/buys/buys-token-128.png" id="8_jn8rg"]
+[ext_resource type="Texture2D" uid="uid://bhprp5yjoguox" path="res://Assets/UI/dominion-tokens/victory/victory-token-128.png" id="9_umnjm"]
+[ext_resource type="Texture2D" uid="uid://d4afl5ax37g30" path="res://Assets/UI/dominion-boards/play-area-oak.png" id="10_4eqlp"]
+[ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="11_18uti"]
+[ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="12_khy6b"]
+[ext_resource type="StyleBox" uid="uid://p36bfad8vuj7" path="res://Assets/UI/next_phase_glow.tres" id="13_pti6k"]
+[ext_resource type="Script" uid="uid://b4d5xbcjs4k2" path="res://Scripts/shop_layer.gd" id="14_lmarx"]
+[ext_resource type="Texture2D" uid="uid://ce3nrvyvvr1fl" path="res://Assets/Base Game/Artisan.jpg" id="15_7av8l"]
+[ext_resource type="Texture2D" uid="uid://bqyf6smj6v52e" path="res://Assets/Base Game/Bandit.jpg" id="16_dctr5"]
+[ext_resource type="Texture2D" uid="uid://jbehospntpky" path="res://Assets/Base Game/Bureaucrat.jpg" id="17_mi7vx"]
+[ext_resource type="Texture2D" uid="uid://dkt132rj2k1nw" path="res://Assets/Base Game/Cellar.jpg" id="18_t2joc"]
+[ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="19_audqb"]
+[ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="20_7w24h"]
+[ext_resource type="Texture2D" uid="uid://gwj2kndnpbh4" path="res://Assets/Base Game/Festival.jpg" id="21_6okg5"]
+[ext_resource type="Texture2D" uid="uid://bh2d0omrk2hsr" path="res://Assets/Base Game/Gardens.jpg" id="22_e2w45"]
+[ext_resource type="Texture2D" uid="uid://bo2jq6gwv8g8d" path="res://Assets/Base Game/Harbinger.jpg" id="23_oo65k"]
+[ext_resource type="Texture2D" uid="uid://bcljdmy5twvhd" path="res://Assets/Base Game/Laboratory.jpg" id="24_smnwb"]
+[ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scripts/game_over_layer.gd" id="25_lkuj1"]
+[ext_resource type="Script" uid="uid://c2wj4d5pa5dg6" path="res://Scripts/opponent_view.gd" id="26_lklsk"]
+[ext_resource type="Texture2D" uid="uid://c17uk8yrl7p5y" path="res://Assets/Basic Cards/dominion_cardback.png" id="27_34hf4"]
+[ext_resource type="Script" uid="uid://dlgmu38mi8fog" path="res://Scripts/opponent_controller.gd" id="28_jamva"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
 size = Vector2(800.5, 180.25)
@@ -38,12 +38,12 @@ size = Vector2(199, 271)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_50glp"]
 size = Vector2(200, 269)
 
-[node name="Main" type="Node2D" unique_id=1203181833]
+[node name="Game" type="Node2D" unique_id=1203181833]
 
-[node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_sxkr1")]
+[node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_356ba")]
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money", "next_phase_glow", "card_manager")]
-script = ExtResource("2_pbw6q")
+script = ExtResource("2_i4lct")
 money_label = NodePath("../UI/DataDisplay/VBoxContainer/MoneyToken/MoneyLabel")
 actions_label = NodePath("../UI/DataDisplay/VBoxContainer/ActionsToken/ActionsLabel")
 vp_label = NodePath("../UI/DataDisplay/VBoxContainer/VPToken/VPLabel")
@@ -60,7 +60,7 @@ next_phase_glow = NodePath("../UI/BtnNextPhase/NextPhaseGlow")
 card_manager = NodePath("../CardManager")
 
 [node name="CardManager" type="Node" parent="." unique_id=1944656218 node_paths=PackedStringArray("discard_area", "play_stack_area", "deck_area", "hand_area")]
-script = ExtResource("3_jw32o")
+script = ExtResource("3_iyesh")
 discard_area = NodePath("../UI/DiscardAreaDisplay")
 play_stack_area = NodePath("../UI/PlayStackArea")
 deck_area = NodePath("../UI/DeckAreaDisplay")
@@ -98,7 +98,7 @@ offset_top = -9.0
 offset_right = 1414.0
 offset_bottom = 435.0
 scale = Vector2(0.5574, 0.45)
-texture = ExtResource("4_aht7i")
+texture = ExtResource("4_i1pr2")
 patch_margin_left = 104
 patch_margin_top = 104
 patch_margin_right = 104
@@ -124,10 +124,10 @@ layout_mode = 2
 size_flags_horizontal = 0
 tooltip_text = "Actions
 Action cards you can still play this turn."
-texture = ExtResource("4_3tgeq")
+texture = ExtResource("5_4f4ik")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("6_5jffn")
+script = ExtResource("6_khs3t")
 
 [node name="ActionsLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/ActionsToken" unique_id=1031848690]
 layout_mode = 1
@@ -156,10 +156,10 @@ size_flags_horizontal = 0
 tooltip_text = "Money
 Coins you can spend in the shop this turn.
 Play treasures to get more."
-texture = ExtResource("5_3tgeq")
+texture = ExtResource("7_0iyqm")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("6_5jffn")
+script = ExtResource("6_khs3t")
 
 [node name="MoneyLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/MoneyToken" unique_id=1648231733]
 layout_mode = 1
@@ -187,10 +187,10 @@ layout_mode = 2
 size_flags_horizontal = 0
 tooltip_text = "Buys
 Cards you can still buy this turn."
-texture = ExtResource("6_aht7i")
+texture = ExtResource("8_jn8rg")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("6_5jffn")
+script = ExtResource("6_khs3t")
 
 [node name="BuysLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/BuysToken" unique_id=1835812456]
 layout_mode = 1
@@ -219,10 +219,10 @@ size_flags_horizontal = 0
 tooltip_text = "Victory points
 The points on all your cards together.
 The most points at the end wins."
-texture = ExtResource("7_5jffn")
+texture = ExtResource("9_umnjm")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("6_5jffn")
+script = ExtResource("6_khs3t")
 
 [node name="VPLabel" type="Label" parent="UI/DataDisplay/VBoxContainer/VPToken" unique_id=1815692390]
 layout_mode = 1
@@ -300,7 +300,7 @@ layout_mode = 0
 offset_right = 1731.0
 offset_bottom = 498.0
 scale = Vector2(0.45, 0.45)
-texture = ExtResource("9_5jffn")
+texture = ExtResource("10_4eqlp")
 patch_margin_left = 104
 patch_margin_top = 104
 patch_margin_right = 104
@@ -316,7 +316,7 @@ text = "Rulebook"
 
 [node name="RulesLayer" type="CanvasLayer" parent="UI" unique_id=838986262]
 visible = false
-script = ExtResource("8_sxkr1")
+script = ExtResource("11_18uti")
 
 [node name="Background" type="ColorRect" parent="UI/RulesLayer" unique_id=1388438233]
 offset_right = 1280.0
@@ -326,7 +326,7 @@ color = Color(0.28627452, 0.28627452, 0.28627452, 0.8627451)
 [node name="Page" type="Sprite2D" parent="UI/RulesLayer/Background" unique_id=973713019]
 position = Vector2(640, 360)
 scale = Vector2(0.3, 0.3)
-texture = ExtResource("8_50glp")
+texture = ExtResource("12_khy6b")
 
 [node name="BtnNextPage" type="Button" parent="UI/RulesLayer/Background" unique_id=331093483]
 layout_mode = 0
@@ -369,7 +369,7 @@ layout_mode = 0
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
-theme_override_styles/panel = ExtResource("13_kpo4j")
+theme_override_styles/panel = ExtResource("13_pti6k")
 
 [node name="BtnDebug" type="Button" parent="UI" unique_id=233942889]
 visible = false
@@ -400,7 +400,7 @@ text = "Play all money"
 
 [node name="ShopLayer" type="CanvasLayer" parent="UI" unique_id=801625126 node_paths=PackedStringArray("slot_buttons", "basic_card_buttons")]
 visible = false
-script = ExtResource("6_hwpts")
+script = ExtResource("14_lmarx")
 slot_buttons = [NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard1"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard2"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard3"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard4"), NodePath("Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard5"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard6"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard7"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard8"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard9"), NodePath("Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard10")]
 basic_card_buttons = [NodePath("Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard1"), NodePath("Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard2"), NodePath("Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard3"), NodePath("Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard4"), NodePath("Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard5"), NodePath("Background/VBoxContainer/MarginContainer/HBoxBasicCards/BtnBaseCard6")]
 
@@ -514,7 +514,7 @@ alignment = 1
 
 [node name="BtnKingdomCard1" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1359104812]
 layout_mode = 2
-texture_normal = ExtResource("13_1p5hy")
+texture_normal = ExtResource("15_7av8l")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard1" unique_id=1200317224]
 layout_mode = 0
@@ -528,7 +528,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard2" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1884700496]
 layout_mode = 2
-texture_normal = ExtResource("14_hwpts")
+texture_normal = ExtResource("16_dctr5")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard2" unique_id=604841216]
 layout_mode = 0
@@ -542,7 +542,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard3" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1255230862]
 layout_mode = 2
-texture_normal = ExtResource("15_jyqft")
+texture_normal = ExtResource("17_mi7vx")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard3" unique_id=1497481600]
 layout_mode = 0
@@ -556,7 +556,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard4" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=921071082]
 layout_mode = 2
-texture_normal = ExtResource("16_3tgeq")
+texture_normal = ExtResource("18_t2joc")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard4" unique_id=1108988296]
 layout_mode = 0
@@ -570,7 +570,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard5" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1502635839]
 layout_mode = 2
-texture_normal = ExtResource("17_c4ay3")
+texture_normal = ExtResource("19_audqb")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1/BtnKingdomCard5" unique_id=1174165454]
 layout_mode = 0
@@ -594,7 +594,7 @@ alignment = 1
 
 [node name="BtnKingdomCard6" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=656003422]
 layout_mode = 2
-texture_normal = ExtResource("18_aht7i")
+texture_normal = ExtResource("20_7w24h")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard6" unique_id=1584737934]
 layout_mode = 0
@@ -608,7 +608,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard7" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1470768657]
 layout_mode = 2
-texture_normal = ExtResource("19_5jffn")
+texture_normal = ExtResource("21_6okg5")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard7" unique_id=1719141691]
 layout_mode = 0
@@ -622,7 +622,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard8" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1246532228]
 layout_mode = 2
-texture_normal = ExtResource("20_kpo4j")
+texture_normal = ExtResource("22_e2w45")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard8" unique_id=1639746727]
 layout_mode = 0
@@ -636,7 +636,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard9" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=6974670]
 layout_mode = 2
-texture_normal = ExtResource("21_4n42c")
+texture_normal = ExtResource("23_oo65k")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard9" unique_id=2037872160]
 layout_mode = 0
@@ -650,7 +650,7 @@ horizontal_alignment = 1
 
 [node name="BtnKingdomCard10" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=1704728826]
 layout_mode = 2
-texture_normal = ExtResource("12_grg3l")
+texture_normal = ExtResource("24_smnwb")
 
 [node name="LblCardQty" type="Label" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2/BtnKingdomCard10" unique_id=886333215]
 layout_mode = 0
@@ -677,10 +677,10 @@ layout_mode = 2
 tooltip_text = "Money
 Coins you can spend in the shop this turn.
 Play treasures to get more."
-texture = ExtResource("5_3tgeq")
+texture = ExtResource("7_0iyqm")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("6_5jffn")
+script = ExtResource("6_khs3t")
 
 [node name="MoneyLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/MoneyToken" unique_id=1261941128]
 layout_mode = 0
@@ -700,10 +700,10 @@ custom_minimum_size = Vector2(100, 0)
 layout_mode = 2
 tooltip_text = "Buys
 Cards you can still buy this turn."
-texture = ExtResource("6_aht7i")
+texture = ExtResource("8_jn8rg")
 expand_mode = 1
 stretch_mode = 5
-script = ExtResource("6_5jffn")
+script = ExtResource("6_khs3t")
 
 [node name="BuysLabel" type="Label" parent="UI/ShopLayer/Background/ShopDataDisplay/BuysToken" unique_id=1950681753]
 layout_mode = 0
@@ -728,7 +728,7 @@ text = "X"
 
 [node name="GameOverLayer" type="CanvasLayer" parent="UI" unique_id=1466777020]
 visible = false
-script = ExtResource("16_erwvk")
+script = ExtResource("25_lkuj1")
 
 [node name="ColorRect" type="ColorRect" parent="UI/GameOverLayer" unique_id=1795289047]
 offset_right = 1301.0
@@ -759,7 +759,7 @@ offset_left = 410.0
 offset_right = 1060.0
 offset_bottom = 130.0
 mouse_filter = 2
-script = ExtResource("17_0sclb")
+script = ExtResource("26_lklsk")
 
 [node name="DeckArea" type="TextureRect" parent="UI/OpponentArea" unique_id=959635982]
 layout_mode = 0
@@ -768,7 +768,7 @@ offset_top = 8.0
 offset_right = 71.0
 offset_bottom = 108.0
 mouse_filter = 2
-texture = ExtResource("18_sxkr1")
+texture = ExtResource("27_34hf4")
 expand_mode = 1
 stretch_mode = 5
 
@@ -787,7 +787,7 @@ offset_top = 8.0
 offset_right = 149.0
 offset_bottom = 108.0
 mouse_filter = 2
-texture = ExtResource("18_sxkr1")
+texture = ExtResource("27_34hf4")
 expand_mode = 1
 stretch_mode = 5
 
@@ -855,7 +855,7 @@ text = "Opponent's turn"
 horizontal_alignment = 1
 
 [node name="OpponentController" type="Node" parent="." unique_id=1785088003 node_paths=PackedStringArray("view")]
-script = ExtResource("17_2w5on")
+script = ExtResource("28_jamva")
 view = NodePath("../UI/OpponentArea")
 
 [connection signal="pressed" from="UI/BtnOpenRules" to="UIManager" method="_on_btn_open_rules_pressed"]
