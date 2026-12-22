@@ -1,9 +1,11 @@
 extends Node
 
-enum Phase {ACTION, BUY, CLEANUP}
+enum Phase {ACTION, BUY, CLEANUP, OPPONENT}
 
 var money: int = 0
 var vp: int = 3
+var opponent_vp: int = 3
+var has_opponent: bool = false  # set by OpponentController; without one, turns skip the opponent
 var actions: int = 1
 var purchases: int = 1
 var game_end_triggered: bool = false
@@ -16,6 +18,8 @@ signal phase_entered(phase: Phase)
 signal draw_requested(amount: int)
 signal cleanup_started
 signal game_over
+signal opponent_turn_started
+signal opponent_turn_finished
 
 
 func _ready() -> void:
@@ -24,6 +28,7 @@ func _ready() -> void:
 func reset() -> void:
 	money = 0
 	vp = 3
+	opponent_vp = 3
 	actions = 1
 	purchases = 1
 	game_end_triggered = false
@@ -44,6 +49,9 @@ func decrease_money(amount: int) -> void:
 func set_vp(amount: int) -> void:
 	vp = amount
 	vp_changed.emit(vp)
+
+func set_opponent_vp(amount: int) -> void:
+	opponent_vp = amount
 	
 func add_actions(amount: int) -> void:
 	actions += amount
@@ -80,7 +88,17 @@ func next_phase() -> void:
 			if game_end_triggered:
 				game_over.emit()
 				return
+			if has_opponent:
+				current_phase = Phase.OPPONENT
+				phase_entered.emit(current_phase)
+				opponent_turn_started.emit()
+				await opponent_turn_finished
+				if game_end_triggered:  # the opponent's last buy may have ended the game
+					game_over.emit()
+					return
 			current_phase = Phase.ACTION
+		Phase.OPPONENT:
+			return  # the button is disabled anyway; nothing to advance while the opponent plays
 	phase_entered.emit(current_phase)
 
 func trigger_game_end() -> void:

@@ -89,11 +89,11 @@ func get_top_card() -> Card:
 func update_highlights() -> void:
 	var top_card = get_top_card()
 	for c in cards_hovering:
-		if c == top_card:
+		if c == top_card and can_drag(c):
 			c.set_highlight()
 		else:
 			c.stop_highlight()
-
+			
 func _on_card_entered_hand(card: Card) -> void:
 	if card in cards_in_hand or card in cards_in_deck or card in cards_in_discard_pile:
 		return
@@ -110,6 +110,11 @@ func on_card_released(card: Card) -> void:
 		play_card(card)
 	else:
 		return_to_hand(card)
+
+## Only cards sitting in your hand can be picked up. Cards already played, or lying in
+## the deck or discard pile, stay where they are.
+func can_drag(card: Card) -> bool:
+	return card in cards_in_hand
 
 func can_play(card: Card) -> bool:
 	if GameManager.current_phase == GameManager.Phase.ACTION:
@@ -137,6 +142,7 @@ func play_card(card: Card) -> void:
 		move_card(card,play_stack_center, MOVE_TWEEN_TIME)
 		cards_in_play_stack.append(card)
 		card_played.emit(card)
+		update_highlights()
 		
 func on_card_hovered(card: Card):
 	cards_hovering.append(card)

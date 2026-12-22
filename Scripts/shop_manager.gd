@@ -4,7 +4,8 @@ var basic_cards: Dictionary[StringName, int] = {}
 var cards_in_shop: Dictionary[StringName, int] = {}
 var starting_stock_slots: Dictionary[StringName, int] = {}
 var starting_stock_basic: Dictionary[StringName, int] = {}
-signal card_bought(card_id: StringName)
+signal card_bought(card_id: StringName)      # only when the HUMAN buys: CardManager spawns the card
+signal supply_changed(card_id: StringName)   # whenever any pile shrinks (shop labels listen to this)
 
 func _ready() -> void:
 	reset()
@@ -24,19 +25,35 @@ func try_buy(card_id: StringName) -> void:
 	var card := CardDB.get_card(card_id)
 	if card == null:
 		return
-	var supply := cards_in_shop if cards_in_shop.has(card_id) else basic_cards
-	if not supply.has(card_id) or supply[card_id] <= 0:
+	if not has_stock(card_id):
 		print("No more stock of " + str(card_id))
 		return
 	if card.cost > GameManager.money:
 		print("Not enough money")
 		return
-	supply[card_id] -= 1
+	take_from_supply(card_id)
 	GameManager.decrease_money(card.cost)
 	GameManager.decrease_purchases(1)
 	card_bought.emit(card_id)
+
+func has_stock(card_id: StringName) -> bool:
+	if cards_in_shop.has(card_id):
+		return cards_in_shop[card_id] > 0
+	if basic_cards.has(card_id):
+		return basic_cards[card_id] > 0
+	return false
+
+## Removes one card from its pile. Used by the human (via try_buy) and by the opponent.
+## It does not charge anyone: each buyer pays from their own coins.
+func take_from_supply(card_id: StringName) -> bool:
+	if not has_stock(card_id):
+		return false
+	var supply := cards_in_shop if cards_in_shop.has(card_id) else basic_cards
+	supply[card_id] -= 1
+	supply_changed.emit(card_id)
 	if check_game_end():
 		GameManager.trigger_game_end()
+	return true
 
 func add_card_to_slot(id: StringName, stock: int):
 	cards_in_shop[id] = stock

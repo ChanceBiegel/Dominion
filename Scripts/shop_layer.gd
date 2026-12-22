@@ -9,7 +9,7 @@ var _basic_ids: Array[StringName] = []
 
 func _ready() -> void:
 	# Connect once; the handler looks up the id at press time.
-	ShopManager.card_bought.connect(_on_card_bought)
+	ShopManager.supply_changed.connect(_on_card_bought)
 	for i in slot_buttons.size():
 		slot_buttons[i].pressed.connect(_on_slot_pressed.bind(i))
 	for i in basic_card_buttons.size():

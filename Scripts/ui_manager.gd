@@ -10,6 +10,7 @@ extends Node
 @onready var lbl_current_phase: Label = $"../UI/ColorRect/LblCurrentPhase"
 @onready var btn_buy_card: Button = $"../UI/BtnBuyCard"
 @onready var btn_next_phase: Button = $"../UI/ColorRect/BtnNextPhase"
+@onready var btn_play_all_money: Button = $"../UI/BtnPlayAllMoney"
 
 
 func _ready() -> void:
@@ -25,6 +26,7 @@ func _ready() -> void:
 	GameManager.purchases_changed.connect(_on_purchases_changed)
 	GameManager.phase_entered.connect(_on_phase_entered)
 	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[GameManager.current_phase].capitalize()
+	btn_play_all_money.visible = false
 	
 func _on_vp_changed(amount: int) -> void:
 	vp_label.text = "Victory Point: " + str(amount)
@@ -43,16 +45,18 @@ func _on_btn_open_rules_pressed() -> void:
 	
 func _on_phase_entered(phase) -> void:
 	lbl_current_phase.text = "Current Phase: " + GameManager.Phase.keys()[phase].capitalize()
+	btn_buy_card.visible = phase == GameManager.Phase.BUY
+	btn_play_all_money.visible = phase == GameManager.Phase.BUY
 	if phase == GameManager.Phase.BUY:
-		btn_buy_card.visible = true
-	else:
-		btn_buy_card.visible = false
-		btn_next_phase.disabled = false
-	
-	if phase == GameManager.Phase.CLEANUP:
-		btn_next_phase.disabled = true
-	else:
-		btn_next_phase.disabled = false
+		btn_next_phase.text = "End Turn"
+	elif phase == GameManager.Phase.ACTION:
+		btn_next_phase.text = "Go to Buy"
+	elif phase == GameManager.Phase.OPPONENT:
+		btn_next_phase.text = "Opponent's Turn"
+	# No clicking through cleanup or while the opponent plays.
+	btn_next_phase.disabled = phase == GameManager.Phase.CLEANUP or phase == GameManager.Phase.OPPONENT
+	if phase == GameManager.Phase.OPPONENT:
+		shop_layer.visible = false
 
 func _on_btn_buy_card_pressed() -> void:
 	shop_layer.refresh()
