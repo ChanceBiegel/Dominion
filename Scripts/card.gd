@@ -11,12 +11,13 @@ var initial_scale: Vector2
 var clickable: bool = false
 var is_dragging: bool = false
 var in_hand_area: bool = false
+var hand_slot: int = 0  # slot this card was picked up from, so it can go back there
 var can_highlight: bool = true
 var in_play_area: bool = false
 var mouse_pos: Vector2
 var mouse_offset: Vector2
-@export var card_data: CardData
-const SCALING_FACTOR: float = 1.5
+var card_data: CardData
+const SCALING_FACTOR: float = 1.3
 var card_id: StringName
 var card_cost: int
 var card_type
@@ -55,6 +56,7 @@ func _input(event: InputEvent) -> void:
 			stop_highlight()
 			z_index += 100
 			is_dragging = true
+			hand_slot = card_manager.cards_in_hand.find(self)
 			mouse_pos = get_global_mouse_position()
 			mouse_offset = mouse_pos - global_position
 			global_scale = initial_scale * SCALING_FACTOR
@@ -71,6 +73,7 @@ func _input(event: InputEvent) -> void:
 func _process(_delta: float) -> void:
 	if is_dragging:
 		global_position = get_global_mouse_position() - mouse_offset
+		card_manager.make_room_for(self)
 		
 func _on_mouse_entered() -> void:
 	clickable = true

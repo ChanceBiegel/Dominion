@@ -315,10 +315,11 @@ offset_bottom = 720.0
 color = Color(0.28627452, 0.28627452, 0.28627452, 0.8627451)
 
 [node name="VBoxContainer" type="VBoxContainer" parent="UI/ShopLayer/Background" unique_id=1089349813]
+z_index = 1
 layout_mode = 0
-offset_left = 335.0
+offset_left = 317.0
 offset_top = 57.0
-offset_right = 1603.0
+offset_right = 1657.0
 offset_bottom = 1249.0
 scale = Vector2(0.5, 0.5)
 
@@ -329,6 +330,7 @@ theme_override_constants/margin_bottom = 100
 [node name="HBoxBasicCards" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer" unique_id=968607212]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 28
 alignment = 1
 
 [node name="BtnBaseCard1" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer/HBoxBasicCards" unique_id=473902710]
@@ -412,6 +414,7 @@ theme_override_constants/margin_bottom = 50
 [node name="HboxShopRow1" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2" unique_id=1219760238]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 28
 alignment = 1
 
 [node name="BtnKingdomCard1" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer2/HboxShopRow1" unique_id=1359104812]
@@ -491,6 +494,7 @@ theme_override_constants/margin_bottom = 50
 [node name="HBoxShopRow2" type="HBoxContainer" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3" unique_id=1393086156]
 layout_mode = 2
 size_flags_vertical = 3
+theme_override_constants/separation = 28
 alignment = 1
 
 [node name="BtnKingdomCard6" type="TextureButton" parent="UI/ShopLayer/Background/VBoxContainer/MarginContainer3/HBoxShopRow2" unique_id=656003422]
@@ -596,9 +600,9 @@ theme_override_font_sizes/font_size = 20
 text = "Victory Points: 3"
 
 [node name="BtnCloseShop" type="Button" parent="UI/ShopLayer" unique_id=415833405]
-offset_left = 978.0
+offset_left = 1000.0
 offset_top = 18.0
-offset_right = 1020.0
+offset_right = 1042.0
 offset_bottom = 54.0
 theme_override_styles/pressed = SubResource("StyleBoxFlat_4kpch")
 theme_override_styles/hover = SubResource("StyleBoxFlat_vy5pj")

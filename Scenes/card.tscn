@@ -1,18 +1,10 @@
 [gd_scene format=3 uid="uid://cw73xjag3tb4u"]
 
 [ext_resource type="Script" uid="uid://bnur7n2fllrdy" path="res://Scripts/card.gd" id="1_wf8id"]
+[ext_resource type="StyleBox" path="res://Assets/UI/card_glow.tres" id="2_wf8id"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(140, 250)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_glow"]
-bg_color = Color(0.92008334, 0.87266934, 0.5025155, 1)
-corner_radius_top_left = 7
-corner_radius_top_right = 7
-corner_radius_bottom_right = 7
-corner_radius_bottom_left = 7
-shadow_color = Color(0.9091847, 0.86816084, 0.6410347, 1)
-shadow_size = 10
 
 [node name="Card" type="Area2D" unique_id=1576162366]
 script = ExtResource("1_wf8id")
@@ -32,7 +24,7 @@ offset_top = -116.0
 offset_right = 74.0
 offset_bottom = 116.0
 mouse_filter = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_glow")
+theme_override_styles/panel = ExtResource("2_wf8id")
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

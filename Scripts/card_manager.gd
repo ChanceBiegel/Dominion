@@ -101,10 +101,12 @@ func _on_card_entered_hand(card: Card) -> void:
 	if card in cards_in_hand or card in cards_in_deck or card in cards_in_discard_pile:
 		return
 	cards_in_hand.append(card)
+	if card.is_dragging:
+		set_card_positions.call_deferred() #open a gap again when dragged back in
 
 func _on_card_left_hand_area(card: Card) -> void:
-	if card not in cards_in_hand:
-		return
+	if card not in cards_in_hand or not card.is_dragging:
+		return  # already let go: a quick flick can report this late, while the card flies back
 	cards_in_hand.erase(card)
 	set_card_positions.call_deferred() #close the gap in hand when dragged out
 	
@@ -134,10 +136,34 @@ func update_playable_glow() -> void:
 		if card:
 			card.set_playable((card in cards_in_hand or card.is_dragging) and can_play(card))
 
+## Dropped on your hand: the card takes the slot it was let go over.
+## Dropped anywhere else: it goes back to the slot it came from.
 func return_to_hand(card: Card) -> void:
-	if card not in cards_in_hand:
-		cards_in_hand.append(card)
+	cards_in_hand.erase(card)
+	var slot := card.hand_slot
+	if card.in_hand_area:
+		slot = nearest_hand_slot(card.global_position.x, cards_in_hand.size() + 1)
+	cards_in_hand.insert(clampi(slot, 0, cards_in_hand.size()), card)
 	set_card_positions()
+
+## Called while a card is dragged over your hand: the other cards move aside straight away,
+## leaving a gap where the card would land. Only does something when that slot changes.
+func make_room_for(card: Card) -> void:
+	var current := cards_in_hand.find(card)
+	if current == -1:
+		return  # not over the hand; _on_card_entered_hand adds it once it is
+	var slot := nearest_hand_slot(card.global_position.x, cards_in_hand.size())
+	if slot == current:
+		return
+	cards_in_hand.remove_at(current)
+	cards_in_hand.insert(slot, card)
+	set_card_positions()
+
+## Which slot is closest to x in a hand of `count` cards (same spacing as set_card_positions).
+func nearest_hand_slot(x: float, count: int) -> int:
+	var spacing := CARD_OFFSET.x / count
+	var first_x := hand_center.x - spacing / 2 * (count - 1)
+	return clampi(roundi((x - first_x) / spacing), 0, count - 1)
 
 func play_card(card: Card) -> void:
 		cards_in_hand.erase(card)

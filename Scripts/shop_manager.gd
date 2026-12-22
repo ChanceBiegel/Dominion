@@ -16,25 +16,33 @@ func _ready() -> void:
 	starting_stock_basic = basic_cards.duplicate()
 
 func try_buy(card_id: StringName) -> void:
-	if GameManager.current_phase != GameManager.Phase.BUY:
-		print("Not in buy phase")
-		return
-	if GameManager.purchases < 1:
-		print("No more purchases")
-		return
-	var card := CardDB.get_card(card_id)
-	if card == null:
-		return
-	if not has_stock(card_id):
-		print("No more stock of " + str(card_id))
-		return
-	if card.cost > GameManager.money:
-		print("Not enough money")
+	var problem := why_not_buy(card_id)
+	if problem != "":
+		print(problem)
 		return
 	take_from_supply(card_id)
-	GameManager.decrease_money(card.cost)
+	GameManager.decrease_money(CardDB.get_card(card_id).cost)
 	GameManager.decrease_purchases(1)
 	card_bought.emit(card_id)
+
+## The one place with the buying rules: used by try_buy and by the glow in the shop.
+func can_buy(card_id: StringName) -> bool:
+	return why_not_buy(card_id) == ""
+
+## The reason you can't buy this card right now, or "" if you can.
+func why_not_buy(card_id: StringName) -> String:
+	if GameManager.current_phase != GameManager.Phase.BUY:
+		return "Not in buy phase"
+	if GameManager.purchases < 1:
+		return "No more purchases"
+	var card := CardDB.get_card(card_id)
+	if card == null:
+		return "Unknown card"
+	if not has_stock(card_id):
+		return "No more stock of " + str(card_id)
+	if card.cost > GameManager.money:
+		return "Not enough money"
+	return ""
 
 func has_stock(card_id: StringName) -> bool:
 	if cards_in_shop.has(card_id):
