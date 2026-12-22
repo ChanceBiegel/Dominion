@@ -1,6 +1,11 @@
 class_name Card extends Area2D
 
 @onready var card_manager: Node = $".."
+@export var hover_lift: float = 20.0  # how far the card rises when hovered, in pixels
+@export var hover_time: float = 0.15  # how long the rise takes, in seconds
+var lift_tween: Tween
+var lift_target: float = 0.0
+var glow_rest_y: float
 var move_tween: Tween
 var initial_scale: Vector2
 var clickable: bool = false
@@ -16,6 +21,7 @@ var card_id: StringName
 var card_cost: int
 var card_type
 @onready var card_image: Sprite2D = $CardImage
+@onready var playable_glow: Panel = $PlayableGlow
 @onready var hand_area: Area2D = $"../../UI/HandAreaDisplay/HandArea"
 @onready var play_area: Area2D = $"../../UI/CardPlayZone/PlayArea"
 signal card_released(card: Card)
@@ -31,6 +37,7 @@ func _ready() -> void:
 	play_area.area_entered.connect(_on_play_area_area_entered)
 	play_area.area_exited.connect(_on_play_area_area_exited)
 	initial_scale = global_scale
+	glow_rest_y = playable_glow.position.y
 	card_manager.register_card(self)
 	hand_area.area_entered.connect(_on_hand_area_entered)
 	hand_area.area_exited.connect(_on_hand_area_exited)
@@ -96,9 +103,27 @@ func _on_hand_area_entered(area: Area2D) -> void:
 func set_highlight() -> void:
 	if can_highlight:
 		get_child(0).modulate = Color(0.8,1,0.9)
+		_lift_to(hover_lift)
 
 func stop_highlight() -> void:
 	get_child(0).modulate = Color(1,1,1)
+	_lift_to(0.0)
+
+## Smoothly raises (or lowers) the picture and glow. The card itself, and the area that
+## detects the mouse, stay put, so the card can't slip out from under the pointer.
+func _lift_to(height: float) -> void:
+	if height == lift_target:
+		return
+	lift_target = height
+	if lift_tween:
+		lift_tween.kill()
+	lift_tween = create_tween().set_parallel().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	lift_tween.tween_property(card_image, "position:y", -height, hover_time)
+	lift_tween.tween_property(playable_glow, "position:y", glow_rest_y - height, hover_time)
+
+## Yellow border that shows this card can be played right now.
+func set_playable(playable: bool) -> void:
+	playable_glow.visible = playable
 
 func _on_play_area_area_entered(area: Area2D) -> void:
 	if area == self:

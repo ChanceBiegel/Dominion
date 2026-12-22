@@ -27,6 +27,8 @@ signal card_played(card: Card)
 func _ready() -> void:
 	GameManager.draw_requested.connect(draw_cards)
 	GameManager.cleanup_started.connect(clean_up_cards)
+	GameManager.phase_entered.connect(update_playable_glow.unbind(1))
+	GameManager.actions_changed.connect(update_playable_glow.unbind(1))
 	card_played.connect(GameManager._on_card_played)
 	ShopManager.card_bought.connect(_on_card_bought)
 	hand_center = hand_area.global_position
@@ -67,6 +69,7 @@ func set_card_positions(new_cards: Array[Card] = []) -> void:
 			move_card(card, target, MOVE_TWEEN_TIME)
 		else:
 			move_card(card, target, HAND_TWEEN_TIME)
+	update_playable_glow()
 
 func register_card(card: Card) -> void:
 	card.card_entered_hand.connect(_on_card_entered_hand)
@@ -122,6 +125,14 @@ func can_play(card: Card) -> bool:
 	if GameManager.current_phase == GameManager.Phase.BUY:
 		return card.card_type == CardData.CardType.TREASURE
 	return false  # cleanup phase: nothing can be played
+
+## Puts the yellow border on every card you could play right now, and takes it off the rest.
+## A card being dragged has already left cards_in_hand, but should keep its border.
+func update_playable_glow() -> void:
+	for child in get_children():
+		var card := child as Card
+		if card:
+			card.set_playable((card in cards_in_hand or card.is_dragging) and can_play(card))
 
 func return_to_hand(card: Card) -> void:
 	if card not in cards_in_hand:
