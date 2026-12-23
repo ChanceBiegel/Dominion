@@ -383,14 +383,17 @@ func trash_from_hand(cards: Array[CardData]) -> void:
 	GameManager.set_vp(count_victory_points())
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
-## The card fades away and is gone for good.
+## The card turns red, fades away and is gone for good.
 func _trash(card: Card) -> void:
 	AudioManager.play_card_flick(0.0)
 	card.z_index = 60
 	if card.move_tween:
 		card.move_tween.kill()
-	card.move_tween = card.create_tween().set_parallel()
+	card.move_tween = card.create_tween()
+	card.move_tween.tween_property(card, "modulate", Color(1.0, 0.4, 0.35), 0.2)
+	card.move_tween.tween_interval(0.4)
 	card.move_tween.tween_property(card, "modulate:a", 0.0, MOVE_TWEEN_TIME)
+	card.move_tween.set_parallel()
 	card.move_tween.tween_property(card, "global_position:y", card.global_position.y - 70.0, MOVE_TWEEN_TIME)
 	card.move_tween.chain().tween_callback(card.queue_free)
 
@@ -403,8 +406,6 @@ func put_on_deck(cards: Array[CardData]) -> void:
 			move_card_to_deck(card)
 	set_card_positions()
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
-	if GameManager.current_phase == GameManager.Phase.OPPONENT and not cards.is_empty():
-		await GameManager.announce("Your %s goes onto your deck" % cards[0].get_title())
 
 ## Takes a card from the shop for free, if there is one left.
 func gain_card(id: StringName, place: EffectResource.Place) -> void:
@@ -460,8 +461,6 @@ func finish_reveal(trashed: Array[CardData], put_back: Array[CardData] = []) -> 
 	revealed.clear()
 	GameManager.set_vp(count_victory_points())
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
-	if GameManager.current_phase == GameManager.Phase.OPPONENT and not trashed.is_empty():
-		await GameManager.announce("Your %s was trashed" % trashed[0].get_title())
 
 ## Lays a card from your hand with the revealed cards, until finish_reveal() (Library).
 func set_aside(data: CardData) -> void:

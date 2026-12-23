@@ -14,10 +14,7 @@ var discard: Array[CardData] = []
 var in_play: Array[CardData] = []
 var _revealed: Array[CardData] = []
 var _reveal_shown: bool = false  # you can see the revealed cards right now
-# Set by OpponentController to show what happens. Without them the opponent plays unseen.
-var show_card: Callable  # a card being played
-var show_cards: Callable  # cards laid out in the middle of the screen: (cards, from, text, hidden)
-var send_cards: Callable  # those cards moving on to where they end up: (cards, to, text)
+var view: OpponentView  # shows what happens; set by OpponentController. Without it the opponent plays unseen.
 
 var money: int = 0
 var actions: int = 1
@@ -39,7 +36,7 @@ func setup_starting_deck() -> void:
 		deck.append(CardDB.get_card(&"estate"))
 	deck.shuffle()
 	_reset_turn_resources()
-	draw_cards(HAND_SIZE)
+	_draw(HAND_SIZE)
 
 
 func _reset_turn_resources() -> void:
@@ -70,6 +67,12 @@ func increase_purchases(amount: int) -> void:
 
 
 func draw_cards(amount: int) -> void:
+	_draw(amount)
+	if view:
+		await view.draw_cards(self)
+
+
+func _draw(amount: int) -> void:
 	for _i in amount:
 		var card := _take_top_card()
 		if card == null:
@@ -160,14 +163,14 @@ func discard_from_hand(cards: Array[CardData]) -> void:
 	for card in cards:
 		hand.erase(card)
 		discard.append(card)
-	await _show_move(cards, &"hand", &"discard", "Opponent discards %s" % _describe(cards))
+	await _show_move(cards, &"hand", &"discard")
 
 
 func trash_from_hand(cards: Array[CardData]) -> void:
 	for card in cards:
 		hand.erase(card)
 	GameManager.set_opponent_vp(count_victory_points())
-	await _show_move(cards, &"hand", &"trash", "Opponent trashes %s" % _describe(cards))
+	await _show_move(cards, &"hand", &"trash")
 
 
 func put_on_deck(cards: Array[CardData]) -> void:
@@ -176,8 +179,7 @@ func put_on_deck(cards: Array[CardData]) -> void:
 		deck.append(card)  # the end of the list is the top of the deck
 	# What goes back is only shown when your Bureaucrat makes the opponent reveal it.
 	var hidden := GameManager.current_phase == GameManager.Phase.OPPONENT
-	var what := "a card" if hidden else _describe(cards)
-	await _show_move(cards, &"hand", &"deck", "Opponent puts %s onto their deck" % what, hidden)
+	await _show_move(cards, &"hand", &"deck", hidden)
 
 
 ## Takes a card from the shop for free, if there is one left.
@@ -196,7 +198,7 @@ func gain_card(id: StringName, place: EffectResource.Place) -> void:
 		_:
 			discard.append(card)
 	GameManager.set_opponent_vp(count_victory_points())
-	await _show_move([card] as Array[CardData], &"shop", to, "Opponent gains %s" % card.get_title())
+	await _show_move([card] as Array[CardData], &"shop", to)
 
 
 ## Turns over the top cards of the deck. Always call finish_reveal() afterwards.
@@ -208,7 +210,7 @@ func reveal_top_cards(amount: int) -> Array[CardData]:
 	# In the opponent's own turn (Sentry) you don't get to see them.
 	if not _revealed.is_empty() and GameManager.current_phase != GameManager.Phase.OPPONENT:
 		_reveal_shown = true
-		await _show(_revealed.duplicate(), &"deck", "Opponent reveals %s" % _describe(_revealed))
+		await _show(_revealed.duplicate(), &"deck")
 	return _revealed.duplicate()
 
 
@@ -226,21 +228,21 @@ func finish_reveal(trashed: Array[CardData], put_back: Array[CardData] = []) -> 
 	GameManager.set_opponent_vp(count_victory_points())
 	var was_shown := _reveal_shown
 	_reveal_shown = false
-	var trash_text := "Opponent trashes %s" % _describe(trashed)
-	var discard_text := "Opponent discards %s" % _describe(discarded)
 	if was_shown:
-		await _send(trashed, &"trash", trash_text)
+		await _send(trashed, &"trash")
 		await _send(put_back, &"deck")
-		await _send(discarded, &"discard", discard_text)
+		await _send(discarded, &"discard")
 	else:  # what goes back onto the deck stays a secret
-		await _show_move(trashed, &"deck", &"trash", trash_text)
-		await _show_move(discarded, &"deck", &"discard", discard_text)
+		await _show_move(trashed, &"deck", &"trash")
+		await _show_move(discarded, &"deck", &"discard")
 
 
 ## Keeps a card from the hand apart until finish_reveal() (Library).
 func set_aside(card: CardData) -> void:
 	hand.erase(card)
 	_revealed.append(card)
+	_reveal_shown = true
+	await _show([card] as Array[CardData], &"aside")
 
 
 func get_discard_pile() -> Array[CardData]:
@@ -250,37 +252,36 @@ func get_discard_pile() -> Array[CardData]:
 func put_discard_on_deck(card: CardData) -> void:
 	discard.erase(card)
 	deck.append(card)
-	await _show_move([card] as Array[CardData], &"discard", &"deck",
-			"Opponent puts %s onto their deck" % card.get_title())
+	await _show_move([card] as Array[CardData], &"discard", &"deck")
 
 
 ## A card in the hand that stops an attack (Moat) is shown and goes back to the hand.
 func block_attack(card: CardData) -> void:
-	await _show_move([card] as Array[CardData], &"hand", &"hand",
-			"The opponent's %s blocks the attack" % card.get_title())
+	await _show_move([card] as Array[CardData], &"hand", &"hand")
 
 
 ## Shows the whole hand, to prove there is no Victory card in it (Bureaucrat).
-func reveal_hand(text: String) -> void:
-	await _show_move(hand.duplicate(), &"hand", &"hand", text)
+func reveal_hand(_text: String) -> void:
+	await _show_move(hand.duplicate(), &"hand", &"hand")
 
 
 # --- showing what happens ---
 
 ## Shows cards large in the middle of the screen, then lets them go where they end up.
-func _show_move(cards: Array[CardData], from: StringName, to: StringName, text: String, hidden: bool = false) -> void:
-	await _show(cards, from, text, hidden)
+func _show_move(cards: Array[CardData], from: StringName, to: StringName, hidden: bool = false) -> void:
+	await _show(cards, from, hidden)
 	await _send(cards, to)
 
 
-func _show(cards: Array[CardData], from: StringName, text: String, hidden: bool = false) -> void:
-	if show_cards.is_valid() and not cards.is_empty():
-		await show_cards.call(cards, from, text, hidden)
+func _show(cards: Array[CardData], from: StringName, hidden: bool = false) -> void:
+	if view and not cards.is_empty():
+		await view.show_cards(cards, from, hidden)
 
 
-func _send(cards: Array[CardData], to: StringName, text: String = "") -> void:
-	if send_cards.is_valid() and not cards.is_empty():
-		await send_cards.call(cards, to, text)
+func _send(cards: Array[CardData], to: StringName) -> void:
+	if view and not cards.is_empty():
+		await view.send_cards(cards, to)
+		view.sync(self)
 
 
 ## Plays a revealed card or one from the hand without using an action (Vassal, Throne Room).
@@ -291,12 +292,11 @@ func play_extra(card: CardData, times: int) -> void:
 	else:
 		_revealed.erase(card)
 	in_play.append(card)
-	if show_card.is_valid():
-		await show_card.call(card, from_hand)
+	if view:
+		await view.play_card(card, from_hand)
 	for i in times:
-		if i > 0:
-			AudioManager.play_action_card(card)
-			await GameManager.announce("%s again" % card.get_title())
+		if i > 0 and view:
+			await view.play_again(card)
 		await card.play(self)
 
 
@@ -307,13 +307,6 @@ func add_silver_bonus(amount: int) -> void:
 ## Cards that do nothing in the hand.
 func _is_junk(card: CardData) -> bool:
 	return card.type == CardData.CardType.VICTORY or card.type == CardData.CardType.CURSE
-
-
-## "Gold", "Gold and Silver", or "4 cards" when there are more than two.
-func _describe(cards: Array[CardData]) -> String:
-	if cards.size() > 2:
-		return "%d cards" % cards.size()
-	return " and ".join(cards.map(func(card: CardData): return card.get_title()))
 
 
 ## The coins of all treasures the opponent owns together.
@@ -361,7 +354,7 @@ func cleanup() -> void:
 	hand.clear()
 	in_play.clear()
 	_reset_turn_resources()
-	draw_cards(HAND_SIZE)
+	_draw(HAND_SIZE)
 
 
 # --- decisions -----------------------------------------------------------------------

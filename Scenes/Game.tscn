@@ -292,9 +292,9 @@ text = "DISCARD PILE"
 [node name="PlayStackArea" type="ReferenceRect" parent="UI" unique_id=1035347282]
 layout_mode = 0
 offset_left = 244.0
-offset_top = 190.0
+offset_top = 214.0
 offset_right = 1023.0
-offset_bottom = 414.0
+offset_bottom = 438.0
 mouse_filter = 2
 
 [node name="PlayStackBoard" type="NinePatchRect" parent="UI/PlayStackArea" unique_id=382291658]
@@ -312,9 +312,9 @@ patch_margin_bottom = 104
 
 [node name="BtnOpenRules" type="Button" parent="UI" unique_id=1733617643]
 layout_mode = 0
-offset_left = 280.0
+offset_left = 968.0
 offset_top = 21.0
-offset_right = 408.0
+offset_right = 1096.0
 offset_bottom = 61.0
 text = "Rulebook"
 
@@ -756,32 +756,155 @@ text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OpponentArea" type="Control" parent="UI" unique_id=543023294 node_paths=PackedStringArray("reaction_area", "reaction_label", "reaction_dim")]
-z_index = 100
+[node name="OpponentArea" type="Control" parent="UI" unique_id=543023294 node_paths=PackedStringArray("hand_area", "deck_area", "discard_area", "play_area", "deck_label", "discard_label", "actions_label", "money_label", "buys_label", "banner")]
+z_index = 10
 anchors_preset = 0
-offset_left = 410.0
-offset_right = 1060.0
-offset_bottom = 130.0
-mouse_filter = 2
-script = ExtResource("26_lklsk")
-reaction_area = NodePath("ReactionArea")
-reaction_label = NodePath("ReactionArea/Label")
-reaction_dim = NodePath("ReactionDim")
-
-[node name="ReactionDim" type="ColorRect" parent="UI/OpponentArea" unique_id=771204513]
-layout_mode = 0
-offset_left = -410.0
-offset_right = 870.0
+offset_right = 1280.0
 offset_bottom = 720.0
 mouse_filter = 2
-color = Color(0, 0, 0, 0.49019608)
+script = ExtResource("26_lklsk")
+hand_area = NodePath("HandArea")
+deck_area = NodePath("DeckArea")
+discard_area = NodePath("DiscardArea")
+play_area = NodePath("../PlayStackArea")
+deck_label = NodePath("DeckArea/Label")
+discard_label = NodePath("DiscardArea/Label")
+actions_label = NodePath("DataDisplay/ActionsToken/ActionsLabel")
+money_label = NodePath("DataDisplay/MoneyToken/MoneyLabel")
+buys_label = NodePath("DataDisplay/BuysToken/BuysLabel")
+banner = NodePath("Banner")
+treasure_pause = 0.0
+show_time = 1.5
+buy_time = 1.0
+
+[node name="HandArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=783388421]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 2.0
+offset_right = 942.0
+offset_bottom = 202.0
+mouse_filter = 2
+
+[node name="HandBoard" type="NinePatchRect" parent="UI/OpponentArea/HandArea" unique_id=771204520]
+z_index = -1
+texture_filter = 4
+layout_mode = 0
+offset_right = 1404.0
+offset_bottom = 444.0
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("4_i1pr2")
+patch_margin_left = 104
+patch_margin_top = 104
+patch_margin_right = 104
+patch_margin_bottom = 104
+
+[node name="DataDisplay" type="VBoxContainer" parent="UI/OpponentArea" unique_id=771204521]
+layout_mode = 0
+offset_left = 241.0
+offset_top = 6.0
+offset_right = 305.0
+offset_bottom = 198.0
+theme_override_constants/separation = 0
+
+[node name="ActionsToken" type="TextureRect" parent="UI/OpponentArea/DataDisplay" unique_id=771204530]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Opponent's actions
+Action cards the opponent can still play this turn."
+texture = ExtResource("5_4f4ik")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("6_khs3t")
+
+[node name="ActionsLabel" type="Label" parent="UI/OpponentArea/DataDisplay/ActionsToken" unique_id=771204540]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="MoneyToken" type="TextureRect" parent="UI/OpponentArea/DataDisplay" unique_id=771204531]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Opponent's money
+Coins the opponent can spend this turn."
+texture = ExtResource("7_0iyqm")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("6_khs3t")
+
+[node name="MoneyLabel" type="Label" parent="UI/OpponentArea/DataDisplay/MoneyToken" unique_id=771204541]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BuysToken" type="TextureRect" parent="UI/OpponentArea/DataDisplay" unique_id=771204532]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 0
+tooltip_text = "Opponent's buys
+Cards the opponent can still buy this turn."
+texture = ExtResource("8_jn8rg")
+expand_mode = 1
+stretch_mode = 5
+script = ExtResource("6_khs3t")
+
+[node name="BuysLabel" type="Label" parent="UI/OpponentArea/DataDisplay/BuysToken" unique_id=771204542]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -16.5
+offset_right = 20.0
+offset_bottom = 16.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 1
+theme_override_font_sizes/font_size = 24
+text = "1"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="DeckArea" type="TextureRect" parent="UI/OpponentArea" unique_id=959635982]
 layout_mode = 0
-offset_left = 9.0
-offset_top = 8.0
-offset_right = 71.0
-offset_bottom = 108.0
+offset_left = 44.0
+offset_top = 45.4
+offset_right = 156.0
+offset_bottom = 224.6
 mouse_filter = 2
 texture = ExtResource("27_34hf4")
 expand_mode = 1
@@ -789,18 +912,18 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/OpponentArea/DeckArea" unique_id=252357913]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 102.0
-offset_bottom = 125.0
-theme_override_font_sizes/font_size = 13
-text = "Deck 0"
+offset_left = -42.0
+offset_top = 199.6
+offset_right = 63.0
+offset_bottom = 222.6
+text = "DECK"
 
 [node name="DiscardArea" type="TextureRect" parent="UI/OpponentArea" unique_id=2077002974]
 layout_mode = 0
-offset_left = 87.0
-offset_top = 8.0
-offset_right = 149.0
-offset_bottom = 108.0
+offset_left = 1123.0
+offset_top = 46.4
+offset_right = 1235.0
+offset_bottom = 225.6
 mouse_filter = 2
 texture = ExtResource("27_34hf4")
 expand_mode = 1
@@ -808,82 +931,19 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/OpponentArea/DiscardArea" unique_id=1901610395]
 layout_mode = 0
-offset_left = -1.0
-offset_top = 102.0
-offset_bottom = 125.0
-theme_override_font_sizes/font_size = 13
-text = "Discard 0"
-
-[node name="HandArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=783388421]
-layout_mode = 0
-offset_left = 169.0
-offset_top = 8.0
-offset_right = 405.0
-offset_bottom = 108.0
-mouse_filter = 2
-border_width = 2.0
-
-[node name="StatusLabel" type="Label" parent="UI/OpponentArea/HandArea" unique_id=1034216655]
-layout_mode = 0
-offset_left = -1.0
-offset_top = 102.0
-offset_bottom = 125.0
-theme_override_font_sizes/font_size = 13
-text = "Opponent   Coins 0   Actions 1   Buys 1"
-
-[node name="PlayArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=471028941]
-layout_mode = 0
-offset_left = 409.0
-offset_top = 8.0
-offset_right = 641.0
-offset_bottom = 108.0
-mouse_filter = 2
-border_width = 2.0
-
-[node name="BoughtCardArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=544803100]
-layout_mode = 0
-offset_left = 168.0
-offset_top = 115.0
-offset_right = 292.0
-offset_bottom = 315.0
-mouse_filter = 2
-border_width = 2.0
-
-[node name="Label" type="Label" parent="UI/OpponentArea/BoughtCardArea" unique_id=1374810000]
-layout_mode = 0
-offset_left = -138.0
-offset_top = 206.0
-offset_right = 262.0
-offset_bottom = 234.0
-theme_override_font_sizes/font_size = 20
-text = "Opponent bought Silver"
-horizontal_alignment = 1
-
-[node name="ReactionArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=771204514]
-layout_mode = 0
-offset_left = -220.0
-offset_top = 215.0
-offset_right = 680.0
-offset_bottom = 475.0
-mouse_filter = 2
-border_width = 2.0
-
-[node name="Label" type="Label" parent="UI/OpponentArea/ReactionArea" unique_id=771204515]
-z_index = 11
-layout_mode = 0
-offset_top = -58.0
-offset_right = 900.0
-offset_bottom = -10.0
-theme_override_font_sizes/font_size = 32
-text = "Opponent discards Copper and Estate"
-horizontal_alignment = 1
+offset_left = -42.0
+offset_top = 199.6
+offset_right = 63.0
+offset_bottom = 222.6
+text = "DISCARD PILE"
 
 [node name="Banner" type="Label" parent="UI/OpponentArea" unique_id=1913214966]
+z_index = 60
 layout_mode = 0
-offset_left = 30.0
-offset_top = 215.0
-offset_right = 430.0
-offset_bottom = 271.0
+offset_left = 433.0
+offset_top = 298.0
+offset_right = 833.0
+offset_bottom = 354.0
 theme_override_font_sizes/font_size = 40
 text = "Opponent's turn"
 horizontal_alignment = 1

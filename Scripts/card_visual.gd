@@ -5,6 +5,9 @@ class_name CardVisual extends Sprite2D
 
 const BACK: Texture2D = preload("uid://c17uk8yrl7p5y")  # same card back CardManager uses
 
+const GLOW: StyleBox = preload("res://Assets/UI/card_glow.tres")  # the same gold glow as your playable cards
+
+var _glow: Panel
 var display_height: float = 100.0:
 	set(value):
 		display_height = value
@@ -28,6 +31,19 @@ func show_back() -> void:
 
 func set_display_height(height: float) -> void:
 	display_height = height
+
+
+## Gold glow around the card.
+func set_glow(on: bool) -> void:
+	if _glow == null:
+		_glow = Panel.new()
+		_glow.add_theme_stylebox_override("panel", GLOW)
+		_glow.show_behind_parent = true
+		_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(_glow)
+	_glow.size = texture.get_size() * 1.04
+	_glow.position = -_glow.size / 2.0
+	_glow.visible = on
 
 
 ## Turns the card over: squeeze to nothing, swap the picture, expand again.

@@ -4,8 +4,6 @@ extends Node
 ## in the Main scene. It creates the AIPlayer itself; drag the OpponentArea node onto its
 ## View slot in the Inspector.
 
-const TREASURE_PAUSE := 0.15
-
 var ai: AIPlayer
 
 @export var view: OpponentView  # set in the Inspector
@@ -18,9 +16,7 @@ func _ready() -> void:
 	view.setup(ai)
 	GameManager.has_opponent = true
 	GameManager.opponent = ai
-	ai.show_card = func(card: CardData, from_hand: bool): await view.play_card(card, view.STEP_PAUSE, from_hand)
-	ai.show_cards = view.show_cards
-	ai.send_cards = _send_cards
+	ai.view = view
 	GameManager.announcer = _announce
 	GameManager.busy_changed.connect(_on_busy_changed)
 	GameManager.set_opponent_vp(ai.count_victory_points())
@@ -33,12 +29,6 @@ func _announce(text: String) -> void:
 	await view.show_banner(text, 1.3)
 
 
-## Cards the opponent showed move on; afterwards the piles and counters are up to date.
-func _send_cards(cards: Array[CardData], to: StringName, text: String) -> void:
-	await view.send_cards(cards, to, text)
-	view.sync(ai)
-
-
 ## A card you played may have changed the opponent's hand (Council Room, Bureaucrat).
 func _on_busy_changed() -> void:
 	if not GameManager.busy:
@@ -46,7 +36,7 @@ func _on_busy_changed() -> void:
 
 
 func take_turn() -> void:
-	await view.show_banner("Opponent's turn")
+	await view.show_banner("Opponent's turn", 0.9)
 
 	# Action phase: play action cards while there are actions left.
 	while true:
@@ -55,27 +45,34 @@ func take_turn() -> void:
 			break
 		await view.play_card(card)  # first show the card, then what it does
 		await ai.play(card)
-		view.sync(ai)  # e.g. a Smithy just added three cards to the hand
+		view.sync(ai)
+		await _rest()
 
 	# Buy phase, step 1: play every treasure (their effects add the coins).
 	for treasure in ai.treasures_in_hand():
 		ai.play(treasure)
-		await view.play_card(treasure, TREASURE_PAUSE)
+		view.money_label.text = str(ai.money)
+		await view.play_card(treasure)
 	view.sync(ai)
+	await _rest()
 
 	# Buy phase, step 2: buy while there are purchases and something worth buying.
 	while ai.purchases > 0:
 		var id := ai.choose_buy(ai.money)
-		if id == &"":
+		if id == &"" or not ShopManager.has_stock(id):
 			break
-		if not ShopManager.take_from_supply(id):
-			break
+		ShopManager.take_from_supply(id)  # this also plays the buy sound
 		var bought := ai.record_purchase(id)
 		GameManager.set_opponent_vp(ai.count_victory_points())
 		await view.buy_card(bought)
 		view.sync(ai)
+		await _rest()
 
 	# Cleanup: discard everything and draw the next hand.
 	ai.cleanup()
 	await view.cleanup_and_draw(ai)
 	GameManager.opponent_turn_finished.emit()
+
+
+func _rest() -> void:
+	await get_tree().create_timer(view.step_pause).timeout
