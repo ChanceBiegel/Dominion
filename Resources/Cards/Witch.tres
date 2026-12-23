@@ -10,6 +10,7 @@
 script = ExtResource("2_card")
 id = &"witch"
 cost = 5
+is_attack = true
 image = ExtResource("3_image")
 effects = Array[ExtResource("1_effect")]([ExtResource("fx_1"), ExtResource("fx_2")])
 metadata/_custom_type_script = "uid://khejq3e6v5dg"

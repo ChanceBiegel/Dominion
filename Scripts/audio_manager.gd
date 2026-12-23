@@ -39,6 +39,7 @@ extends Node
 @onready var buy: AudioStreamPlayer = $Buy
 @onready var action_card: AudioStreamPlayer = $ActionCard
 @onready var music_game: AudioStreamPlayer = $Music_game
+@onready var music_menu: AudioStreamPlayer = $Music_menu
 
 
 var _last_coin: float = -10.0  # when the latest coin plays, in seconds
@@ -48,7 +49,6 @@ var _coin_streak: int = 0
 func _ready() -> void:
 	# Fires whenever a card leaves the shop, for you as well as the opponent.
 	ShopManager.supply_changed.connect(play_buy.unbind(1))
-	play_music_game()
 
 func _notification(what: int) -> void:
 	if not mute_when_unfocused or not OS.has_feature("editor"):
@@ -60,7 +60,15 @@ func _notification(what: int) -> void:
 
 
 func play_music_game() -> void:
-	music_game.play()
+	_switch_music(music_game, music_menu)
+
+func play_music_main_menu() -> void:
+	_switch_music(music_menu, music_game)
+
+func _switch_music(to: AudioStreamPlayer, from: AudioStreamPlayer) -> void:
+	from.stop()
+	if not to.playing:  # don't restart the song if it's already on
+		to.play()
 	
 ## A card is drawn, or moves to the discard pile or deck. Call it when that card starts moving.
 ## `progress` goes from 0 (low) to 1 (high); see row_progress().

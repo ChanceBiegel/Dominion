@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
 [ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_356ba"]
+[ext_resource type="Script" uid="uid://dpne8lyn18y7r" path="res://Scenes/game.gd" id="1_iyesh"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_i4lct"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_iyesh"]
 [ext_resource type="Texture2D" uid="uid://fum8sspyefeu" path="res://Assets/UI/dominion-boards/hand-area-walnut.png" id="4_i1pr2"]
@@ -40,6 +41,7 @@ size = Vector2(199, 271)
 size = Vector2(200, 269)
 
 [node name="Game" type="Node2D" unique_id=1203181833]
+script = ExtResource("1_iyesh")
 
 [node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_356ba")]
 
@@ -857,6 +859,7 @@ text = "Opponent's turn"
 horizontal_alignment = 1
 
 [node name="ChoiceLayer" parent="UI" unique_id=1046082355 instance=ExtResource("28_i4lct")]
+visible = false
 
 [node name="OpponentController" type="Node" parent="." unique_id=1785088003 node_paths=PackedStringArray("view")]
 script = ExtResource("28_jamva")

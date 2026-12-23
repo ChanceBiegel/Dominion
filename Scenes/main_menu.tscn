@@ -1,0 +1,57 @@
+[gd_scene format=3 uid="uid://iar2jh25lt5i"]
+
+[ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_28flt"]
+[ext_resource type="Script" uid="uid://dsavfgq3cc10d" path="res://Scenes/main_menu.gd" id="1_48xlc"]
+[ext_resource type="Texture2D" uid="uid://dx2k5yg0fl1tq" path="res://Assets/UI/dominion_logo.png" id="3_1ehe0"]
+[ext_resource type="PackedScene" path="res://Scenes/new_game_menu.tscn" id="4_newgame"]
+
+[node name="Main Menu" type="Control" unique_id=163128741 node_paths=PackedStringArray("menu_buttons", "logo", "new_game_menu")]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_48xlc")
+menu_buttons = NodePath("MenuButtons")
+logo = NodePath("DominionLogo")
+new_game_menu = NodePath("NewGameMenu")
+
+[node name="ValleyBackground" parent="." unique_id=359576945 instance=ExtResource("1_28flt")]
+
+[node name="MenuButtons" type="VBoxContainer" parent="." unique_id=660446506]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 360.0
+offset_right = 730.0
+offset_bottom = 602.0
+theme_override_constants/separation = 16
+
+[node name="BtnPlay" type="Button" parent="MenuButtons" unique_id=1994237895]
+custom_minimum_size = Vector2(180, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Play"
+
+[node name="BtnOptions" type="Button" parent="MenuButtons" unique_id=1766069057]
+custom_minimum_size = Vector2(180, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Options"
+
+[node name="BtnQuit" type="Button" parent="MenuButtons" unique_id=715545010]
+custom_minimum_size = Vector2(180, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Quit"
+
+[node name="DominionLogo" type="TextureRect" parent="." unique_id=742182509]
+layout_mode = 0
+offset_left = 354.0
+offset_top = 100.0
+offset_right = 926.0
+offset_bottom = 301.0
+texture = ExtResource("3_1ehe0")
+
+[node name="NewGameMenu" parent="." unique_id=1052676759 instance=ExtResource("4_newgame")]
+visible = false
+layout_mode = 0
+
+[connection signal="pressed" from="MenuButtons/BtnPlay" to="." method="_on_btn_play_pressed"]
+[connection signal="pressed" from="MenuButtons/BtnQuit" to="." method="_on_btn_quit_pressed"]

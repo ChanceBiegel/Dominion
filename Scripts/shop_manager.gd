@@ -7,20 +7,23 @@ var starting_stock_basic: Dictionary[StringName, int] = {}
 signal card_bought(card_id: StringName)      # only when the HUMAN buys: CardManager spawns the card
 signal supply_changed(card_id: StringName)   # whenever any pile shrinks (shop labels listen to this)
 
+## The cards in the shop when nothing else is chosen: when you run Game.tscn directly, and
+## the ones that are already picked when you open the new game menu.
+const DEFAULT_CARDS: Array[StringName] = [
+	&"laboratory", &"militia", &"market", &"chapel", &"cellar",
+	&"bandit", &"bureaucrat", &"council_room", &"mine", &"witch",
+]
+
 func _ready() -> void:
+	new_game(DEFAULT_CARDS)
+
+## Fills the shop for a new game: the basic cards plus these (at most 10) cards.
+func new_game(kingdom_cards: Array[StringName]) -> void:
 	reset()
 	basic_cards = {&"copper":60, &"silver":40, &"gold":30, &"estate":8, &"duchy":8, &"province": 8}
 	basic_cards[&"curse"] = 10  # handed out by the Witch; the shop screen only shows the six above
-	add_card_to_slot(&"laboratory",10)
-	add_card_to_slot(&"militia",10)
-	add_card_to_slot(&"market",10)
-	add_card_to_slot(&"chapel",10)
-	add_card_to_slot(&"cellar",10)
-	add_card_to_slot(&"bandit",10)
-	add_card_to_slot(&"bureaucrat",10)
-	add_card_to_slot(&"council_room",10)
-	add_card_to_slot(&"mine",10)
-	add_card_to_slot(&"witch",10)
+	for id in kingdom_cards:
+		add_card_to_slot(id, 10)
 	starting_stock_basic = basic_cards.duplicate()
 
 func try_buy(card_id: StringName) -> void:

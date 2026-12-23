@@ -1,0 +1,128 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/new_game_menu.gd" id="1_script"]
+
+[node name="NewGameMenu" type="Control" node_paths=PackedStringArray("title", "set_area", "sort_buttons", "card_area", "preview", "btn_back", "btn_random", "btn_start")]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+script = ExtResource("1_script")
+title = NodePath("Title")
+set_area = NodePath("SetButtons")
+sort_buttons = [NodePath("SortButtons/BtnSortCost"), NodePath("SortButtons/BtnSortName"), NodePath("SortButtons/BtnSortType")]
+card_area = NodePath("CardArea")
+preview = NodePath("Preview")
+btn_back = NodePath("BtnBack")
+btn_random = NodePath("BtnRandom")
+btn_start = NodePath("BtnStart")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 0
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.6)
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 6.0
+offset_right = 1250.0
+offset_bottom = 46.0
+theme_override_font_sizes/font_size = 28
+text = "Choose 10 cards for the shop"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SetButtons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 52.0
+offset_right = 1250.0
+offset_bottom = 96.0
+theme_override_constants/separation = 10
+
+[node name="CardArea" type="HFlowContainer" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 112.0
+offset_right = 1015.0
+offset_bottom = 612.0
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 10
+
+[node name="SortLabel" type="Label" parent="."]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 108.0
+offset_right = 1255.0
+offset_bottom = 132.0
+theme_override_font_sizes/font_size = 15
+text = "Sort by"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SortButtons" type="HBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 136.0
+offset_right = 1255.0
+offset_bottom = 170.0
+theme_override_constants/separation = 6
+
+[node name="BtnSortCost" type="Button" parent="SortButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Cost"
+
+[node name="BtnSortName" type="Button" parent="SortButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Name"
+
+[node name="BtnSortType" type="Button" parent="SortButtons"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 13
+text = "Type"
+
+[node name="Preview" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 1030.0
+offset_top = 182.0
+offset_right = 1255.0
+offset_bottom = 542.0
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
+[node name="BtnBack" type="Button" parent="."]
+layout_mode = 0
+offset_left = 30.0
+offset_top = 630.0
+offset_right = 210.0
+offset_bottom = 690.0
+theme_override_font_sizes/font_size = 22
+text = "Back"
+
+[node name="BtnRandom" type="Button" parent="."]
+layout_mode = 0
+offset_left = 550.0
+offset_top = 630.0
+offset_right = 730.0
+offset_bottom = 690.0
+theme_type_variation = &"CopperButton"
+theme_override_font_sizes/font_size = 22
+text = "Random"
+
+[node name="BtnStart" type="Button" parent="."]
+layout_mode = 0
+offset_left = 1070.0
+offset_top = 630.0
+offset_right = 1250.0
+offset_bottom = 690.0
+theme_type_variation = &"GreenButton"
+theme_override_font_sizes/font_size = 22
+text = "Start game"

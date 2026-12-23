@@ -10,6 +10,7 @@
 script = ExtResource("2_4oyg8")
 id = &"bandit"
 cost = 5
+is_attack = true
 image = ExtResource("2_xcujo")
 effects = Array[ExtResource("1_uyrjq")]([ExtResource("fx_1"), ExtResource("fx_2")])
 metadata/_custom_type_script = "uid://khejq3e6v5dg"

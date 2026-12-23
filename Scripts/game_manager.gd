@@ -32,6 +32,7 @@ func _ready() -> void:
 	reset()
 
 func reset() -> void:
+	current_phase = Phase.ACTION
 	money = 0
 	vp = 3
 	opponent_vp = 3
