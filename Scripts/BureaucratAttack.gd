@@ -10,7 +10,7 @@ func on_card_played(manager: Node):
 		if card.type == CardData.CardType.VICTORY:
 			options.append(card)
 	if options.is_empty():
-		await GameManager.announce("No Victory cards in hand")
+		await victim.reveal_hand("No Victory cards in hand")
 		return
 	var chosen: Array[CardData] = await victim.choose_cards(
 			"Bureaucrat: put a Victory card onto your deck", options, 1, 1, &"topdeck")

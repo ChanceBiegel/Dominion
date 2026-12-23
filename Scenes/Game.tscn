@@ -756,7 +756,7 @@ text = "GAME OVER"
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="OpponentArea" type="Control" parent="UI" unique_id=543023294]
+[node name="OpponentArea" type="Control" parent="UI" unique_id=543023294 node_paths=PackedStringArray("reaction_area", "reaction_label", "reaction_dim")]
 z_index = 100
 anchors_preset = 0
 offset_left = 410.0
@@ -764,6 +764,17 @@ offset_right = 1060.0
 offset_bottom = 130.0
 mouse_filter = 2
 script = ExtResource("26_lklsk")
+reaction_area = NodePath("ReactionArea")
+reaction_label = NodePath("ReactionArea/Label")
+reaction_dim = NodePath("ReactionDim")
+
+[node name="ReactionDim" type="ColorRect" parent="UI/OpponentArea" unique_id=771204513]
+layout_mode = 0
+offset_left = -410.0
+offset_right = 870.0
+offset_bottom = 720.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.49019608)
 
 [node name="DeckArea" type="TextureRect" parent="UI/OpponentArea" unique_id=959635982]
 layout_mode = 0
@@ -846,6 +857,25 @@ offset_right = 262.0
 offset_bottom = 234.0
 theme_override_font_sizes/font_size = 20
 text = "Opponent bought Silver"
+horizontal_alignment = 1
+
+[node name="ReactionArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=771204514]
+layout_mode = 0
+offset_left = -220.0
+offset_top = 215.0
+offset_right = 680.0
+offset_bottom = 475.0
+mouse_filter = 2
+border_width = 2.0
+
+[node name="Label" type="Label" parent="UI/OpponentArea/ReactionArea" unique_id=771204515]
+z_index = 11
+layout_mode = 0
+offset_top = -58.0
+offset_right = 900.0
+offset_bottom = -10.0
+theme_override_font_sizes/font_size = 32
+text = "Opponent discards Copper and Estate"
 horizontal_alignment = 1
 
 [node name="Banner" type="Label" parent="UI/OpponentArea" unique_id=1913214966]

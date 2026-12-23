@@ -12,8 +12,7 @@ func get_victim(manager: Node) -> Node:
 		return null
 	for card: CardData in victim.get_hand():
 		if card.blocks_attacks:
-			var whose := "Your" if victim == GameManager else "The opponent's"
-			await GameManager.announce("%s %s blocks the attack" % [whose, card.get_title()])
+			await victim.block_attack(card)
 			return null
 	return victim
 

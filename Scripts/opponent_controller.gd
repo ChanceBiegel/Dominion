@@ -19,6 +19,8 @@ func _ready() -> void:
 	GameManager.has_opponent = true
 	GameManager.opponent = ai
 	ai.show_card = func(card: CardData, from_hand: bool): await view.play_card(card, view.STEP_PAUSE, from_hand)
+	ai.show_cards = view.show_cards
+	ai.send_cards = _send_cards
 	GameManager.announcer = _announce
 	GameManager.busy_changed.connect(_on_busy_changed)
 	GameManager.set_opponent_vp(ai.count_victory_points())
@@ -28,7 +30,13 @@ func _ready() -> void:
 ## Shows a message about a card effect, with the opponent's cards up to date.
 func _announce(text: String) -> void:
 	view.sync(ai)
-	await view.show_banner(text)
+	await view.show_banner(text, 1.3)
+
+
+## Cards the opponent showed move on; afterwards the piles and counters are up to date.
+func _send_cards(cards: Array[CardData], to: StringName, text: String) -> void:
+	await view.send_cards(cards, to, text)
+	view.sync(ai)
 
 
 ## A card you played may have changed the opponent's hand (Council Room, Bureaucrat).

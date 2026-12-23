@@ -7,6 +7,9 @@ class_name OpponentView extends Control
 ## - HandArea / PlayArea: rows of cards, filled from the left and squeezed to fit the width.
 ##   The height of HandArea is the height of every small card.
 ## - BoughtCardArea: where a bought card pops up. Its height is the height of that card.
+## - ReactionArea: the middle of the screen, where the cards of a reaction are shown large
+##   (discarded, trashed, gained ...). Its height is the height of those cards.
+## - ReactionDim: darkens the table while they are shown.
 ## Only the moving cards themselves are created in code.
 
 const MOVE_TIME := 0.35
@@ -18,8 +21,18 @@ const BANNER_MARGIN := 30.0  # messages stay at least this far from the sides of
 @export var hand_spacing: float = 34.0
 @export var play_spacing: float = 44.0
 
+@export_group("Reactions")
+@export var reaction_area: Control
+@export var reaction_label: Label
+@export var reaction_dim: ColorRect
+@export var reaction_hold: float = 1.3  ## Seconds the cards stay in the middle of the screen.
+@export var reaction_hold_per_card: float = 0.25  ## Extra seconds for every card after the first.
+@export var reaction_spacing: float = 170.0  ## Distance between the large cards.
+
 var _hand: Array[CardVisual] = []
 var _played: Array[CardVisual] = []
+var _shown: Array[CardVisual] = []  # large cards in the middle of the screen
+var _dim_tween: Tween
 
 @onready var _deck_area: TextureRect = $DeckArea
 @onready var _discard_area: TextureRect = $DiscardArea
@@ -38,6 +51,9 @@ func _ready() -> void:
 	# Visible in the editor so they are easy to place, hidden until needed in the game.
 	_banner.visible = false
 	_bought_label.visible = false
+	reaction_label.visible = false
+	reaction_dim.visible = false
+	reaction_dim.modulate.a = 0.0
 
 
 ## Call once after the AIPlayer has its starting hand.
@@ -67,13 +83,13 @@ func sync(ai: AIPlayer, silent: bool = false) -> void:
 	_discard_area.self_modulate.a = 1.0 if not ai.discard.is_empty() else 0.25
 
 
-func show_banner(text: String) -> void:
+func show_banner(text: String, hold: float = 0.7) -> void:
 	_fit_banner(text)
 	_banner.modulate.a = 0.0
 	_banner.visible = true
 	var tween := create_tween()
 	tween.tween_property(_banner, "modulate:a", 1.0, 0.25)
-	tween.tween_interval(0.7)
+	tween.tween_interval(hold)
 	tween.tween_property(_banner, "modulate:a", 0.0, 0.25)
 	await tween.finished
 	_banner.visible = false
@@ -151,6 +167,111 @@ func cleanup_and_draw(ai: AIPlayer) -> void:
 		visual.queue_free()
 	sync(ai)  # creates the new backs at the deck and flies them into the hand
 	await get_tree().create_timer(_hand.size() * STAGGER + MOVE_TIME + 0.2).timeout
+
+
+# --- reactions: cards shown large in the middle of the screen -------------------------
+
+## Moves cards to the middle of the screen and turns them over, so you can see what the
+## opponent does. `from` is &"hand", &"deck", &"discard" or &"shop". Hidden cards stay face
+## down. Always call send_cards() afterwards.
+func show_cards(cards: Array[CardData], from: StringName, text: String, hidden: bool = false) -> void:
+	_set_reaction_text(text)
+	_dim_table(true)
+	for card in cards:
+		var visual: CardVisual
+		match from:
+			&"hand":
+				visual = _hand.pop_back() if not _hand.is_empty() else _make_card(_center(_hand_area))
+			&"discard":
+				visual = _make_card(_center(_discard_area))
+				visual.show_face(card)
+			&"shop":
+				visual = _make_card(_center(reaction_area) + Vector2(0.0, 60.0))
+				visual.show_face(card)
+				visual.modulate.a = 0.0
+			_:
+				visual = _make_card(_center(_deck_area))
+		visual.card_data = card
+		visual.z_index = 10
+		_shown.append(visual)
+	_layout_hand()  # the cards that stay close the gap
+	for i in _shown.size():
+		var visual := _shown[i]
+		AudioManager.play_card_flick(AudioManager.row_progress(i, _shown.size()))
+		_fly(visual, _reaction_slot(i, _shown.size()))
+		var grow := visual.create_tween().set_parallel()
+		grow.tween_property(visual, "display_height", reaction_area.size.y, MOVE_TIME)
+		grow.tween_property(visual, "modulate:a", 1.0, MOVE_TIME)
+		if not hidden:
+			visual.turn_over(visual.card_data.image, MOVE_TIME)
+		await get_tree().create_timer(STAGGER).timeout
+	await get_tree().create_timer(MOVE_TIME + reaction_hold + reaction_hold_per_card * (cards.size() - 1)).timeout
+
+
+## Sends cards that show_cards() put in the middle to where they end up: &"discard", &"deck",
+## &"hand" or &"trash". A new text gets a moment to be read first.
+func send_cards(cards: Array[CardData], to: StringName, text: String = "") -> void:
+	var leaving: Array[CardVisual] = []
+	for card in cards:
+		for visual in _shown:
+			if visual.card_data == card:
+				_shown.erase(visual)
+				leaving.append(visual)
+				break
+	if to == &"trash":
+		for visual in leaving:
+			visual.create_tween().tween_property(visual, "modulate", Color(1.0, 0.45, 0.4), 0.3)
+	if text != "":
+		_set_reaction_text(text)
+		await get_tree().create_timer(0.9).timeout
+	if _shown.is_empty():
+		reaction_label.visible = false
+		_dim_table(false)
+	for i in leaving.size():
+		var visual := leaving[i]
+		AudioManager.play_card_flick(1.0 - AudioManager.row_progress(i, leaving.size()))
+		if to == &"trash":
+			_fly(visual, visual.position + Vector2(0.0, -80.0), 0.5)
+			visual.create_tween().tween_property(visual, "modulate:a", 0.0, 0.5)
+		else:
+			visual.create_tween().tween_property(visual, "display_height", _card_height(), MOVE_TIME)
+			if to != &"discard":
+				visual.turn_over(CardVisual.BACK, MOVE_TIME)
+			if to == &"hand":
+				visual.z_index = 0
+				_hand.append(visual)
+				_layout_hand()
+			else:
+				_fly(visual, _center(_deck_area if to == &"deck" else _discard_area))
+		await get_tree().create_timer(STAGGER).timeout
+	await get_tree().create_timer(0.5).timeout
+	if to != &"hand":
+		for visual in leaving:
+			visual.queue_free()
+
+
+func _set_reaction_text(text: String) -> void:
+	reaction_label.text = text
+	reaction_label.visible = true
+
+
+func _dim_table(on: bool) -> void:
+	if _dim_tween:
+		_dim_tween.kill()
+	reaction_dim.visible = true
+	_dim_tween = create_tween()
+	_dim_tween.tween_property(reaction_dim, "modulate:a", 1.0 if on else 0.0, 0.25)
+	if not on:
+		_dim_tween.tween_callback(reaction_dim.hide)
+
+
+## Center of large card number `index` of `count`: a centered row, squeezed if it gets too wide.
+func _reaction_slot(index: int, count: int) -> Vector2:
+	var back := CardVisual.BACK
+	var card_width := reaction_area.size.y * back.get_width() / back.get_height()
+	var room := maxf(reaction_area.size.x - card_width, 0.0)
+	var spacing := minf(reaction_spacing, room / maxf(count - 1.0, 1.0))
+	return _center(reaction_area) + Vector2((index - (count - 1) / 2.0) * spacing, 0.0)
 
 
 # --- helpers -------------------------------------------------------------------------

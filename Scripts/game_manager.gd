@@ -141,6 +141,14 @@ func play_extra(card: CardData, times: int) -> void:
 func add_silver_bonus(amount: int) -> void:
 	silver_bonus += amount
 
+## A card in your hand stopped an attack (Moat).
+func block_attack(card: CardData) -> void:
+	await announce("Your %s blocks the attack" % card.get_title())
+
+## You have to show your hand (Bureaucrat). The opponent only needs to know why.
+func reveal_hand(text: String) -> void:
+	await announce(text)
+
 ## The player that your attacks hit, or null when you play alone.
 func get_opponent() -> Node:
 	return opponent if is_instance_valid(opponent) else null
