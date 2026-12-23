@@ -10,9 +10,17 @@ signal supply_changed(card_id: StringName)   # whenever any pile shrinks (shop l
 func _ready() -> void:
 	reset()
 	basic_cards = {&"copper":60, &"silver":40, &"gold":30, &"estate":8, &"duchy":8, &"province": 8}
+	basic_cards[&"curse"] = 10  # handed out by the Witch; the shop screen only shows the six above
 	add_card_to_slot(&"laboratory",10)
-	add_card_to_slot(&"smithy",10)
+	add_card_to_slot(&"militia",10)
 	add_card_to_slot(&"market",10)
+	add_card_to_slot(&"chapel",10)
+	add_card_to_slot(&"cellar",10)
+	add_card_to_slot(&"bandit",10)
+	add_card_to_slot(&"bureaucrat",10)
+	add_card_to_slot(&"council_room",10)
+	add_card_to_slot(&"mine",10)
+	add_card_to_slot(&"witch",10)
 	starting_stock_basic = basic_cards.duplicate()
 
 func try_buy(card_id: StringName) -> void:
@@ -59,6 +67,16 @@ func has_stock(card_id: StringName) -> bool:
 		return basic_cards[card_id] > 0
 	return false
 
+## Every card in the shop that costs at most max_cost, cheapest first.
+func get_available_cards(max_cost: int) -> Array[CardData]:
+	var result: Array[CardData] = []
+	for id: StringName in basic_cards.keys() + cards_in_shop.keys():
+		var card := CardDB.get_card(id)
+		if card and has_stock(id) and card.cost <= max_cost:
+			result.append(card)
+	result.sort_custom(func(a: CardData, b: CardData): return a.cost < b.cost)
+	return result
+
 ## Removes one card from its pile. Used by the human (via try_buy) and by the opponent.
 ## It does not charge anyone: each buyer pays from their own coins.
 func take_from_supply(card_id: StringName) -> bool:
@@ -76,16 +94,14 @@ func add_card_to_slot(id: StringName, stock: int):
 	starting_stock_slots[id] = stock
 
 func check_game_end() -> bool:
-	if basic_cards.get(&"province", 1) <= 0:
-		return true
+	return basic_cards.get(&"province", 1) <= 0 or count_empty_piles() >= 3
+
+func count_empty_piles() -> int:
 	var empty_piles := 0
-	for stock in cards_in_shop.values():
+	for stock in cards_in_shop.values() + basic_cards.values():
 		if stock <= 0:
 			empty_piles += 1
-	for stock in basic_cards.values():
-		if stock <= 0:
-			empty_piles += 1
-	return empty_piles >= 3
+	return empty_piles
 	
 
 func reset() -> void:

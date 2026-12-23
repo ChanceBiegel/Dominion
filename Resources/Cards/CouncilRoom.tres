@@ -3,10 +3,14 @@
 [ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_mrivp"]
 [ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_h6noo"]
 [ext_resource type="Texture2D" uid="uid://bcfs88o77gedl" path="res://Assets/Base Game/CouncilRoom.jpg" id="2_ynntm"]
+[ext_resource type="Resource" path="res://Resources/Effects/DrawCards_4.tres" id="fx_1"]
+[ext_resource type="Resource" path="res://Resources/Effects/AddPurchases_1.tres" id="fx_2"]
+[ext_resource type="Resource" path="res://Resources/Effects/OpponentDraws_1.tres" id="fx_3"]
 
 [resource]
 script = ExtResource("2_h6noo")
 id = &"council_room"
 cost = 5
 image = ExtResource("2_ynntm")
+effects = Array[ExtResource("1_mrivp")]([ExtResource("fx_1"), ExtResource("fx_2"), ExtResource("fx_3")])
 metadata/_custom_type_script = "uid://khejq3e6v5dg"

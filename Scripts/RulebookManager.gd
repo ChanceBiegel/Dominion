@@ -35,6 +35,5 @@ func check_button_visibility() -> void:
 		btn_next_page.visible = true
 		btn_previous_page.visible = true
 
-
 func _on_btn_close_rules_pressed() -> void:
 	visible = false

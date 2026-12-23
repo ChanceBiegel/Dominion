@@ -17,8 +17,24 @@ func _ready() -> void:
 	ai.setup_starting_deck()
 	view.setup(ai)
 	GameManager.has_opponent = true
+	GameManager.opponent = ai
+	ai.show_card = func(card: CardData, from_hand: bool): await view.play_card(card, view.STEP_PAUSE, from_hand)
+	GameManager.announcer = _announce
+	GameManager.busy_changed.connect(_on_busy_changed)
 	GameManager.set_opponent_vp(ai.count_victory_points())
 	GameManager.opponent_turn_started.connect(take_turn)
+
+
+## Shows a message about a card effect, with the opponent's cards up to date.
+func _announce(text: String) -> void:
+	view.sync(ai)
+	await view.show_banner(text)
+
+
+## A card you played may have changed the opponent's hand (Council Room, Bureaucrat).
+func _on_busy_changed() -> void:
+	if not GameManager.busy:
+		view.sync(ai)
 
 
 func take_turn() -> void:
@@ -29,8 +45,8 @@ func take_turn() -> void:
 		var card := ai.pick_action()
 		if card == null:
 			break
-		ai.play(card)
-		await view.play_card(card)
+		await view.play_card(card)  # first show the card, then what it does
+		await ai.play(card)
 		view.sync(ai)  # e.g. a Smithy just added three cards to the hand
 
 	# Buy phase, step 1: play every treasure (their effects add the coins).

@@ -12,6 +12,7 @@ class_name OpponentView extends Control
 const MOVE_TIME := 0.35
 const STEP_PAUSE := 0.45
 const STAGGER := 0.09  # seconds between cards being drawn or discarded
+const BANNER_MARGIN := 30.0  # messages stay at least this far from the sides of the screen
 
 ## Distance between neighbouring cards, as long as they fit in the area.
 @export var hand_spacing: float = 34.0
@@ -30,6 +31,7 @@ var _played: Array[CardVisual] = []
 @onready var _status_label: Label = $HandArea/StatusLabel
 @onready var _bought_label: Label = $BoughtCardArea/Label
 @onready var _banner: Label = $Banner
+@onready var _banner_font_size: int = _banner.get_theme_font_size("font_size")
 
 
 func _ready() -> void:
@@ -66,7 +68,7 @@ func sync(ai: AIPlayer, silent: bool = false) -> void:
 
 
 func show_banner(text: String) -> void:
-	_banner.text = text
+	_fit_banner(text)
 	_banner.modulate.a = 0.0
 	_banner.visible = true
 	var tween := create_tween()
@@ -77,11 +79,24 @@ func show_banner(text: String) -> void:
 	_banner.visible = false
 
 
+## Long messages grow to both sides of the Banner box, and get smaller letters if they
+## would not fit on the screen.
+func _fit_banner(text: String) -> void:
+	_banner.grow_horizontal = Control.GROW_DIRECTION_BOTH
+	var font_size := _banner_font_size
+	var room := get_viewport_rect().size.x - 2 * BANNER_MARGIN
+	var font := _banner.get_theme_font("font")
+	while font_size > 12 and font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x > room:
+		font_size -= 1
+	_banner.add_theme_font_size_override("font_size", font_size)
+	_banner.text = text
+
+
 ## A card leaves the hand, turns face up and joins the row of played cards.
-func play_card(data: CardData, pause: float = STEP_PAUSE) -> void:
+func play_card(data: CardData, pause: float = STEP_PAUSE, from_hand: bool = true) -> void:
 	var visual: CardVisual
-	if _hand.is_empty():
-		visual = _make_card(_center(_deck_area))  # should not happen, but never crash on a desync
+	if _hand.is_empty() or not from_hand:
+		visual = _make_card(_center(_deck_area))  # played straight from the deck (Vassal)
 	else:
 		visual = _hand.pop_back()
 	_played.append(visual)

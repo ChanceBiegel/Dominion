@@ -27,6 +27,7 @@
 [ext_resource type="Script" uid="uid://ctuj1apjfy1rb" path="res://Scripts/game_over_layer.gd" id="25_lkuj1"]
 [ext_resource type="Script" uid="uid://c2wj4d5pa5dg6" path="res://Scripts/opponent_view.gd" id="26_lklsk"]
 [ext_resource type="Texture2D" uid="uid://c17uk8yrl7p5y" path="res://Assets/Basic Cards/dominion_cardback.png" id="27_34hf4"]
+[ext_resource type="PackedScene" path="res://Scenes/choice_layer.tscn" id="28_i4lct"]
 [ext_resource type="Script" uid="uid://dlgmu38mi8fog" path="res://Scripts/opponent_controller.gd" id="28_jamva"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
@@ -59,12 +60,13 @@ btn_play_all_money = NodePath("../UI/BtnPlayAllMoney")
 next_phase_glow = NodePath("../UI/BtnNextPhase/NextPhaseGlow")
 card_manager = NodePath("../CardManager")
 
-[node name="CardManager" type="Node" parent="." unique_id=1944656218 node_paths=PackedStringArray("discard_area", "play_stack_area", "deck_area", "hand_area")]
+[node name="CardManager" type="Node" parent="." unique_id=1944656218 node_paths=PackedStringArray("discard_area", "play_stack_area", "deck_area", "hand_area", "choice_layer")]
 script = ExtResource("3_iyesh")
 discard_area = NodePath("../UI/DiscardAreaDisplay")
 play_stack_area = NodePath("../UI/PlayStackArea")
 deck_area = NodePath("../UI/DeckAreaDisplay")
 hand_area = NodePath("../UI/HandAreaDisplay/HandArea")
+choice_layer = NodePath("../UI/ChoiceLayer")
 
 [node name="UI" type="Control" parent="." unique_id=852522633]
 layout_mode = 3
@@ -853,6 +855,8 @@ offset_bottom = 271.0
 theme_override_font_sizes/font_size = 40
 text = "Opponent's turn"
 horizontal_alignment = 1
+
+[node name="ChoiceLayer" parent="UI" unique_id=1046082355 instance=ExtResource("28_i4lct")]
 
 [node name="OpponentController" type="Node" parent="." unique_id=1785088003 node_paths=PackedStringArray("view")]
 script = ExtResource("28_jamva")

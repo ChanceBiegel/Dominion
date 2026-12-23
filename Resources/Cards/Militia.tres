@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://x24d2pax43u3"]
+
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_effect"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_card"]
+[ext_resource type="Texture2D" uid="uid://qerup3abhsea" path="res://Assets/Base Game/Militia.jpg" id="3_image"]
+[ext_resource type="Resource" uid="uid://c50w7l6ehpd1a" path="res://Resources/Effects/AddMoney_2.tres" id="fx_1"]
+[ext_resource type="Resource" path="res://Resources/Effects/MilitiaAttack.tres" id="fx_2"]
+
+[resource]
+script = ExtResource("2_card")
+id = &"militia"
+cost = 4
+image = ExtResource("3_image")
+effects = Array[ExtResource("1_effect")]([ExtResource("fx_1"), ExtResource("fx_2")])
+metadata/_custom_type_script = "uid://khejq3e6v5dg"

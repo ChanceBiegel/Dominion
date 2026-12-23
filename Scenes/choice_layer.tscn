@@ -1,0 +1,45 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/choice_layer.gd" id="1_script"]
+
+[node name="ChoiceLayer" type="CanvasLayer" node_paths=PackedStringArray("title", "card_area", "btn_done")]
+layer = 5
+script = ExtResource("1_script")
+title = NodePath("Background/Title")
+card_area = NodePath("Background/CardArea")
+btn_done = NodePath("Background/BtnDone")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0, 0, 0, 0.75)
+
+[node name="Title" type="Label" parent="Background"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 40.0
+offset_right = 1190.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 28
+text = "Choose a card"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CardArea" type="HFlowContainer" parent="Background"]
+layout_mode = 0
+offset_left = 90.0
+offset_top = 125.0
+offset_right = 1190.0
+offset_bottom = 595.0
+theme_override_constants/h_separation = 16
+theme_override_constants/v_separation = 16
+alignment = 1
+
+[node name="BtnDone" type="Button" parent="Background"]
+layout_mode = 0
+offset_left = 561.0
+offset_top = 625.0
+offset_right = 719.0
+offset_bottom = 676.0
+theme_type_variation = &"GreenButton"
+text = "Done"

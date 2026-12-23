@@ -45,6 +45,8 @@ func _update_next_phase_glow() -> void:
 	next_phase_glow.visible = _nothing_left_to_do()
 
 func _nothing_left_to_do() -> bool:
+	if GameManager.busy:
+		return false  # the card you played isn't finished yet
 	match GameManager.current_phase:
 		GameManager.Phase.ACTION:
 			return not card_manager.has_playable_card()

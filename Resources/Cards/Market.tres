@@ -7,11 +7,13 @@
 [ext_resource type="Resource" uid="uid://cjfxyfu58tvm1" path="res://Resources/Effects/AddPurchases_1.tres" id="4_8csle"]
 [ext_resource type="Resource" uid="uid://db16g1nuo42r8" path="res://Resources/Effects/AddMoney_1.tres" id="5_4iwxf"]
 [ext_resource type="Texture2D" uid="uid://bjlvddp773jpq" path="res://Assets/Base Game/Market.jpg" id="6_aitga"]
+[ext_resource type="AudioStream" uid="uid://s6yrwc30holc" path="res://Audio/SFX/Market.mp3" id="7_re3xv"]
 
 [resource]
 script = ExtResource("2_ep0dr")
 id = &"market"
 cost = 5
 image = ExtResource("6_aitga")
+play_sound = ExtResource("7_re3xv")
 effects = Array[ExtResource("1_8e53x")]([ExtResource("2_cer4q"), ExtResource("3_re3xv"), ExtResource("4_8csle"), ExtResource("5_4iwxf")])
 metadata/_custom_type_script = "uid://khejq3e6v5dg"
