@@ -206,6 +206,8 @@ func play_card(card: Card, delay: float = 0.0) -> void:
 		_add_to_play_row(card)
 	if card.card_type == CardData.CardType.TREASURE:
 		AudioManager.play_coin()
+	else:
+		AudioManager.play_action_card(card.card_data)
 	card_played.emit(card)
 	update_highlights()
 

@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ckrrnc6ukxrsx"]
 
 [ext_resource type="Script" uid="uid://8yif1faavgjw" path="res://Scripts/audio_manager.gd" id="1_script"]
-[ext_resource type="AudioStream" uid="uid://ccx4thhk7t7tv" path="res://Audio/SFX/oxidvideos-taking-playing-card-2-522516.mp3" id="2_qixve"]
+[ext_resource type="AudioStream" uid="uid://ccx4thhk7t7tv" path="res://Audio/SFX/Card.mp3" id="2_qixve"]
 [ext_resource type="AudioStream" uid="uid://cm7whthowuknq" path="res://Audio/SFX/Coin.mp3" id="3_coin"]
 [ext_resource type="AudioStream" uid="uid://dxcbsgyb51hnl" path="res://Audio/SFX/Buy.mp3" id="4_buy"]
 [ext_resource type="AudioStream" uid="uid://bseg3qx6n1tk8" path="res://Audio/Music/In-game - Medieval Music – Cobblestone Village.mp3" id="5_0hehx"]
@@ -32,3 +32,6 @@ parameters/looping = true
 
 [node name="Music_menu" type="AudioStreamPlayer" parent="." unique_id=1054767396]
 stream = ExtResource("6_mjqhu")
+
+[node name="ActionCard" type="AudioStreamPlayer" parent="." unique_id=109951350]
+volume_db = -5.0

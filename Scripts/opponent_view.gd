@@ -89,6 +89,8 @@ func play_card(data: CardData, pause: float = STEP_PAUSE) -> void:
 	_layout_played()
 	if data.type == CardData.CardType.TREASURE:
 		AudioManager.play_coin()
+	else:
+		AudioManager.play_action_card(data)
 	await visual.flip_to_face(data)
 	await get_tree().create_timer(pause).timeout
 

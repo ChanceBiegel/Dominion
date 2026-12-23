@@ -29,9 +29,15 @@ extends Node
 @export var random_pitch: float = 0.03
 @export var random_volume_db: float = 1.0
 
+@export_group("Testing")
+## Go silent while another window is in front. Only when run from the editor, not in the
+## finished game.
+@export var mute_when_unfocused: bool = true
+
 @onready var card_flick: AudioStreamPlayer = $CardFlick
 @onready var coin: AudioStreamPlayer = $Coin
 @onready var buy: AudioStreamPlayer = $Buy
+@onready var action_card: AudioStreamPlayer = $ActionCard
 @onready var music_game: AudioStreamPlayer = $Music_game
 
 
@@ -43,6 +49,15 @@ func _ready() -> void:
 	# Fires whenever a card leaves the shop, for you as well as the opponent.
 	ShopManager.supply_changed.connect(play_buy.unbind(1))
 	play_music_game()
+
+func _notification(what: int) -> void:
+	if not mute_when_unfocused or not OS.has_feature("editor"):
+		return
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		AudioServer.set_bus_mute(0, true)  # bus 0 is Master: all sound goes through it
+	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		AudioServer.set_bus_mute(0, false)
+
 
 func play_music_game() -> void:
 	music_game.play()
@@ -74,6 +89,15 @@ func play_coin() -> void:
 ## A card is bought from the shop.
 func play_buy() -> void:
 	_play(buy, 1.0, buy_skip)
+
+
+## An action card is played. Its sound is set on the card itself (Play Sound in Resources/Cards);
+## the ActionCard node only sets the volume.
+func play_action_card(card: CardData) -> void:
+	if card.play_sound == null:
+		return  # this card has no sound of its own yet
+	action_card.stream = card.play_sound
+	_play(action_card, 1.0, 0.0)
 
 
 func _play(template: AudioStreamPlayer, pitch: float, skip: float) -> void:

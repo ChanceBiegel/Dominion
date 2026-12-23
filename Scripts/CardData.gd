@@ -6,6 +6,7 @@ enum CardType {ACTION, ATTACK, CURSE, REACTION, TREASURE, VICTORY}
 @export var type: CardType
 @export var victory_points: int = 0
 @export var image: Texture2D
+@export var play_sound: AudioStream  ## Plays when this card is played. Treasures use the coin sound instead.
 @export var effects: Array[EffectResource]
 
 func play(manager: Node) -> void:
