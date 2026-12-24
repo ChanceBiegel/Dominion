@@ -28,10 +28,12 @@ max_polyphony = 4
 
 [node name="Music_game" type="AudioStreamPlayer" parent="." unique_id=410101476]
 stream = ExtResource("5_0hehx")
+bus = &"Music"
 parameters/looping = true
 
 [node name="Music_menu" type="AudioStreamPlayer" parent="." unique_id=1054767396]
 stream = ExtResource("6_mjqhu")
+bus = &"Music"
 
 [node name="ActionCard" type="AudioStreamPlayer" parent="." unique_id=109951350]
 volume_db = -5.0
