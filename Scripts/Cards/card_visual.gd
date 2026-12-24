@@ -7,6 +7,10 @@ const BACK: Texture2D = preload("uid://c17uk8yrl7p5y")  # same card back CardMan
 
 const GLOW: StyleBox = preload("res://Assets/UI/card_glow.tres")  # the same gold glow as your playable cards
 
+const SHADOW: StyleBox = preload("res://Assets/UI/card_shadow.tres")  # the same shadow as your cards
+const SHADOW_OFFSET := Vector2(4, 6)  # like the Shadow node in card.tscn
+const SHADOW_CARD_HEIGHT := 224.0  # the height of the card in card.tscn, before it is scaled
+
 var _glow: Panel
 var display_height: float = 100.0:
 	set(value):
@@ -17,6 +21,24 @@ var turn: float = 1.0:  # 1 is flat on the table, 0 is seen from the side (halfw
 		turn = value
 		_fit()
 var card_data: CardData  # which card this is, if the view needs to find it again
+
+
+func _ready() -> void:
+	var picture_size := BACK.get_size()  # all card pictures have this size
+	add_child(make_shadow(Rect2(-picture_size / 2.0, picture_size)))
+
+
+## A shadow for a card picture that fills this rect. Add it as a child of the picture.
+static func make_shadow(card: Rect2) -> Panel:
+	var factor := card.size.y / SHADOW_CARD_HEIGHT
+	var shadow := Panel.new()
+	shadow.add_theme_stylebox_override("panel", SHADOW)
+	shadow.show_behind_parent = true
+	shadow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	shadow.scale = Vector2(factor, factor)
+	shadow.size = card.size / factor
+	shadow.position = card.position + SHADOW_OFFSET * factor
+	return shadow
 
 
 func show_face(data: CardData) -> void:

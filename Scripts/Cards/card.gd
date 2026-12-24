@@ -3,7 +3,10 @@ class_name Card extends Area2D
 @onready var card_manager: CardManager = $".."
 @export var hover_lift: float = 20.0  # how far the card rises when hovered, in pixels
 @export var hover_time: float = 0.15  # how long the rise takes, in seconds
+@export var drag_shadow_offset := Vector2(8, 14)  # how far the shadow moves away while you drag the card
 var lift_tween: Tween
+var shadow_tween: Tween
+var shadow_rest: Vector2
 var lift_target: float = 0.0
 var glow_rest_y: float
 var move_tween: Tween
@@ -22,6 +25,7 @@ var card_cost: int
 var card_type
 @onready var card_image: Sprite2D = $CardImage
 @onready var playable_glow: Panel = $PlayableGlow
+@onready var shadow: Panel = $Shadow
 var hand_area: Area2D  # set by CardManager.spawn_card()
 signal card_released(card: Card)
 signal card_left_hand_area(card: Card)
@@ -33,6 +37,7 @@ signal unhovered(card: Card)
 func _ready() -> void:
 	initial_scale = global_scale
 	glow_rest_y = playable_glow.position.y
+	shadow_rest = shadow.position
 	card_manager.register_card(self)
 	hand_area.area_entered.connect(_on_hand_area_entered)
 	hand_area.area_exited.connect(_on_hand_area_exited)
@@ -54,6 +59,8 @@ func _input(event: InputEvent) -> void:
 			mouse_pos = get_global_mouse_position()
 			mouse_offset = mouse_pos - global_position
 			global_scale = initial_scale * SCALING_FACTOR
+			_straighten()
+			_move_shadow(drag_shadow_offset)
 			
 	elif event.is_action_released("Click"):
 		if is_dragging:
@@ -61,6 +68,7 @@ func _input(event: InputEvent) -> void:
 			z_index -= 100
 			is_dragging = false
 			global_scale = initial_scale
+			_move_shadow(Vector2.ZERO)
 			card_released.emit(self)
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -106,7 +114,22 @@ func stop_highlight() -> void:
 	get_child(0).modulate = Color(1,1,1)
 	_lift_to(0.0)
 
-## Smoothly raises (or lowers) the picture and glow. The card itself, and the area that
+## A card in your hand is tilted; once you pick it up it turns upright.
+func _straighten() -> void:
+	if move_tween:
+		move_tween.kill()
+	card_image.texture = card_data.image  # in case it was still on its way from the deck
+	move_tween = create_tween()
+	move_tween.tween_property(self, "rotation", 0.0, hover_time)
+
+## The further the shadow lies from the card, the higher the card seems to be.
+func _move_shadow(distance: Vector2) -> void:
+	if shadow_tween:
+		shadow_tween.kill()
+	shadow_tween = create_tween()
+	shadow_tween.tween_property(shadow, "position", shadow_rest + distance, hover_time)
+
+## Smoothly raises (or lowers) the picture and glow; the shadow stays on the table. The card itself, and the area that
 ## detects the mouse, stay put, so the card can't slip out from under the pointer.
 func _lift_to(height: float) -> void:
 	if height == lift_target:

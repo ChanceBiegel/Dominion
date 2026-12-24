@@ -15,6 +15,8 @@ extends Node
 @export var btn_play_all_money: Button
 @export var next_phase_glow: Panel
 @export var card_manager: CardManager
+@export var deck_label: Label
+@export var discard_label: Label
 
 
 func _ready() -> void:
@@ -36,6 +38,7 @@ func _ready() -> void:
 	btn_play_all_money.visible = false
 	next_phase_glow.visible = false
 	card_manager.playable_cards_updated.connect(_update_next_phase_glow)
+	card_manager.piles_changed.connect(_on_piles_changed)
 	GameManager.phase_entered.connect(_update_next_phase_glow.unbind(1))
 	GameManager.human.money_changed.connect(_update_next_phase_glow.unbind(1))
 	GameManager.human.purchases_changed.connect(_update_next_phase_glow.unbind(1))
@@ -69,6 +72,10 @@ func _on_actions_changed(amount: int) -> void:
 func _on_purchases_changed(amount: int) -> void:
 	buys_label.text = str(amount)
 	shop_buys_label.text = buys_label.text
+
+func _on_piles_changed(deck_size: int, discard_size: int) -> void:
+	deck_label.text = str(deck_size)
+	discard_label.text = str(discard_size)
 
 func _on_btn_open_rules_pressed() -> void:
 	rules_layer.visible = true

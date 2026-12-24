@@ -9,7 +9,6 @@ class_name CardManager extends Node
 @export var hand_area: Area2D
 @export var choice_layer: ChoiceLayer
 const CARD_SCENE: PackedScene = preload("res://Scenes/card.tscn")
-const CARD_OFFSET: Vector2 = Vector2(400,0)
 var hand_center: Vector2
 var discard_center: Vector2
 var deck_center: Vector2
@@ -33,6 +32,7 @@ const REVEAL_SPOT := Vector2(75, 345)  # cards revealed from your deck lie here,
 const REVEAL_SPACING := Vector2(115, 0)
 var revealed: Array[Card] = []
 var draws_waiting: int = 0  # draws that are waiting for the discard pile to be reshuffled
+signal piles_changed(deck_size: int, discard_size: int)
 signal playable_cards_updated  # your hand, or which cards in it you can play, may have changed
 
 func _ready() -> void:
@@ -55,6 +55,7 @@ func _ready() -> void:
 		cards_in_deck.append(c)
 	for c in cards_in_deck:
 		c.global_position = deck_center  # the starting deck is simply there, it doesn't fly in
+	_update_piles()
 	cards_in_deck.shuffle()
 	GameManager.human.set_vp(count_victory_points())
 	await get_tree().create_timer(0.5).timeout  # let the game finish loading before dealing
@@ -76,16 +77,17 @@ func set_card_positions(new_cards: Array[Card] = []) -> void:
 		var card := cards_in_hand[i]
 		if card.is_dragging:
 			continue
-		var target: Vector2 = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
+		var target := hand_center + HandFan.get_offset(i, hand_size)
+		var angle := HandFan.get_angle(i, hand_size)
 		card.z_index = i
 		var new_index := new_cards.find(card)
 		if new_index >= 0:
 			# Dealt one by one: each card waits at the deck for its turn, then turns over and flies.
 			var progress: float = AudioManager.row_progress(new_index, new_cards.size())
 			card.card_image.texture = CARDBACK
-			move_card(card, target, MOVE_TWEEN_TIME, new_index * deal_stagger, AudioManager.play_card_flick.bind(progress))
+			move_card(card, target, MOVE_TWEEN_TIME, angle, new_index * deal_stagger, AudioManager.play_card_flick.bind(progress))
 		else:
-			move_card(card, target, HAND_TWEEN_TIME)
+			move_card(card, target, HAND_TWEEN_TIME, angle)
 	update_playable_glow()
 
 func register_card(card: Card) -> void:
@@ -192,7 +194,7 @@ func make_room_for(card: Card) -> void:
 
 ## Which slot is closest to x in a hand of `count` cards (same spacing as set_card_positions).
 func nearest_hand_slot(x: float, count: int) -> int:
-	var spacing := CARD_OFFSET.x / count
+	var spacing := HandFan.get_spacing(count)
 	var first_x := hand_center.x - spacing / 2 * (count - 1)
 	return clampi(roundi((x - first_x) / spacing), 0, count - 1)
 
@@ -256,8 +258,9 @@ func move_card_to_deck(card: Card):
 	move_card(card,deck_center,MOVE_TWEEN_TIME)
 	card.card_image.texture = CARDBACK  # after move_card, which turns the card face up
 	
-## Flies a card to target, face up. With a delay it waits first; on_start runs as it leaves.
-func move_card(card: Card, target: Vector2, tween_time: float, delay: float = 0.0, on_start: Callable = Callable()) -> void:
+## Flies a card to target, face up. The angle is only for cards in your hand; everywhere else
+## they lie straight. With a delay it waits first; on_start runs as it leaves.
+func move_card(card: Card, target: Vector2, tween_time: float, angle: float = 0.0, delay: float = 0.0, on_start: Callable = Callable()) -> void:
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
@@ -268,13 +271,31 @@ func move_card(card: Card, target: Vector2, tween_time: float, delay: float = 0.
 		_start_move(card, on_start)
 	var t := card.move_tween.tween_property(card, "global_position", target, tween_time)
 	t.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	var turn := card.move_tween.parallel().tween_property(card, "rotation", angle, tween_time)
+	turn.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	card.move_tween.tween_callback(_update_piles)
 
 func _start_move(card: Card, on_start: Callable) -> void:
 	card.card_image.texture = card.card_data.image
+	card.shadow.visible = true
+	_update_piles()
 	if on_start.is_valid():
 		on_start.call()
 
-	
+## Runs whenever a card leaves or lands. UIManager shows the numbers.
+## Only one card in each pile keeps its shadow: all of them together would be pitch black.
+func _update_piles() -> void:
+	piles_changed.emit(cards_in_deck.size(), cards_in_discard_pile.size())
+	_update_pile_shadow(cards_in_deck, deck_center)
+	_update_pile_shadow(cards_in_discard_pile, discard_center)
+
+func _update_pile_shadow(pile: Array[Card], center: Vector2) -> void:
+	var has_shadow := false
+	for card in pile:
+		if card.global_position.distance_to(center) < 1.0:  # cards still flying there keep theirs
+			card.shadow.visible = not has_shadow
+			has_shadow = true
+
 func draw_cards(amount: int) -> void:
 	if cards_in_deck.size() < amount and cards_in_discard_pile.size() > 0:
 		draws_waiting += 1

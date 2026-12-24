@@ -34,7 +34,6 @@ const BANNER_MARGIN := 30.0  # messages stay at least this far from the sides of
 
 @export_group("Cards")
 @export var card_height: float = 179.2  ## The same size as your cards.
-@export var hand_width: float = 400.0  ## The hand is spread over this width, like yours.
 @export var show_distance: float = 75.0  ## How far cards slide out of the hand to show them.
 @export var bought_size: float = 1.25  ## A bought or gained card is this much larger for a moment.
 
@@ -50,12 +49,18 @@ const BANNER_MARGIN := 30.0  # messages stay at least this far from the sides of
 var _hand: Array[CardVisual] = []
 var _played: Array[CardVisual] = []
 var _shown: Array[CardVisual] = []  # cards you get to see, on their way to somewhere else
+var _deck_shadow: Panel
+var _discard_shadow: Panel
 
 @onready var _banner_font_size: int = banner.get_theme_font_size("font_size")
 
 
 func _ready() -> void:
 	banner.visible = false  # visible in the editor, so it is easy to place
+	_deck_shadow = CardVisual.make_shadow(Rect2(Vector2.ZERO, deck_area.size))
+	_discard_shadow = CardVisual.make_shadow(Rect2(Vector2.ZERO, discard_area.size))
+	deck_area.add_child(_deck_shadow)
+	discard_area.add_child(_discard_shadow)
 
 
 ## Call once after the AIPlayer has its starting hand.
@@ -77,14 +82,16 @@ func sync(ai: AIPlayer, silent: bool = false) -> void:
 		_layout_hand()
 	else:
 		_layout_hand(first_new)
-	deck_label.text = "DECK %d" % ai.deck.size()
-	discard_label.text = "DISCARD PILE %d" % ai.discard.size()
+	deck_label.text = str(ai.deck.size())
+	discard_label.text = str(ai.discard.size())
 	money_label.text = str(ai.money)
 	actions_label.text = str(ai.actions)
 	buys_label.text = str(ai.purchases)
 	# self_modulate, so an empty pile disappears but its label stays.
 	deck_area.self_modulate.a = 0.0 if ai.deck.is_empty() else 1.0
 	discard_area.self_modulate.a = 0.0 if ai.discard.is_empty() else 1.0
+	_deck_shadow.visible = not ai.deck.is_empty()
+	_discard_shadow.visible = not ai.discard.is_empty()
 	if not ai.discard.is_empty():
 		discard_area.texture = ai.discard.back().image  # the last card lies face up, like yours
 
@@ -296,20 +303,21 @@ func _reveal_slot(index: int) -> Vector2:
 	return REVEAL_SPOT + REVEAL_SPACING * index - global_position
 
 
+## The same curve as your hand, but upside down: the opponent sits on the other side.
 ## Cards from number first_new on are dealt one by one, each with its own sound.
 func _layout_hand(first_new: int = _hand.size()) -> void:
 	var new_count := _hand.size() - first_new
-	var spacing := hand_width / maxf(_hand.size(), 1.0)
 	for i in _hand.size():
-		var slot := _center(hand_area) + Vector2((i - (_hand.size() - 1) / 2.0) * spacing, 0.0)
+		var slot := _center(hand_area) + HandFan.get_offset(i, _hand.size()) * Vector2(1, -1)
+		var angle := -HandFan.get_angle(i, _hand.size())
 		_hand[i].z_index = 0
 		_hand[i].move_to_front()  # so every card overlaps the one to its left
 		var n := i - first_new
 		if n < 0:
-			_fly(_hand[i], slot)
+			_fly(_hand[i], slot, angle)
 		else:
 			var progress: float = AudioManager.row_progress(n, new_count)
-			_fly(_hand[i], slot, n * deal_stagger, AudioManager.play_card_flick.bind(progress))
+			_fly(_hand[i], slot, angle, n * deal_stagger, AudioManager.play_card_flick.bind(progress))
 
 
 ## The same row as CardManager makes for you: centered, closer together when it gets full.
@@ -321,7 +329,7 @@ func _layout_played() -> void:
 		_fly(_played[i], _center(play_area) + Vector2((i - (_played.size() - 1) / 2.0) * spacing, 0.0))
 
 
-func _fly(node: Node2D, target: Vector2, delay: float = 0.0, on_start: Callable = Callable()) -> Tween:
+func _fly(node: Node2D, target: Vector2, angle: float = 0.0, delay: float = 0.0, on_start: Callable = Callable()) -> Tween:
 	# Stop any move that is still running on this card, so two tweens never fight.
 	if node.has_meta(&"move_tween"):
 		var old: Tween = node.get_meta(&"move_tween")
@@ -333,6 +341,7 @@ func _fly(node: Node2D, target: Vector2, delay: float = 0.0, on_start: Callable 
 	if on_start.is_valid():
 		tween.tween_callback(on_start)
 	tween.tween_property(node, "position", target, MOVE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
+	tween.parallel().tween_property(node, "rotation", angle, MOVE_TIME).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 	node.set_meta(&"move_tween", tween)
 	return tween
 

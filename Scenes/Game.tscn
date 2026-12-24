@@ -76,7 +76,7 @@ offset_right = 1280.0
 offset_bottom = 456.0
 mouse_filter = 2
 
-[node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money", "next_phase_glow", "card_manager")]
+[node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money", "next_phase_glow", "card_manager", "deck_label", "discard_label")]
 script = ExtResource("2_i4lct")
 money_label = NodePath("../UI/DataDisplay/VBoxContainer/MoneyToken/MoneyLabel")
 actions_label = NodePath("../UI/DataDisplay/VBoxContainer/ActionsToken/ActionsLabel")
@@ -92,6 +92,8 @@ btn_next_phase = NodePath("../UI/BtnNextPhase")
 btn_play_all_money = NodePath("../UI/BtnPlayAllMoney")
 next_phase_glow = NodePath("../UI/BtnNextPhase/NextPhaseGlow")
 card_manager = NodePath("../CardManager")
+deck_label = NodePath("../UI/DeckAreaDisplay/DeckLabel")
+discard_label = NodePath("../UI/DiscardAreaDisplay/DiscardLabel")
 
 [node name="CardManager" type="Node" parent="." unique_id=1944656218 node_paths=PackedStringArray("discard_area", "play_stack_area", "deck_area", "hand_area", "choice_layer")]
 script = ExtResource("3_iyesh")
@@ -111,9 +113,9 @@ mouse_filter = 2
 [node name="HandAreaDisplay" type="ReferenceRect" parent="UI" unique_id=496332819]
 layout_mode = 0
 offset_left = 302.0
-offset_top = 527.0
+offset_top = 571.0
 offset_right = 1102.0
-offset_bottom = 709.0
+offset_bottom = 753.0
 scale = Vector2(0.807304, 1)
 mouse_filter = 2
 
@@ -276,13 +278,15 @@ offset_bottom = 720.0
 position = Vector2(100.5, 135.5)
 shape = SubResource("RectangleShape2D_jw32o")
 
-[node name="Label" type="Label" parent="UI/DeckAreaDisplay" unique_id=1375286249]
+[node name="DeckLabel" type="Label" parent="UI/DeckAreaDisplay" unique_id=1375286249]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
-offset_right = 107.0
+offset_right = 199.0
 offset_bottom = 25.0
-text = "DECK"
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
 
 [node name="DiscardAreaDisplay" type="ReferenceRect" parent="UI" unique_id=262783871]
 layout_mode = 0
@@ -297,13 +301,15 @@ offset_bottom = 719.0
 position = Vector2(99, 134.5)
 shape = SubResource("RectangleShape2D_50glp")
 
-[node name="Label" type="Label" parent="UI/DiscardAreaDisplay" unique_id=1322975930]
+[node name="DiscardLabel" type="Label" parent="UI/DiscardAreaDisplay" unique_id=1322975930]
 layout_mode = 0
 offset_left = 2.0
 offset_top = 2.0
-offset_right = 107.0
+offset_right = 200.0
 offset_bottom = 25.0
-text = "DISCARD PILE"
+theme_override_font_sizes/font_size = 24
+text = "0"
+horizontal_alignment = 1
 
 [node name="PlayStackArea" type="ReferenceRect" parent="UI" unique_id=1035347282]
 layout_mode = 0
@@ -783,9 +789,9 @@ buy_time = 1.0
 [node name="HandArea" type="ReferenceRect" parent="UI/OpponentArea" unique_id=783388421]
 layout_mode = 0
 offset_left = 310.0
-offset_top = 2.0
+offset_top = -32.0
 offset_right = 942.0
-offset_bottom = 202.0
+offset_bottom = 168.0
 mouse_filter = 2
 
 [node name="DataDisplay" type="VBoxContainer" parent="UI/OpponentArea" unique_id=771204521]
@@ -891,10 +897,10 @@ vertical_alignment = 1
 
 [node name="DeckArea" type="TextureRect" parent="UI/OpponentArea" unique_id=959635982]
 layout_mode = 0
-offset_left = 44.0
-offset_top = 45.4
-offset_right = 156.0
-offset_bottom = 224.6
+offset_left = 42.0
+offset_top = 15.0
+offset_right = 154.0
+offset_bottom = 194.20001
 mouse_filter = 2
 texture = ExtResource("27_34hf4")
 expand_mode = 1
@@ -902,18 +908,20 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/OpponentArea/DeckArea" unique_id=252357913]
 layout_mode = 0
-offset_left = -42.0
-offset_top = 199.6
-offset_right = 63.0
-offset_bottom = 222.6
+offset_left = 4.0
+offset_top = 178.6
+offset_right = 109.0
+offset_bottom = 211.6
+theme_override_font_sizes/font_size = 24
 text = "DECK"
+horizontal_alignment = 1
 
 [node name="DiscardArea" type="TextureRect" parent="UI/OpponentArea" unique_id=2077002974]
 layout_mode = 0
-offset_left = 1123.0
-offset_top = 46.4
-offset_right = 1235.0
-offset_bottom = 225.6
+offset_left = 1129.0
+offset_top = 19.0
+offset_right = 1241.0
+offset_bottom = 198.20001
 mouse_filter = 2
 texture = ExtResource("27_34hf4")
 expand_mode = 1
@@ -921,11 +929,13 @@ stretch_mode = 5
 
 [node name="Label" type="Label" parent="UI/OpponentArea/DiscardArea" unique_id=1901610395]
 layout_mode = 0
-offset_left = -42.0
-offset_top = 199.6
-offset_right = 63.0
-offset_bottom = 222.6
+offset_left = -30.0
+offset_top = 177.0
+offset_right = 139.0
+offset_bottom = 210.0
+theme_override_font_sizes/font_size = 24
 text = "DISCARD PILE"
+horizontal_alignment = 1
 
 [node name="Banner" type="Label" parent="UI/OpponentArea" unique_id=1913214966]
 z_index = 60

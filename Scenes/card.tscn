@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bnur7n2fllrdy" path="res://Scripts/Cards/card.gd" id="1_wf8id"]
 [ext_resource type="StyleBox" path="res://Assets/UI/card_glow.tres" id="2_wf8id"]
+[ext_resource type="StyleBox" path="res://Assets/UI/card_shadow.tres" id="3_shadow"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]
 size = Vector2(140, 250)
@@ -16,6 +17,15 @@ scale = Vector2(0.7, 0.7)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=69030140]
 position = Vector2(-0.5, 0.5)
 shape = SubResource("RectangleShape2D_0xm2m")
+
+[node name="Shadow" type="Panel" parent="." unique_id=831604276]
+show_behind_parent = true
+offset_left = -66.0
+offset_top = -106.0
+offset_right = 74.0
+offset_bottom = 118.0
+mouse_filter = 2
+theme_override_styles/panel = ExtResource("3_shadow")
 
 [node name="PlayableGlow" type="Panel" parent="." unique_id=831604275]
 visible = false

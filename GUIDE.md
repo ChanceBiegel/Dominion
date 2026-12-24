@@ -13,6 +13,8 @@
 | Sounds and music | `Scenes/audio_manager.tscn` |
 | Your hand, deck, discard pile and played cards | `Scripts/Cards/card_manager.gd` |
 | Dragging and hovering a card | `Scripts/Cards/card.gd` |
+| The curve of both hands | `Scripts/Cards/hand_fan.gd` |
+| The shadow under the cards | `Assets/UI/card_shadow.tres` (no code) |
 | What the opponent decides | `Scripts/Opponent/ai_player.gd` |
 | How the opponent's turn looks, and how fast it goes | `Scripts/Opponent/opponent_view.gd`, or `OpponentArea` in the Inspector |
 | Labels and buttons during a game | `Scripts/UI/ui_manager.gd` |
