@@ -1,5 +1,37 @@
 # Guide to the code
 
+## How the scripts connect
+
+Purple is your side, green is the opponent's, and gray is shared. A solid arrow means "calls or
+starts", a dashed arrow means "extends". The screens in `Scripts/UI` are left out, except `UIManager`.
+
+```mermaid
+flowchart TB
+    UI["<b>UIManager</b><br/>Labels and buttons"] --> GM["<b>GameManager</b><br/>Turns and phases"]
+    GM --> HP["<b>HumanPlayer</b><br/>You"]
+    GM --> OC["<b>OpponentController</b><br/>Runs its turn"]
+    HP --> CM["<b>CardManager</b><br/>Moves your cards"]
+    CM --> C["<b>Card</b><br/>One you can drag"]
+    OC --> AI["<b>AIPlayer</b><br/>Cards and decisions"]
+    AI --> OV["<b>OpponentView</b><br/>Shows its cards"]
+    OV --> CV["<b>CardVisual</b><br/>Only a picture"]
+    HP -. extends .-> P["<b>Player</b><br/>Money and actions"]
+    AI -. extends .-> P
+    C --> CD["<b>CardData</b><br/>Cost, image, effects"]
+    CV --> CD
+    CD --> E["<b>Effects</b><br/>What a card does"]
+    E ~~~ SM["<b>ShopManager</b><br/>Used everywhere"]
+    E ~~~ DB["<b>CardDB</b><br/>Used everywhere"]
+    E ~~~ AM["<b>AudioManager</b><br/>Used everywhere"]
+
+    classDef you fill:#dcd9fb,stroke:#534ab7,color:#26215c
+    classDef opponent fill:#c9eedf,stroke:#0f6e56,color:#04342c
+    classDef shared fill:#efefef,stroke:#5e5e5e,color:#2c2c2c
+    class HP,CM,C you
+    class OC,AI,OV,CV opponent
+    class UI,GM,P,CD,E,SM,DB,AM shared
+```
+
 ## Where do I change...
 
 | I want to change... | Look in |
