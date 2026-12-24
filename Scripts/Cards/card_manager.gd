@@ -1,4 +1,5 @@
-extends Node
+class_name CardManager extends Node
+## Your cards on the table: hand, deck, discard pile and the played cards.
 
 # Set in the Inspector (select CardManager), so renaming or moving these nodes is safe.
 # The first three are Control, so any kind of rect or panel works.
@@ -32,16 +33,14 @@ const REVEAL_SPOT := Vector2(75, 345)  # cards revealed from your deck lie here,
 const REVEAL_SPACING := Vector2(115, 0)
 var revealed: Array[Card] = []
 var draws_waiting: int = 0  # draws that are waiting for the discard pile to be reshuffled
-signal card_played(card: Card)
 signal playable_cards_updated  # your hand, or which cards in it you can play, may have changed
 
 func _ready() -> void:
-	GameManager.human = self
+	GameManager.human.card_manager = self
 	GameManager.busy_changed.connect(update_playable_glow)
 	GameManager.cleanup_started.connect(clean_up_cards)
 	GameManager.phase_entered.connect(update_playable_glow.unbind(1))
-	GameManager.actions_changed.connect(update_playable_glow.unbind(1))
-	card_played.connect(GameManager._on_card_played)
+	GameManager.human.actions_changed.connect(update_playable_glow.unbind(1))
 	ShopManager.card_bought.connect(_on_card_bought)
 	hand_center = hand_area.global_position
 	discard_center = discard_area.global_position + discard_area.size / 2
@@ -57,7 +56,7 @@ func _ready() -> void:
 	for c in cards_in_deck:
 		c.global_position = deck_center  # the starting deck is simply there, it doesn't fly in
 	cards_in_deck.shuffle()
-	GameManager.set_vp(count_victory_points())
+	GameManager.human.set_vp(count_victory_points())
 	await get_tree().create_timer(0.5).timeout  # let the game finish loading before dealing
 	draw_cards(5)
 
@@ -77,7 +76,7 @@ func set_card_positions(new_cards: Array[Card] = []) -> void:
 		var card := cards_in_hand[i]
 		if card.is_dragging:
 			continue
-		var target = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
+		var target: Vector2 = hand_center - ((CARD_OFFSET/hand_size) / 2) * (hand_size - 1) + (CARD_OFFSET/hand_size) * i
 		card.z_index = i
 		var new_index := new_cards.find(card)
 		if new_index >= 0:
@@ -145,7 +144,7 @@ func can_play(card: Card) -> bool:
 	if GameManager.busy:
 		return false  # the previous card isn't finished yet
 	if GameManager.current_phase == GameManager.Phase.ACTION:
-		return card.card_type == CardData.CardType.ACTION and GameManager.actions > 0
+		return card.card_type == CardData.CardType.ACTION and GameManager.human.actions > 0
 	if GameManager.current_phase == GameManager.Phase.BUY:
 		return card.card_type == CardData.CardType.TREASURE
 	return false  # cleanup phase: nothing can be played
@@ -200,7 +199,7 @@ func nearest_hand_slot(x: float, count: int) -> int:
 ## delay only holds back the picture; the card counts as played straight away.
 func play_card(card: Card, delay: float = 0.0) -> void:
 	_put_in_play(card, delay)
-	card_played.emit(card)
+	GameManager.human.play(card.card_data)
 	update_highlights()
 
 func _put_in_play(card: Card, delay: float = 0.0) -> void:
@@ -258,7 +257,7 @@ func move_card_to_deck(card: Card):
 	card.card_image.texture = CARDBACK  # after move_card, which turns the card face up
 	
 ## Flies a card to target, face up. With a delay it waits first; on_start runs as it leaves.
-func move_card(card, target, tween_time: float, delay: float = 0.0, on_start: Callable = Callable()):
+func move_card(card: Card, target: Vector2, tween_time: float, delay: float = 0.0, on_start: Callable = Callable()) -> void:
 	if card.move_tween:
 		card.move_tween.kill()
 	card.move_tween = card.create_tween()
@@ -267,7 +266,7 @@ func move_card(card, target, tween_time: float, delay: float = 0.0, on_start: Ca
 		card.move_tween.tween_callback(_start_move.bind(card, on_start))
 	else:
 		_start_move(card, on_start)
-	var t = card.move_tween.tween_property(card, "global_position", target, tween_time)
+	var t := card.move_tween.tween_property(card, "global_position", target, tween_time)
 	t.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
 func _start_move(card: Card, on_start: Callable) -> void:
@@ -331,9 +330,9 @@ func _on_card_bought(id) -> void:
 	move_card(card, discard_center, MOVE_TWEEN_TIME)  # no card flick: AudioManager plays the buy sound
 	cards_in_discard_pile.append(card)
 	card.z_index = cards_in_discard_pile.size() - 1
-	GameManager.set_vp(count_victory_points())
+	GameManager.human.set_vp(count_victory_points())
 
-# --- used by card effects, through GameManager ----------------------------------------
+# --- used by card effects, through HumanPlayer ----------------------------------------
 # Effects only know the CardData; here we find a real card in your hand that matches it.
 
 func get_hand() -> Array[CardData]:
@@ -379,7 +378,7 @@ func trash_from_hand(cards: Array[CardData]) -> void:
 		if card:
 			_trash(card)
 	set_card_positions()
-	GameManager.set_vp(count_victory_points())
+	GameManager.human.set_vp(count_victory_points())
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
 ## The card turns red, fades away and is gone for good.
@@ -424,7 +423,7 @@ func gain_card(id: StringName, place: EffectResource.Place) -> void:
 		_:
 			cards_in_discard_pile.append(card)
 			move_card_to_discard(card)
-	GameManager.set_vp(count_victory_points())
+	GameManager.human.set_vp(count_victory_points())
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
 ## Turns over the top cards of your deck. Always call finish_reveal() afterwards.
@@ -458,7 +457,7 @@ func finish_reveal(trashed: Array[CardData], put_back: Array[CardData] = []) -> 
 		cards_in_discard_pile.append(card)
 		move_card_to_discard(card)
 	revealed.clear()
-	GameManager.set_vp(count_victory_points())
+	GameManager.human.set_vp(count_victory_points())
 	await get_tree().create_timer(MOVE_TWEEN_TIME).timeout
 
 ## Lays a card from your hand with the revealed cards, until finish_reveal() (Library).
@@ -499,7 +498,7 @@ func play_extra(data: CardData, times: int) -> void:
 		if i > 0:
 			AudioManager.play_action_card(data)
 		await get_tree().create_timer(0.4).timeout  # time to see what is being played
-		await data.play(GameManager)
+		await data.play(GameManager.human)
 
 # ----------------------------------------------------------------------------------------
 

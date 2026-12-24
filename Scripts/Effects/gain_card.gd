@@ -4,5 +4,5 @@ class_name GainCard extends EffectResource
 @export var card_id: StringName
 @export var place: Place = Place.DISCARD  ## Where the card goes.
 
-func on_card_played(manager: Node):
-	await manager.gain_card(card_id, place)
+func on_card_played(player: Player):
+	await player.gain_card(card_id, place)

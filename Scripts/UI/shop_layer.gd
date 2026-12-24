@@ -1,4 +1,5 @@
-extends CanvasLayer  # attach to your ShopLayer
+class_name ShopLayer extends CanvasLayer
+## The shop screen: shows the piles and lets you buy cards.
 
 @export var slot_buttons: Array[TextureButton]  # drag the 10 buttons in, in order
 @export var basic_card_buttons: Array[TextureButton]
@@ -28,8 +29,8 @@ func _ready() -> void:
 		button.mouse_entered.connect(_set_hovered.bind(button, true))
 		button.mouse_exited.connect(_set_hovered.bind(button, false))
 	GameManager.phase_entered.connect(update_glows.unbind(1))
-	GameManager.money_changed.connect(update_glows.unbind(1))
-	GameManager.purchases_changed.connect(update_glows.unbind(1))
+	GameManager.human.money_changed.connect(update_glows.unbind(1))
+	GameManager.human.purchases_changed.connect(update_glows.unbind(1))
 	ShopManager.supply_changed.connect(update_glows.unbind(1))
 	refresh()
 

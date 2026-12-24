@@ -3,8 +3,8 @@ class_name MilitiaAttack extends EffectResource
 
 @export var hand_size: int = 3
 
-func on_card_played(manager: Node):
-	var victim: Node = await get_victim(manager)
+func on_card_played(player: Player):
+	var victim: Player = await get_victim(player)
 	if victim == null:
 		return
 	var hand: Array[CardData] = victim.get_hand()

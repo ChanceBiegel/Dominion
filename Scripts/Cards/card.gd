@@ -1,6 +1,6 @@
 class_name Card extends Area2D
 
-@onready var card_manager: Node = $".."
+@onready var card_manager: CardManager = $".."
 @export var hover_lift: float = 20.0  # how far the card rises when hovered, in pixels
 @export var hover_time: float = 0.15  # how long the rise takes, in seconds
 var lift_tween: Tween

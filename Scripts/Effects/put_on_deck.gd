@@ -3,11 +3,11 @@ class_name PutOnDeck extends EffectResource
 
 @export var amount: int = 1
 
-func on_card_played(manager: Node):
-	var hand: Array[CardData] = manager.get_hand()
+func on_card_played(player: Player):
+	var hand: Array[CardData] = player.get_hand()
 	var count := mini(amount, hand.size())
 	if count == 0:
 		return
-	var chosen: Array[CardData] = await manager.choose_cards(
+	var chosen: Array[CardData] = await player.choose_cards(
 			"Put a card from your hand onto your deck", hand, count, count, &"topdeck")
-	await manager.put_on_deck(chosen)
+	await player.put_on_deck(chosen)

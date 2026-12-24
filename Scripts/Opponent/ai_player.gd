@@ -1,10 +1,8 @@
-class_name AIPlayer extends Node
+class_name AIPlayer extends Player
 ## The opponent's cards and decisions. There are no visuals in this file.
 ##
-## It extends Node (not RefCounted) because CardData.play(manager: Node) expects a Node.
-## Card effects call add_money(), add_actions(), draw_cards() ... on whatever object they
-## are given, so passing this object to card.play(self) makes every existing card work
-## for the opponent without changing any effect script.
+## Its coins, actions and buys are in Player (player.gd), just like yours. card.play(self)
+## lets the effects of a card work for the opponent.
 
 const HAND_SIZE := 5
 
@@ -15,12 +13,6 @@ var in_play: Array[CardData] = []
 var _revealed: Array[CardData] = []
 var _reveal_shown: bool = false  # you can see the revealed cards right now
 var view: OpponentView  # shows what happens; set by OpponentController. Without it the opponent plays unseen.
-
-var money: int = 0
-var actions: int = 1
-var purchases: int = 1
-var silver_bonus: int = 0  # extra coins for the first Silver played this turn (Merchant)
-var silver_played: bool = false
 
 
 # --- setup -------------------------------------------------------------------------
@@ -35,36 +27,12 @@ func setup_starting_deck() -> void:
 	for _i in 3:
 		deck.append(CardDB.get_card(&"estate"))
 	deck.shuffle()
-	_reset_turn_resources()
+	reset_turn_resources()
 	_draw(HAND_SIZE)
 
 
-func _reset_turn_resources() -> void:
-	money = 0
-	actions = 1
-	purchases = 1
-	silver_bonus = 0
-	silver_played = false
-
-
-# --- the interface card effects talk to ---------------------------------------------
-# (same names as the ones GameManager offers to the human player)
-
-func add_money(amount: int) -> void:
-	money += amount
-
-
-func add_actions(amount: int) -> void:
-	actions += amount
-
-
-func decrease_actions(amount: int) -> void:
-	actions -= amount
-
-
-func increase_purchases(amount: int) -> void:
-	purchases += amount
-
+# --- what card effects can do with the opponent's cards -------------------------------
+# The opponent's versions of the functions in player.gd.
 
 func draw_cards(amount: int) -> void:
 	_draw(amount)
@@ -96,8 +64,8 @@ func get_hand() -> Array[CardData]:
 
 
 ## The player that the opponent's attacks hit: you.
-func get_opponent() -> Node:
-	return GameManager
+func get_opponent() -> Player:
+	return GameManager.human
 
 
 ## `purpose` tells what will happen to the cards, so the opponent can pick sensibly.
@@ -169,7 +137,7 @@ func discard_from_hand(cards: Array[CardData]) -> void:
 func trash_from_hand(cards: Array[CardData]) -> void:
 	for card in cards:
 		hand.erase(card)
-	GameManager.set_opponent_vp(count_victory_points())
+	set_vp(count_victory_points())
 	await _show_move(cards, &"hand", &"trash")
 
 
@@ -197,7 +165,7 @@ func gain_card(id: StringName, place: EffectResource.Place) -> void:
 			to = &"deck"
 		_:
 			discard.append(card)
-	GameManager.set_opponent_vp(count_victory_points())
+	set_vp(count_victory_points())
 	await _show_move([card] as Array[CardData], &"shop", to)
 
 
@@ -225,7 +193,7 @@ func finish_reveal(trashed: Array[CardData], put_back: Array[CardData] = []) -> 
 	var discarded: Array[CardData] = _revealed.duplicate()
 	discard.append_array(discarded)
 	_revealed.clear()
-	GameManager.set_opponent_vp(count_victory_points())
+	set_vp(count_victory_points())
 	var was_shown := _reveal_shown
 	_reveal_shown = false
 	if was_shown:
@@ -300,10 +268,6 @@ func play_extra(card: CardData, times: int) -> void:
 		await card.play(self)
 
 
-func add_silver_bonus(amount: int) -> void:
-	silver_bonus += amount
-
-
 ## Cards that do nothing in the hand.
 func _is_junk(card: CardData) -> bool:
 	return card.type == CardData.CardType.VICTORY or card.type == CardData.CardType.CURSE
@@ -328,11 +292,9 @@ func play(card: CardData) -> void:
 	hand.erase(card)
 	in_play.append(card)
 	if card.type == CardData.CardType.ACTION:
-		actions -= 1
+		decrease_actions(1)
 	await card.play(self)
-	if card.id == &"silver" and not silver_played:
-		silver_played = true
-		money += silver_bonus
+	check_silver_bonus(card)
 
 
 ## Adds a bought card to the discard pile and pays for it.
@@ -342,8 +304,8 @@ func record_purchase(id: StringName) -> CardData:
 	if data == null:
 		return null
 	discard.append(data)
-	money -= data.cost
-	purchases -= 1
+	decrease_money(data.cost)
+	decrease_purchases(1)
 	return data
 
 
@@ -353,7 +315,7 @@ func cleanup() -> void:
 	discard.append_array(in_play)
 	hand.clear()
 	in_play.clear()
-	_reset_turn_resources()
+	reset_turn_resources()
 	_draw(HAND_SIZE)
 
 

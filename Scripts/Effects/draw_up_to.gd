@@ -4,18 +4,18 @@ class_name DrawUpTo extends EffectResource
 
 @export var hand_size: int = 7
 
-func on_card_played(manager: Node):
-	while manager.get_hand().size() < hand_size:
-		var before: int = manager.get_hand().size()
-		await manager.draw_cards(1)
-		var hand: Array[CardData] = manager.get_hand()
+func on_card_played(player: Player):
+	while player.get_hand().size() < hand_size:
+		var before: int = player.get_hand().size()
+		await player.draw_cards(1)
+		var hand: Array[CardData] = player.get_hand()
 		if hand.size() == before:
 			break  # no cards left to draw
 		var card: CardData = hand.back()
 		if card.type != CardData.CardType.ACTION:
 			continue
-		var kept: Array[CardData] = await manager.choose_cards(
+		var kept: Array[CardData] = await player.choose_cards(
 				"Pick %s to keep it, or skip it" % card.get_title(), [card] as Array[CardData], 0, 1, &"library")
 		if kept.is_empty():
-			await manager.set_aside(card)
-	await manager.finish_reveal([] as Array[CardData])
+			await player.set_aside(card)
+	await player.finish_reveal([] as Array[CardData])

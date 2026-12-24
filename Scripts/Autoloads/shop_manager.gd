@@ -32,8 +32,8 @@ func try_buy(card_id: StringName) -> void:
 		print(problem)
 		return
 	take_from_supply(card_id)
-	GameManager.decrease_money(CardDB.get_card(card_id).cost)
-	GameManager.decrease_purchases(1)
+	GameManager.human.decrease_money(CardDB.get_card(card_id).cost)
+	GameManager.human.decrease_purchases(1)
 	card_bought.emit(card_id)
 
 ## The one place with the buying rules: used by try_buy and by the glow in the shop.
@@ -44,14 +44,14 @@ func can_buy(card_id: StringName) -> bool:
 func why_not_buy(card_id: StringName) -> String:
 	if GameManager.current_phase != GameManager.Phase.BUY:
 		return "Not in buy phase"
-	if GameManager.purchases < 1:
+	if GameManager.human.purchases < 1:
 		return "No more purchases"
 	var card := CardDB.get_card(card_id)
 	if card == null:
 		return "Unknown card"
 	if not has_stock(card_id):
 		return "No more stock of " + str(card_id)
-	if card.cost > GameManager.money:
+	if card.cost > GameManager.human.money:
 		return "Not enough money"
 	return ""
 

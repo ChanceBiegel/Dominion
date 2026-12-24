@@ -3,7 +3,7 @@ class_name OpponentGainsCard extends EffectResource
 
 @export var card_id: StringName = &"curse"
 
-func on_card_played(manager: Node):
-	var victim: Node = await get_victim(manager)
+func on_card_played(player: Player):
+	var victim: Player = await get_victim(player)
 	if victim:
 		await victim.gain_card(card_id, Place.DISCARD)

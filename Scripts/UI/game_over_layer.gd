@@ -9,8 +9,8 @@ func _ready() -> void:
 
 
 func _on_game_over() -> void:
-	var you := GameManager.vp
-	var them := GameManager.opponent_vp
+	var you: int = GameManager.human.vp
+	var them: int = GameManager.opponent.vp
 	var result := "It's a tie!"
 	if you > them:
 		result = "You win!"

@@ -6,7 +6,7 @@ extends Node
 @export var vp_label: Label
 @export var buys_label: Label
 @export var rules_layer: CanvasLayer
-@export var shop_layer: CanvasLayer
+@export var shop_layer: ShopLayer
 @export var shop_money_label: Label
 @export var shop_buys_label: Label
 @export var game_over_layer: CanvasLayer
@@ -14,7 +14,7 @@ extends Node
 @export var btn_next_phase: Button
 @export var btn_play_all_money: Button
 @export var next_phase_glow: Panel
-@export var card_manager: Node
+@export var card_manager: CardManager
 
 
 func _ready() -> void:
@@ -24,21 +24,21 @@ func _ready() -> void:
 	game_over_layer.visible = false
 	btn_next_phase.pressed.connect(GameManager.next_phase)
 	GameManager.game_over.connect(_on_game_over)
-	GameManager.money_changed.connect(_on_money_changed)
-	GameManager.actions_changed.connect(_on_actions_changed)
-	GameManager.vp_changed.connect(_on_vp_changed)
-	GameManager.purchases_changed.connect(_on_purchases_changed)
+	GameManager.human.money_changed.connect(_on_money_changed)
+	GameManager.human.actions_changed.connect(_on_actions_changed)
+	GameManager.human.vp_changed.connect(_on_vp_changed)
+	GameManager.human.purchases_changed.connect(_on_purchases_changed)
 	GameManager.phase_entered.connect(_on_phase_entered)
 	# The signals only fire on changes, so show the starting numbers here.
-	_on_money_changed(GameManager.money)
-	_on_actions_changed(GameManager.actions)
-	_on_purchases_changed(GameManager.purchases)
+	_on_money_changed(GameManager.human.money)
+	_on_actions_changed(GameManager.human.actions)
+	_on_purchases_changed(GameManager.human.purchases)
 	btn_play_all_money.visible = false
 	next_phase_glow.visible = false
 	card_manager.playable_cards_updated.connect(_update_next_phase_glow)
 	GameManager.phase_entered.connect(_update_next_phase_glow.unbind(1))
-	GameManager.money_changed.connect(_update_next_phase_glow.unbind(1))
-	GameManager.purchases_changed.connect(_update_next_phase_glow.unbind(1))
+	GameManager.human.money_changed.connect(_update_next_phase_glow.unbind(1))
+	GameManager.human.purchases_changed.connect(_update_next_phase_glow.unbind(1))
 
 ## Green glow on the next phase button when there is nothing left to do in this phase.
 func _update_next_phase_glow() -> void:
@@ -51,7 +51,7 @@ func _nothing_left_to_do() -> bool:
 		GameManager.Phase.ACTION:
 			return not card_manager.has_playable_card()
 		GameManager.Phase.BUY:
-			if GameManager.purchases < 1:
+			if GameManager.human.purchases < 1:
 				return true  # more money is no use anymore
 			return not card_manager.has_playable_card() and not ShopManager.can_spend_money()
 	return false  # cleanup or the opponent's turn: the button can't be clicked

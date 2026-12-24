@@ -1,8 +1,8 @@
 class_name BureaucratAttack extends EffectResource
 ## The other player puts a Victory card from their hand onto their deck, if they have one.
 
-func on_card_played(manager: Node):
-	var victim: Node = await get_victim(manager)
+func on_card_played(player: Player):
+	var victim: Player = await get_victim(player)
 	if victim == null:
 		return
 	var options: Array[CardData] = []

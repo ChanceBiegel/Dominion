@@ -3,5 +3,5 @@ class_name SilverBonus extends EffectResource
 
 @export var amount: int = 0
 
-func on_card_played(manager: Node):
-	manager.add_silver_bonus(amount)
+func on_card_played(player: Player):
+	player.add_silver_bonus(amount)

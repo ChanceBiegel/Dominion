@@ -2,5 +2,5 @@ class_name AddActions extends EffectResource
 
 @export var amount: int
 
-func on_card_played(manager: Node):
-	manager.add_actions(amount)
+func on_card_played(player: Player):
+	player.add_actions(amount)

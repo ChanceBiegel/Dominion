@@ -7,7 +7,8 @@
 | A card's cost, image, sound or effects | `Resources/Cards` (no code) |
 | How much an effect does (draw 2 or 3 cards) | `Resources/Effects` (no code) |
 | What an effect does | `Scripts/Effects` |
-| Turns, phases, money, actions, buys | `Scripts/Autoloads/game_manager.gd` |
+| Money, actions, buys, and what else effects can ask of a player | `Scripts/player.gd` |
+| Turns, phases and the end of the game | `Scripts/Autoloads/game_manager.gd` |
 | Shop stock and buying rules | `Scripts/Autoloads/shop_manager.gd` |
 | Sounds and music | `Scenes/audio_manager.tscn` |
 | Your hand, deck, discard pile and played cards | `Scripts/Cards/card_manager.gd` |
@@ -31,20 +32,26 @@
 
 ## What happens when you play a card
 
-1. You drop a `Card` on the mat. `card_manager.gd` puts it in the row and sends the signal `card_played`.
-2. `game_manager.gd` takes one action and calls `play()` on the card's `CardData`.
+1. You drop a `Card` on the mat. `card_manager.gd` puts it in the row and calls `play()` on you, the `HumanPlayer`.
+2. `human_player.gd` takes one action and calls `play()` on the card's `CardData`.
 3. `CardData` runs its effects from top to bottom.
 4. An effect calls functions such as `add_money()` or `draw_cards()`.
-5. `game_manager.gd` sends signals such as `money_changed`, and `ui_manager.gd` updates the labels.
+5. The player (`player.gd`) sends signals such as `money_changed`, and `ui_manager.gd` updates the labels.
 
 ## The two players
 
-An effect gets a `manager`: the player who plays the card. That is `GameManager` for you and
-an `AIPlayer` for the opponent. Both have the same functions, so an effect works for both.
+An effect gets a `player`: the one who plays the card. There are two:
 
-`GameManager` passes everything about your cards on to `card_manager.gd`. So if you want effects
-to do something completely new with cards, add a function with the same name in three places:
-`game_manager.gd`, `card_manager.gd` and `ai_player.gd`.
+- **You** are a `HumanPlayer` (`Scripts/human_player.gd`). It passes everything about your cards on to `card_manager.gd`.
+- **The opponent** is an `AIPlayer` (`Scripts/Opponent/ai_player.gd`).
+
+Other scripts reach them with `GameManager.human` and `GameManager.opponent`, for example
+`GameManager.human.money`.
+
+Both extend `Player` (`Scripts/player.gd`). That script lists everything an effect can ask, so
+every effect works for both. To let effects do something completely new, add a function to
+`player.gd`, and then your own version of it in `human_player.gd` (often with the real work in
+`card_manager.gd`) and in `ai_player.gd`.
 
 The opponent is split in three:
 
@@ -72,9 +79,9 @@ listed in `choose_buy()` in `ai_player.gd`.
    @export var cards: int = 1
    @export var money: int = 1
 
-   func on_card_played(manager: Node):
-   	manager.add_money(money)
-   	await manager.draw_cards(cards)
+   func on_card_played(player: Player):
+   	player.add_money(money)
+   	await player.draw_cards(cards)
    ```
 
 2. In `Resources/Effects`, choose **Create New > Resource**, pick `DrawAndPay` and fill in the numbers.
@@ -82,7 +89,7 @@ listed in `choose_buy()` in `ai_player.gd`.
 
 Use `await` for everything that moves or chooses cards. The game then waits until it is done.
 
-What an effect can call on `manager`:
+Type `player.` and Godot shows what you can use. The most important ones:
 
 | Function | What it does |
 |---|---|
@@ -95,7 +102,7 @@ What an effect can call on `manager`:
 | `await put_on_deck(cards)` | Put cards from the hand on the deck |
 | `await gain_card(&"silver", Place.DISCARD)` | Take a card from the shop for free |
 
-For an attack, start with `var victim: Node = await get_victim(manager)` and stop if it is `null`.
+For an attack, start with `var victim: Player = await get_victim(player)` and stop if it is `null`.
 Moat is then taken care of. `militia_attack.gd` is a good example.
 
 ## Good to know

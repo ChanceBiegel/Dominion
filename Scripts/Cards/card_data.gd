@@ -30,7 +30,7 @@ func get_points(card_count: int) -> int:
 		return victory_points + floori(float(card_count) / cards_per_point)
 	return victory_points
 
-func play(manager: Node) -> void:
+func play(player: Player) -> void:
 	for e in effects:
 		@warning_ignore("redundant_await")
-		await e.on_card_played(manager)  # some effects wait for you to choose cards
+		await e.on_card_played(player)  # some effects wait for you to choose cards

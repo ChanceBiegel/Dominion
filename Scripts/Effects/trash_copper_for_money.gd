@@ -3,12 +3,12 @@ class_name TrashCopperForMoney extends EffectResource
 
 @export var amount: int = 0
 
-func on_card_played(manager: Node):
+func on_card_played(player: Player):
 	var copper := CardDB.get_card(&"copper")
-	if copper not in manager.get_hand():
+	if copper not in player.get_hand():
 		return
-	var chosen: Array[CardData] = await manager.choose_cards(
+	var chosen: Array[CardData] = await player.choose_cards(
 			"Pick the Copper to trash it for %d coins, or skip" % amount, [copper] as Array[CardData], 0, 1, &"yes")
 	if not chosen.is_empty():
-		await manager.trash_from_hand(chosen)
-		manager.add_money(amount)
+		await player.trash_from_hand(chosen)
+		player.add_money(amount)

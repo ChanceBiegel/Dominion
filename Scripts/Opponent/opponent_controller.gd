@@ -18,7 +18,7 @@ func _ready() -> void:
 	ai.view = view
 	GameManager.announcer = _announce
 	GameManager.busy_changed.connect(_on_busy_changed)
-	GameManager.set_opponent_vp(ai.count_victory_points())
+	ai.set_vp(ai.count_victory_points())
 	GameManager.opponent_turn_started.connect(take_turn)
 
 
@@ -62,7 +62,7 @@ func take_turn() -> void:
 			break
 		ShopManager.take_from_supply(id)  # this also plays the buy sound
 		var bought := ai.record_purchase(id)
-		GameManager.set_opponent_vp(ai.count_victory_points())
+		ai.set_vp(ai.count_victory_points())
 		await view.buy_card(bought)
 		view.sync(ai)
 		await _rest()
