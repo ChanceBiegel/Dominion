@@ -1,16 +1,16 @@
 [gd_scene format=3 uid="uid://by0u7opmswp2c"]
 
-[ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_356ba"]
 [ext_resource type="Script" uid="uid://dpne8lyn18y7r" path="res://Scenes/game.gd" id="1_iyesh"]
 [ext_resource type="Script" uid="uid://b3dppmhmj6ote" path="res://Scripts/ui_manager.gd" id="2_i4lct"]
 [ext_resource type="Script" uid="uid://ypr73ag3cik8" path="res://Scripts/card_manager.gd" id="3_iyesh"]
-[ext_resource type="Texture2D" uid="uid://fum8sspyefeu" path="res://Assets/UI/dominion-boards/hand-area-walnut.png" id="4_i1pr2"]
 [ext_resource type="Texture2D" uid="uid://cvdvqfabgw3ku" path="res://Assets/UI/dominion-tokens/action/action-token-128.png" id="5_4f4ik"]
 [ext_resource type="Script" uid="uid://b8m0ddu3mf1be" path="res://Scripts/token_tooltip.gd" id="6_khs3t"]
 [ext_resource type="Texture2D" path="res://Assets/UI/dominion-tokens/coin-token.tres" id="7_0iyqm"]
 [ext_resource type="Texture2D" uid="uid://sjunfsu70v6b" path="res://Assets/UI/dominion-tokens/buys/buys-token-128.png" id="8_jn8rg"]
 [ext_resource type="Texture2D" uid="uid://bhprp5yjoguox" path="res://Assets/UI/dominion-tokens/victory/victory-token-128.png" id="9_umnjm"]
-[ext_resource type="Texture2D" uid="uid://d4afl5ax37g30" path="res://Assets/UI/dominion-boards/play-area-oak.png" id="10_4eqlp"]
+[ext_resource type="Shader" uid="uid://dtkep5v46x0n0" path="res://Assets/UI/table/table_mat.gdshader" id="10_mat"]
+[ext_resource type="Shader" uid="uid://b8lyiburi33in" path="res://Assets/UI/table/table.gdshader" id="10_table"]
+[ext_resource type="Texture2D" uid="uid://d11t7qa8y6au3" path="res://Assets/UI/dominion-boards/play-area-oak-seamless-wood.png" id="10_wood"]
 [ext_resource type="Script" uid="uid://dmawxhakhe446" path="res://Scripts/RulebookManager.gd" id="11_18uti"]
 [ext_resource type="Texture2D" uid="uid://b6qjyum4kgcn2" path="res://Assets/Rulebook/p01.png" id="12_khy6b"]
 [ext_resource type="StyleBox" uid="uid://p36bfad8vuj7" path="res://Assets/UI/next_phase_glow.tres" id="13_pti6k"]
@@ -31,6 +31,20 @@
 [ext_resource type="PackedScene" path="res://Scenes/choice_layer.tscn" id="28_i4lct"]
 [ext_resource type="Script" uid="uid://dlgmu38mi8fog" path="res://Scripts/opponent_controller.gd" id="28_jamva"]
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_table"]
+shader = ExtResource("10_table")
+shader_parameter/wood_tint = Color(0.72, 0.72, 0.72, 1)
+shader_parameter/middle_light = 1.12
+shader_parameter/corner_light = 0.42
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mat"]
+shader = ExtResource("10_mat")
+shader_parameter/cloth_color = Color(0.13, 0.21, 0.42, 1)
+shader_parameter/trim_color = Color(0.8, 0.7, 0.44, 1)
+shader_parameter/pattern_strength = 0.18
+shader_parameter/pattern_size = 40.000001425
+shader_parameter/shadow_strength = 0.70000003325
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_v1gob"]
 size = Vector2(800.5, 180.25)
 
@@ -43,7 +57,24 @@ size = Vector2(200, 269)
 [node name="Game" type="Node2D" unique_id=1203181833]
 script = ExtResource("1_iyesh")
 
-[node name="ValleyBackground" parent="." unique_id=192540533 instance=ExtResource("1_356ba")]
+[node name="TableBackground" type="CanvasLayer" parent="." unique_id=983311006]
+layer = -10
+
+[node name="Table" type="TextureRect" parent="TableBackground" unique_id=1316817826]
+material = SubResource("ShaderMaterial_table")
+offset_left = -330.0
+offset_right = 1734.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("10_wood")
+expand_mode = 1
+
+[node name="TableMat" type="ColorRect" parent="TableBackground" unique_id=41943313]
+material = SubResource("ShaderMaterial_mat")
+offset_top = 196.0
+offset_right = 1280.0
+offset_bottom = 456.0
+mouse_filter = 2
 
 [node name="UIManager" type="Node" parent="." unique_id=1232897285 node_paths=PackedStringArray("money_label", "actions_label", "vp_label", "buys_label", "rules_layer", "shop_layer", "shop_money_label", "shop_buys_label", "game_over_layer", "btn_buy_card", "btn_next_phase", "btn_play_all_money", "next_phase_glow", "card_manager")]
 script = ExtResource("2_i4lct")
@@ -92,21 +123,6 @@ position = Vector2(401, 93)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="UI/HandAreaDisplay/HandArea" unique_id=1687497886]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_v1gob")
-
-[node name="HandBoard" type="NinePatchRect" parent="UI/HandAreaDisplay" unique_id=1444041328]
-z_index = -1
-texture_filter = 4
-layout_mode = 0
-offset_left = 10.0
-offset_top = -9.0
-offset_right = 1414.0
-offset_bottom = 435.0
-scale = Vector2(0.5574, 0.45)
-texture = ExtResource("4_i1pr2")
-patch_margin_left = 104
-patch_margin_top = 104
-patch_margin_right = 104
-patch_margin_bottom = 104
 
 [node name="DataDisplay" type="ReferenceRect" parent="UI" unique_id=546502153]
 layout_mode = 0
@@ -296,19 +312,6 @@ offset_top = 214.0
 offset_right = 1023.0
 offset_bottom = 438.0
 mouse_filter = 2
-
-[node name="PlayStackBoard" type="NinePatchRect" parent="UI/PlayStackArea" unique_id=382291658]
-z_index = -1
-texture_filter = 4
-layout_mode = 0
-offset_right = 1731.0
-offset_bottom = 498.0
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("10_4eqlp")
-patch_margin_left = 104
-patch_margin_top = 104
-patch_margin_right = 104
-patch_margin_bottom = 104
 
 [node name="BtnOpenRules" type="Button" parent="UI" unique_id=1733617643]
 layout_mode = 0
@@ -784,19 +787,6 @@ offset_top = 2.0
 offset_right = 942.0
 offset_bottom = 202.0
 mouse_filter = 2
-
-[node name="HandBoard" type="NinePatchRect" parent="UI/OpponentArea/HandArea" unique_id=771204520]
-z_index = -1
-texture_filter = 4
-layout_mode = 0
-offset_right = 1404.0
-offset_bottom = 444.0
-scale = Vector2(0.45, 0.45)
-texture = ExtResource("4_i1pr2")
-patch_margin_left = 104
-patch_margin_top = 104
-patch_margin_right = 104
-patch_margin_bottom = 104
 
 [node name="DataDisplay" type="VBoxContainer" parent="UI/OpponentArea" unique_id=771204521]
 layout_mode = 0

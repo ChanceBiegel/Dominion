@@ -132,7 +132,7 @@ func on_card_released(card: Card) -> void:
 	else:
 		return_to_hand(card)
 
-## True when the card's center or the mouse pointer is over the oak board.
+## True when the card's center or the mouse pointer is over the play area on the mat.
 func is_over_play_stack(card: Card) -> bool:
 	var board := play_stack_area.get_global_rect()
 	return board.has_point(card.global_position) or board.has_point(card.get_global_mouse_position())
