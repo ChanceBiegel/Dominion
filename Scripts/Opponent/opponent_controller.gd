@@ -1,8 +1,7 @@
 extends Node
 ## Runs the opponent's turn: changes the AIPlayer's state, then waits for the
-## OpponentView to show it. Add this script to ONE plain Node named "OpponentController"
-## in the Main scene. It creates the AIPlayer itself; drag the OpponentArea node onto its
-## View slot in the Inspector.
+## OpponentView to show it. It is on the OpponentController node in Game.tscn and creates
+## the AIPlayer itself. The View slot in the Inspector holds the OpponentArea node.
 
 var ai: AIPlayer
 

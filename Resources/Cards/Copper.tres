@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cp38j0hm13b1u"]
 
-[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_1bvaa"]
-[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="1_8jyox"]
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/Effects/effect_resource.gd" id="1_1bvaa"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/Cards/card_data.gd" id="1_8jyox"]
 [ext_resource type="Resource" uid="uid://db16g1nuo42r8" path="res://Resources/Effects/AddMoney_1.tres" id="2_1bvaa"]
 [ext_resource type="Texture2D" uid="uid://cutj0y41i8llx" path="res://Assets/Basic Cards/Copper.jpg" id="3_1bvaa"]
 

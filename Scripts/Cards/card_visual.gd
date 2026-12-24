@@ -29,10 +29,6 @@ func show_back() -> void:
 	_fit()
 
 
-func set_display_height(height: float) -> void:
-	display_height = height
-
-
 ## Gold glow around the card.
 func set_glow(on: bool) -> void:
 	if _glow == null:
@@ -44,19 +40,6 @@ func set_glow(on: bool) -> void:
 	_glow.size = texture.get_size() * 1.04
 	_glow.position = -_glow.size / 2.0
 	_glow.visible = on
-
-
-## Turns the card over: squeeze to nothing, swap the picture, expand again.
-func flip_to_face(data: CardData, time: float = 0.1) -> void:
-	var squeeze := create_tween()
-	squeeze.tween_property(self, "scale:x", 0.0, time)
-	await squeeze.finished
-	show_face(data)
-	var full_width := scale.x
-	scale.x = 0.0
-	var expand := create_tween()
-	expand.tween_property(self, "scale:x", full_width, time)
-	await expand.finished
 
 
 ## Flips the card while it may be moving or growing at the same time.

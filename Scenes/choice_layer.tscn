@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Scripts/choice_layer.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/UI/choice_layer.gd" id="1_script"]
 
 [node name="ChoiceLayer" type="CanvasLayer" node_paths=PackedStringArray("title", "card_area", "btn_done")]
 layer = 5

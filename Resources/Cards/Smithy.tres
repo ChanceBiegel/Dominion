@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://cbl4fgvxk144t"]
 
-[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_gt3el"]
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/Effects/effect_resource.gd" id="1_gt3el"]
 [ext_resource type="Texture2D" uid="uid://ddhqxg3hj1v47" path="res://Assets/Base Game/Smithy.jpg" id="2_d2xs0"]
-[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_m53ge"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/Cards/card_data.gd" id="2_m53ge"]
 [ext_resource type="Resource" uid="uid://dt57q5ry84em3" path="res://Resources/Effects/DrawCards_3.tres" id="2_w55vv"]
 [ext_resource type="AudioStream" uid="uid://bqd2yhavcy5m5" path="res://Audio/SFX/Smithy.mp3" id="5_sound"]
 

@@ -1,9 +1,9 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bxbdfgb6xx0fs"]
 
-[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_1o2ku"]
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/Effects/effect_resource.gd" id="1_1o2ku"]
 [ext_resource type="Texture2D" uid="uid://dv3wjoinmoafw" path="res://Assets/Basic Cards/Gold.jpg" id="2_aa16y"]
 [ext_resource type="Resource" uid="uid://x1mpauyhynch" path="res://Resources/Effects/AddMoney_3.tres" id="2_e1lum"]
-[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_hntcy"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/Cards/card_data.gd" id="2_hntcy"]
 
 [resource]
 script = ExtResource("2_hntcy")

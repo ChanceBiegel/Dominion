@@ -15,6 +15,3 @@ func get_victim(manager: Node) -> Node:
 			await victim.block_attack(card)
 			return null
 	return victim
-
-func on_card_bought(_manager: Node):
-	pass

@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="GainCardUpTo" format=3]
 
-[ext_resource type="Script" path="res://Scripts/GainCardUpTo.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/Effects/gain_card_up_to.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")

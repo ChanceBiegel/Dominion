@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://ckhtv0img4m4s"]
 
-[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_8tpun"]
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/Effects/effect_resource.gd" id="1_8tpun"]
 [ext_resource type="Texture2D" uid="uid://ce3nrvyvvr1fl" path="res://Assets/Base Game/Artisan.jpg" id="2_4x7xy"]
-[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_t8iou"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/Cards/card_data.gd" id="2_t8iou"]
 [ext_resource type="Resource" path="res://Resources/Effects/GainCardUpTo_5.tres" id="fx_1"]
 [ext_resource type="Resource" path="res://Resources/Effects/PutOnDeck_1.tres" id="fx_2"]
 

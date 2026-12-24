@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://iar2jh25lt5i"]
 
 [ext_resource type="PackedScene" uid="uid://fh4gqgci2v51" path="res://Scenes/valley_background.tscn" id="1_28flt"]
-[ext_resource type="Script" uid="uid://dsavfgq3cc10d" path="res://Scenes/main_menu.gd" id="1_48xlc"]
+[ext_resource type="Script" uid="uid://dsavfgq3cc10d" path="res://Scripts/UI/main_menu.gd" id="1_48xlc"]
 [ext_resource type="Texture2D" uid="uid://dx2k5yg0fl1tq" path="res://Assets/UI/dominion_logo.png" id="3_1ehe0"]
 [ext_resource type="PackedScene" path="res://Scenes/new_game_menu.tscn" id="4_newgame"]
 

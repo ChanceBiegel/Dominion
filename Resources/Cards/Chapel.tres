@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://c2qctbef631c6"]
 
-[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_rb340"]
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/Effects/effect_resource.gd" id="1_rb340"]
 [ext_resource type="Texture2D" uid="uid://8p4tpqjvtluo" path="res://Assets/Base Game/Chapel.jpg" id="2_o0w7n"]
-[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_q6fyc"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/Cards/card_data.gd" id="2_q6fyc"]
 [ext_resource type="Resource" path="res://Resources/Effects/TrashFromHand_4.tres" id="fx_1"]
 
 [resource]

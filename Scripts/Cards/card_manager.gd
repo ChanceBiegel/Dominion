@@ -18,7 +18,6 @@ var cards_in_discard_pile: Array[Card] = []
 var cards_in_deck: Array[Card] = []
 var cards_in_play_stack: Array[Card] = []
 var play_row: Array[Card] = []  # played cards that are on the board already, from left to right
-var initial_positions: Dictionary = {}
 var hand_size: int
 const HAND_TWEEN_TIME: float = 0.1
 const MOVE_TWEEN_TIME: float = 0.3
@@ -512,19 +511,6 @@ func count_victory_points() -> int:
 	return total
 
 #debugging
-func _on_draw_cards_debug_pressed() -> void:
-	draw_cards(1)
-	print("Cards in deck: " + str(cards_in_deck.size()))
-	print("Cards in hand: " + str(cards_in_hand.size()))
-	print("Cards in discard pile: " + str(cards_in_discard_pile.size()))
-
-func _on_play_cards_debug_pressed() -> void:
-	for c in cards_in_play_stack:
-		cards_in_discard_pile.append(c)
-		move_card_to_discard(c)
-	cards_in_play_stack.clear()
-	play_row.clear()
-
 func _on_btn_debug_pressed() -> void:
 	print("Cards in hand: " + str(cards_in_hand.size()))
 	print("Cards in discard: " + str(cards_in_discard_pile.size()))

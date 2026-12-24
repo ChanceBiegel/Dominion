@@ -1,6 +1,6 @@
 [gd_scene format=3]
 
-[ext_resource type="Script" path="res://Scripts/new_game_menu.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/UI/new_game_menu.gd" id="1_script"]
 
 [node name="NewGameMenu" type="Control" node_paths=PackedStringArray("title", "set_area", "sort_buttons", "card_area", "preview", "btn_back", "btn_random", "btn_start")]
 layout_mode = 3

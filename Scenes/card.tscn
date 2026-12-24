@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cw73xjag3tb4u"]
 
-[ext_resource type="Script" uid="uid://bnur7n2fllrdy" path="res://Scripts/card.gd" id="1_wf8id"]
+[ext_resource type="Script" uid="uid://bnur7n2fllrdy" path="res://Scripts/Cards/card.gd" id="1_wf8id"]
 [ext_resource type="StyleBox" path="res://Assets/UI/card_glow.tres" id="2_wf8id"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0xm2m"]

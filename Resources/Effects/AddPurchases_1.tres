@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="AddPurchases" format=3 uid="uid://cjfxyfu58tvm1"]
 
-[ext_resource type="Script" uid="uid://cug16na55dut0" path="res://Scripts/AddPurchases.gd" id="1_ivn4a"]
+[ext_resource type="Script" uid="uid://cug16na55dut0" path="res://Scripts/Effects/add_purchases.gd" id="1_ivn4a"]
 
 [resource]
 script = ExtResource("1_ivn4a")

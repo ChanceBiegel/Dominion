@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="CardData" format=3 uid="uid://bc57wdf6dv6p7"]
 
-[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/EffectResource.gd" id="1_8e53x"]
+[ext_resource type="Script" uid="uid://bb3wj7d7b4wjv" path="res://Scripts/Effects/effect_resource.gd" id="1_8e53x"]
 [ext_resource type="Resource" uid="uid://cps6x02efju61" path="res://Resources/Effects/DrawCards_1.tres" id="2_cer4q"]
-[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/CardData.gd" id="2_ep0dr"]
+[ext_resource type="Script" uid="uid://khejq3e6v5dg" path="res://Scripts/Cards/card_data.gd" id="2_ep0dr"]
 [ext_resource type="Resource" uid="uid://ckyybds6smlvd" path="res://Resources/Effects/AddActions_1.tres" id="3_re3xv"]
 [ext_resource type="Resource" uid="uid://cjfxyfu58tvm1" path="res://Resources/Effects/AddPurchases_1.tres" id="4_8csle"]
 [ext_resource type="Resource" uid="uid://db16g1nuo42r8" path="res://Resources/Effects/AddMoney_1.tres" id="5_4iwxf"]

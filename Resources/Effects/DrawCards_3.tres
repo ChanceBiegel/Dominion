@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DrawCards" format=3 uid="uid://dt57q5ry84em3"]
 
-[ext_resource type="Script" uid="uid://m8jlh4wug0m6" path="res://Scripts/DrawCards.gd" id="1_s1dy2"]
+[ext_resource type="Script" uid="uid://m8jlh4wug0m6" path="res://Scripts/Effects/draw_cards.gd" id="1_s1dy2"]
 
 [resource]
 script = ExtResource("1_s1dy2")

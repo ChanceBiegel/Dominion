@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="DiscardPerEmptyPile" format=3]
 
-[ext_resource type="Script" path="res://Scripts/DiscardPerEmptyPile.gd" id="1_script"]
+[ext_resource type="Script" path="res://Scripts/Effects/discard_per_empty_pile.gd" id="1_script"]
 
 [resource]
 script = ExtResource("1_script")
