@@ -40,6 +40,7 @@ extends Node
 @onready var action_card: AudioStreamPlayer = $ActionCard
 @onready var music_game: AudioStreamPlayer = $Music_game
 @onready var music_menu: AudioStreamPlayer = $Music_menu
+@onready var button_menu: AudioStreamPlayer = $Button_Menu
 
 
 var _last_coin: float = -10.0  # when the latest coin plays, in seconds
@@ -58,6 +59,8 @@ func _notification(what: int) -> void:
 	elif what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		AudioServer.set_bus_mute(0, false)
 
+func play_button() -> void:
+	_play(button_menu, 1.0, 0.0)
 
 func play_music_game() -> void:
 	_switch_music(music_game, music_menu)

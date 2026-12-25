@@ -5,7 +5,8 @@
 [ext_resource type="AudioStream" uid="uid://cm7whthowuknq" path="res://Audio/SFX/Coin.mp3" id="3_coin"]
 [ext_resource type="AudioStream" uid="uid://dxcbsgyb51hnl" path="res://Audio/SFX/Buy.mp3" id="4_buy"]
 [ext_resource type="AudioStream" uid="uid://bseg3qx6n1tk8" path="res://Audio/Music/In-game - Medieval Music – Cobblestone Village.mp3" id="5_0hehx"]
-[ext_resource type="AudioStream" uid="uid://dym3f4ofj42eb" path="res://Audio/Music/Main Menu - Medieval Music – Wild Boar's Inn.mp3" id="6_mjqhu"]
+[ext_resource type="AudioStream" uid="uid://bc6cvj4vdkswm" path="res://Audio/SFX/Button_Knock.mp3" id="5_5kf6k"]
+[ext_resource type="AudioStream" uid="uid://dafbsg6n6e8c8" path="res://Audio/Music/Menu.wav" id="6_mjqhu"]
 
 [node name="AudioManager" type="Node" unique_id=1257298314]
 script = ExtResource("1_script")
@@ -24,6 +25,11 @@ max_polyphony = 12
 [node name="Buy" type="AudioStreamPlayer" parent="." unique_id=971411886]
 stream = ExtResource("4_buy")
 volume_db = -5.0
+max_polyphony = 4
+
+[node name="Button_Menu" type="AudioStreamPlayer" parent="." unique_id=1664842650]
+stream = ExtResource("5_5kf6k")
+volume_db = 2.399
 max_polyphony = 4
 
 [node name="Music_game" type="AudioStreamPlayer" parent="." unique_id=410101476]
